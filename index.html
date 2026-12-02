@@ -231,9 +231,146 @@
       .voucher { box-shadow:none; }
       .voucher-actions { display:none; }
     }
+  
+    /* Opening letter experience */
+    body:not(.intro-done) .page-shell {
+      visibility: hidden;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .page-shell { transition: opacity .9s ease; }
+    body.intro-done .page-shell { visibility: visible; opacity: 1; pointer-events: auto; }
+    .intro-screen {
+      position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; overflow: hidden; padding: 24px;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(226,190,120,.17), transparent 28rem),
+        radial-gradient(ellipse at 15% 90%, rgba(42,103,76,.35), transparent 24rem),
+        linear-gradient(155deg, #071b18, #102b25 56%, #18382e);
+      text-align: center; transition: opacity .85s ease, visibility .85s ease;
+    }
+    .intro-screen:before, .intro-screen:after {
+      content: "✦"; position: absolute; color: rgba(242,223,181,.38); font-size: 24px;
+      animation: introGlint 3s ease-in-out infinite alternate;
+    }
+    .intro-screen:before { left: 13%; top: 19%; }
+    .intro-screen:after { right: 14%; bottom: 18%; animation-delay: 1.2s; }
+    @keyframes introGlint { to { opacity: .25; transform: translateY(-12px) rotate(30deg); } }
+    .intro-kicker { margin: 0 0 35px; color: var(--gold-soft); font-family: Georgia,serif; font-size: 11px; letter-spacing: .3em; }
+    .envelope-button {
+      position: relative; width: min(78vw, 390px); aspect-ratio: 1.55 / 1; padding: 0;
+      border: 0; background: transparent; cursor: pointer; perspective: 1000px;
+      filter: drop-shadow(0 26px 25px rgba(0,0,0,.35));
+      animation: envelopeFloat 3.4s ease-in-out infinite;
+    }
+    @keyframes envelopeFloat { 50% { transform: translateY(-9px) rotate(.5deg); } }
+    .envelope-back {
+      position: absolute; inset: 0; border-radius: 10px;
+      background: linear-gradient(145deg, #f7e9c9, #e7d2a8);
+      border: 1px solid rgba(255,255,255,.62);
+    }
+    .envelope-letter {
+      position: absolute; left: 8%; right: 8%; top: 7%; height: 87%; padding: 22px 12px;
+      border-radius: 5px; color: #365044; background: #fffaf0;
+      box-shadow: 0 2px 12px rgba(0,0,0,.12);
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      transition: transform 1s cubic-bezier(.2,.8,.2,1), top 1s ease;
+    }
+    .envelope-letter small { color: #a47c43; font-family: Georgia,serif; font-size: 9px; letter-spacing: .2em; }
+    .envelope-letter strong { margin-top: 12px; font-family: Georgia,serif; font-size: clamp(20px,5vw,28px); font-weight: 500; }
+    .envelope-letter span { margin-top: 7px; color: #8b9688; font-size: 11px; }
+    .envelope-front {
+      position: absolute; inset: 0; overflow: hidden; border-radius: 10px;
+      background: linear-gradient(145deg, #b94b58, #852b3b);
+      clip-path: polygon(0 0, 50% 57%, 100% 0, 100% 100%, 0 100%);
+      border: 1px solid rgba(255,255,255,.22);
+    }
+    .envelope-fold {
+      position: absolute; inset: 0; border-radius: 10px;
+      background: linear-gradient(35deg, #9d3646, #c65a65);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+    }
+    .envelope-flap {
+      position: absolute; left: 0; right: 0; top: 0; height: 62%;
+      background: linear-gradient(160deg, #d47778, #a53b4a);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: 50% 0; transform: rotateX(0deg);
+      transition: transform .85s cubic-bezier(.22,.75,.25,1); backface-visibility: hidden;
+      filter: drop-shadow(0 5px 5px rgba(0,0,0,.12));
+    }
+    .wax-seal {
+      position: absolute; z-index: 3; left: 50%; top: 55%; transform: translate(-50%,-50%);
+      width: 53px; height: 53px; display: grid; place-items: center; border-radius: 50%;
+      color: #f8e7bd; background: radial-gradient(circle at 32% 27%, #dba85d, #93612f);
+      border: 2px solid rgba(255,235,187,.75); box-shadow: 0 4px 10px rgba(0,0,0,.22);
+      font-size: 22px; transition: opacity .3s, transform .5s;
+    }
+    .intro-screen.opening .envelope-flap { transform: rotateX(180deg); }
+    .intro-screen.opening .envelope-letter { top: -35%; transform: translateY(-30%) scale(1.04); }
+    .intro-screen.opening .wax-seal { opacity: 0; transform: translate(-50%,-50%) scale(.5); }
+    .intro-prompt {
+      margin-top: 43px; padding: 12px 20px; border: 1px solid rgba(223,189,120,.38);
+      border-radius: 999px; color: var(--gold-soft); background: rgba(255,255,255,.045);
+      font-size: 12px; letter-spacing: .13em; cursor: pointer;
+      animation: promptPulse 1.5s ease-in-out infinite alternate;
+    }
+    .intro-prompt span { display: inline-block; margin-left: 8px; animation: promptArrow .9s ease-in-out infinite alternate; }
+    @keyframes promptPulse { to { background: rgba(223,189,120,.13); box-shadow: 0 0 25px rgba(223,189,120,.13); } }
+    @keyframes promptArrow { to { transform: translateY(4px); } }
+    .intro-foot { position: absolute; bottom: max(25px, env(safe-area-inset-bottom)); color: rgba(231,222,198,.5); font-family: Georgia,serif; font-size: 9px; letter-spacing: .25em; }
+    .intro-screen.fade-out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .sleigh-run {
+      position: fixed; z-index: 120; left: 50%; top: 51%; opacity: 0; pointer-events: none;
+      white-space: nowrap; font-size: clamp(35px,8vw,66px); filter: drop-shadow(0 7px 8px rgba(0,0,0,.28));
+    }
+    .sleigh-run.fly { opacity: 1; animation: sleighFlight 2.35s cubic-bezier(.35,.05,.55,1) forwards; }
+    @keyframes sleighFlight {
+      0% { left: 50%; top: 53%; transform: translate(-50%,-50%) scale(.72) rotate(-4deg); opacity: 0; }
+      12% { opacity: 1; }
+      72% { opacity: 1; }
+      100% { left: 125%; top: -12%; transform: translate(-50%,-50%) scale(.27) rotate(12deg); opacity: 0; }
+    }
+    #clickSnowLayer { position: fixed; inset: 0; z-index: 115; overflow: hidden; pointer-events: none; }
+    .click-snow {
+      position: absolute; left: var(--x); top: var(--y); color: #fff; font-size: var(--size);
+      opacity: .95; text-shadow: 0 0 10px rgba(255,255,255,.75);
+      animation: clickSnowPop 1.25s ease-out forwards;
+    }
+    @keyframes clickSnowPop {
+      0% { opacity: 0; transform: translate(-50%,-50%) scale(.3) rotate(0deg); }
+      16% { opacity: 1; }
+      100% { opacity: 0; transform: translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.12) rotate(160deg); }
+    }
+    @media (max-width: 520px) {
+      .intro-kicker { margin-bottom: 29px; font-size: 9px; }
+      .envelope-button { width: min(86vw, 360px); }
+      .envelope-letter { padding-top: 17px; }
+      .intro-prompt { margin-top: 35px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .envelope-button, .intro-screen:before, .intro-screen:after, .intro-prompt,
+      .intro-prompt span { animation: none !important; }
+      .sleigh-run.fly { animation-duration: .5s; }
+    }
+
   </style>
 </head>
 <body>
+
+  <div class="intro-screen" id="christmasIntro">
+    <p class="intro-kicker">A CHRISTMAS LETTER · JUST FOR YOU</p>
+    <button class="envelope-button" id="openLetter" type="button" aria-label="點擊拆開聖誕信封">
+      <span class="envelope-back"></span>
+      <span class="envelope-letter"><small>TO MY FAVOURITE PERSON</small><strong>For you, with love</strong><span>有一份小小的聖誕驚喜想送給妳 ♡</span></span>
+      <span class="envelope-front"></span><span class="envelope-fold"></span>
+      <span class="envelope-flap"></span><span class="wax-seal">♥</span>
+    </button>
+    <button class="intro-prompt" id="openPrompt" type="button">✧ 點擊此處拆信 ✧ <span>↓</span></button>
+    <div class="intro-foot">A LITTLE SURPRISE FROM ZUCKER</div>
+  </div>
+  <div class="sleigh-run" id="sleighRun" aria-hidden="true">✨🦌🛷🎅🏻</div>
+  <div id="clickSnowLayer" aria-hidden="true"></div>
+
   <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
   <canvas id="effectsCanvas" aria-hidden="true"></canvas>
 
@@ -283,7 +420,7 @@
           <input id="photoInput" type="file" accept="image/*" multiple>
           <button class="secondary-btn" id="resetPhotos" type="button">恢復示範相框</button>
         </div>
-        <p class="upload-tip">選取 1–8 張照片即可預覽；照片只會在目前瀏覽器畫面中顯示，不會上傳到任何伺服器。</p>
+        <p class="upload-tip">選取照片按鈕僅供本機預覽。正式上線請把照片手動上傳到 Repository 的 photos/ 資料夾，再於 CONFIG.photos 填入照片路徑。</p>
       </div>
     </section>
 
@@ -293,17 +430,17 @@
         <div class="section-note">答對所有小問題，<br>就能解鎖聖誕驚喜。</div>
       </div>
       <div class="quiz-card" id="quizCard">
-        <div class="quiz-overline"><span>✦ OUR SECRET QUESTIONS</span><span class="quiz-count" id="quizCount">01 / 04</span></div>
+        <div class="quiz-overline"><span>✦ OUR SECRET QUESTIONS</span><span class="quiz-count" id="quizCount">01 / 05</span></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div id="questionArea">
           <div class="question-label">QUESTION 01</div>
-          <h3 class="question-title">我們第一次約會的地點是？</h3>
+          <h3 class="question-title">我們的第一張拍貼是在哪裡拍的呢？</h3>
           <div class="answer-list"></div>
           <p class="quiz-feedback" aria-live="polite"></p>
           <div class="quiz-actions"><span class="hint">慢慢想，這可是我們的小秘密 ♡</span><button class="primary-btn" type="button" disabled>確認答案 →</button></div>
         </div>
       </div>
-      <p class="upload-tip" style="margin-top:12px">小提醒：送給她之前，記得把程式最下方 CONFIG 裡的示範題目換成你們真正的回憶。</p>
+      <p class="upload-tip" style="margin-top:12px">五道只有我們知道的小測驗 ♡ 全部答對，就能解鎖最後的聖誕驚喜。</p>
     </section>
 
     <section class="section" id="letter">
@@ -358,28 +495,34 @@
       ],
       questions: [
         {
-          question: "我們第一次約會的地點是？",
-          options: ["請填入回憶選項 A", "請填入回憶選項 B", "請填入回憶選項 C", "請填入回憶選項 D"],
-          answer: 0,
-          hint: "想想我們第一次單獨出門的那一天 ♡"
-        },
-        {
-          question: "我們第一次一起看的電影／影集是？",
-          options: ["請填入作品 A", "請填入作品 B", "請填入作品 C", "請填入作品 D"],
+          question: "我們的第一張拍貼是在哪裡拍的呢？",
+          options: ["新崛江", "新光三越", "夢時代", "大立百貨"],
           answer: 1,
-          hint: "這題妳一定記得，我們一起看過的。"
+          hint: "想想我們第一次留下拍貼回憶的地方 ♡"
         },
         {
-          question: "我最喜歡和妳一起做的哪件小事？",
-          options: ["一起吃好吃的", "一起散步聊天", "一起旅行", "以上全部（偷偷選這個也可以）"],
+          question: "我們第一次出遠門去的城市是？",
+          options: ["台南", "花蓮", "新竹", "台東"],
           answer: 3,
-          hint: "其實只要是和妳一起，好像都很喜歡。"
+          hint: "那趟一起出發的小旅行，妳還記得嗎？"
         },
         {
-          question: "如果明年冬天可以一起完成一件事，我最想要？",
-          options: ["一起去看雪", "一起去新的城市旅行", "一起佈置聖誕樹", "把每一天都過得很幸福"],
+          question: "最喜歡和我家寶貝做什麼呢？",
+          options: ["看電影", "吃美食", "約會", "以上皆是"],
           answer: 3,
-          hint: "最後一題了！答案藏在我想和妳一起度過的未來裡。"
+          hint: "只要是和妳一起，好像每件事都變得很好玩。"
+        },
+        {
+          question: "你家寶貝是什麼蔬菜？",
+          options: ["高麗菜", "金針花", "花椰菜", "大白菜"],
+          answer: 2,
+          hint: "這可是妳家寶貝的專屬蔬菜身分！"
+        },
+        {
+          question: "你家寶貝是在西元幾年出生？",
+          options: ["2001", "2002", "2003", "2004"],
+          answer: 2,
+          hint: "最後一題！這個日期可要牢牢記住喔 ♡"
         }
       ]
     };
@@ -585,6 +728,56 @@
       toast.classList.add("show");
       window.setTimeout(() => toast.classList.remove("show"), 2200);
     }
+
+    // Opening envelope, then reveal the main Christmas page.
+    function snowBurst(x, y, count) {
+      if (reduceMotion) return;
+      const layer = document.getElementById("clickSnowLayer");
+      const flakes = ["❄", "✧", "❅", "✦"];
+      for (let i = 0; i < (count || 14); i++) {
+        const flake = document.createElement("span");
+        flake.className = "click-snow";
+        flake.textContent = flakes[Math.floor(Math.random() * flakes.length)];
+        flake.style.setProperty("--x", x + "px");
+        flake.style.setProperty("--y", y + "px");
+        flake.style.setProperty("--dx", ((Math.random() - .5) * 190) + "px");
+        flake.style.setProperty("--dy", ((Math.random() - .5) * 170) + "px");
+        flake.style.setProperty("--size", (10 + Math.random() * 17) + "px");
+        layer.appendChild(flake);
+        window.setTimeout(() => flake.remove(), 1350);
+      }
+    }
+
+    const introScreen = document.getElementById("christmasIntro");
+    const openLetterButton = document.getElementById("openLetter");
+    const openPromptButton = document.getElementById("openPrompt");
+    let introStarted = false;
+    function openChristmasLetter() {
+      if (introStarted) return;
+      introStarted = true;
+      introScreen.classList.add("opening");
+      openLetterButton.disabled = true;
+      openPromptButton.disabled = true;
+      snowBurst(window.innerWidth * .5, window.innerHeight * .48, 34);
+      burst(window.innerWidth * .5, window.innerHeight * .48, 105);
+      document.getElementById("sleighRun").classList.add("fly");
+      window.setTimeout(() => introScreen.classList.add("fade-out"), 950);
+      window.setTimeout(() => {
+        introScreen.remove();
+        document.body.classList.add("intro-done");
+        showToast("Merry Christmas, my love ♡");
+      }, 1650);
+    }
+    openLetterButton.addEventListener("click", openChristmasLetter);
+    openPromptButton.addEventListener("click", openChristmasLetter);
+
+    // A small burst of snow follows taps on non-interactive blank areas.
+    document.addEventListener("pointerdown", event => {
+      if (!document.body.classList.contains("intro-done")) return;
+      if (event.target.closest("button, a, input, label, select, textarea, .answer-option, .voucher, [role='dialog']")) return;
+      snowBurst(event.clientX, event.clientY, 12);
+    }, {passive:true});
+
     document.getElementById("printVoucher").addEventListener("click", () => window.print());
     document.getElementById("closeReward").addEventListener("click", () => document.getElementById("rewardOverlay").classList.remove("show"));
     document.getElementById("rewardOverlay").addEventListener("click", event => {

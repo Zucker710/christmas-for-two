@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b25">
+  <meta name="description" content="一份只屬於我們的聖誕小禮物。">
+  <title>Our Little Christmas ♥</title>
+  <style>
+    /* ============================================================
+       OUR LITTLE CHRISTMAS — single-file, mobile-first love page
+       No framework, no external image/font dependency.
+       ============================================================ */
+    :root {
+      --pine: #102b25;
+      --pine-2: #183c32;
+      --pine-3: #285245;
+      --berry: #8e2839;
+      --berry-2: #b13d4e;
+      --cream: #fff8ec;
+      --paper: #fffdf8;
+      --snow: #f7fbf8;
+      --gold: #dfbd78;
+      --gold-soft: #f2dfb5;
+      --ink: #263a32;
+      --muted: #8a958d;
+      --shadow: 0 22px 60px rgba(0, 0, 0, .23);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(49, 100, 78, .35), transparent 30rem),
+        radial-gradient(ellipse at 92% 28%, rgba(142, 40, 57, .20), transparent 28rem),
+        linear-gradient(160deg, #0b211d 0%, #102b25 52%, #142d29 100%);
+      font-family: ui-rounded, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input { font: inherit; }
+    button { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    a { color: inherit; }
+
+    .snow-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; }
+    .snowflake {
+      position: absolute; top: -24px; left: var(--left); color: rgba(255,255,255,.78);
+      font-size: var(--size); opacity: var(--opacity); text-shadow: 0 0 9px rgba(255,255,255,.28);
+      animation: snowfall var(--duration) linear var(--delay) infinite;
+      will-change: transform;
+    }
+    @keyframes snowfall {
+      0% { transform: translate3d(0,-5vh,0) rotate(0deg); }
+      100% { transform: translate3d(var(--drift),110vh,0) rotate(320deg); }
+    }
+
+    .page-shell { width: min(100% - 30px, 960px); margin: 0 auto; padding: 18px 0 50px; }
+    .topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 7px 2px 18px; }
+    .brand { display:flex; align-items:center; gap:9px; font-family: Georgia, serif; font-size: 13px; letter-spacing: .13em; color: var(--gold-soft); white-space:nowrap; }
+    .brand-mark { display:grid; place-items:center; width:30px; height:30px; border:1px solid rgba(223,189,120,.55); border-radius:50%; font-size:15px; }
+    .top-tag { border:1px solid rgba(242,223,181,.26); border-radius:999px; padding:7px 11px; color:#d9e5db; font-size:10px; letter-spacing:.16em; white-space:nowrap; }
+
+    .hero {
+      position:relative; isolation:isolate; overflow:hidden; min-height: 480px;
+      display:grid; grid-template-columns: 1.1fr .9fr; align-items:center; gap:10px;
+      padding: clamp(28px, 5vw, 58px); border:1px solid rgba(242,223,181,.22); border-radius:34px;
+      background:
+        radial-gradient(circle at 80% 45%, rgba(223,189,120,.11), transparent 18rem),
+        linear-gradient(135deg, rgba(30,70,56,.96), rgba(13,38,33,.97));
+      box-shadow:var(--shadow);
+    }
+    .hero:before, .hero:after { content:""; position:absolute; z-index:-1; border:1px solid rgba(223,189,120,.12); border-radius:50%; }
+    .hero:before { width:340px; height:340px; right:-150px; top:-145px; }
+    .hero:after { width:240px; height:240px; left:-150px; bottom:-145px; }
+    .garland { position:absolute; top:0; left:0; right:0; height:27px; display:flex; justify-content:space-around; padding:0 12px; border-top:2px solid rgba(223,189,120,.45); }
+    .garland i { width:8px; height:12px; margin-top:-2px; border-radius:3px 3px 7px 7px; background:#f5d98d; box-shadow:0 0 13px rgba(245,217,141,.9); animation:twinkle 1.8s ease-in-out infinite alternate; }
+    .garland i:nth-child(3n) { background:#c96b76; box-shadow:0 0 12px rgba(201,107,118,.8); animation-delay:.4s; }
+    .garland i:nth-child(2n) { background:#a9c7a9; box-shadow:0 0 12px rgba(169,199,169,.8); animation-delay:.8s; }
+    @keyframes twinkle { from { opacity:.48; transform:scale(.85); } to { opacity:1; transform:scale(1.1); } }
+    .eyebrow { margin:0 0 15px; color:var(--gold); font-family:Georgia,serif; font-size:11px; letter-spacing:.27em; text-transform:uppercase; }
+    h1 { margin:0; max-width:520px; color:var(--cream); font-family: Georgia, "Times New Roman", serif; font-size:clamp(45px, 7.5vw, 78px); font-weight:500; letter-spacing:-.045em; line-height:.98; }
+    h1 span { display:block; color:var(--gold-soft); font-style:italic; font-size:.78em; margin-top:9px; letter-spacing:-.03em; }
+    .hero-copy { position:relative; z-index:2; }
+    .hero-message { max-width:380px; margin:24px 0 0; color:#d9e5db; font-size:14px; line-height:2; letter-spacing:.05em; }
+    .hero-sign { display:flex; align-items:center; gap:10px; margin-top:28px; color:#e8d5ae; font-size:12px; letter-spacing:.08em; }
+    .hero-sign:before { content:""; width:32px; height:1px; background:var(--gold); }
+    .hero-art { position:relative; min-height:310px; display:grid; place-items:center; }
+    .moon { position:absolute; width:175px; height:175px; top:26px; left:50%; transform:translateX(-50%); border-radius:50%; background:radial-gradient(circle at 36% 32%, #fff5d7, #e7c982 66%, #bb985c); box-shadow:0 0 65px rgba(226,196,132,.2); opacity:.9; }
+    .tree { position:relative; z-index:1; margin-top:55px; font-size:clamp(145px, 25vw, 220px); line-height:1; filter:drop-shadow(0 18px 14px rgba(0,0,0,.27)); }
+    .hero-deer { position:absolute; z-index:2; bottom:17px; right:2%; font-size:52px; transform:scaleX(-1); filter:drop-shadow(0 7px 6px rgba(0,0,0,.25)); }
+    .hero-gift { position:absolute; left:5%; bottom:8px; font-size:42px; transform:rotate(-9deg); filter:drop-shadow(0 8px 6px rgba(0,0,0,.2)); }
+    .hero-sparkle { position:absolute; color:var(--gold-soft); font-size:21px; animation:floaty 3.5s ease-in-out infinite; }
+    .hero-sparkle.one { top:24px; right:12%; } .hero-sparkle.two { left:7%; top:88px; animation-delay:1s; }
+    @keyframes floaty { 50% { transform:translateY(-9px) rotate(15deg); opacity:.6; } }
+
+    .section { margin-top:60px; }
+    .section-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:0 3px 20px; }
+    .section-kicker { display:block; margin-bottom:7px; color:var(--gold); font-family:Georgia,serif; font-size:10px; letter-spacing:.24em; text-transform:uppercase; }
+    h2 { margin:0; color:var(--cream); font-family:Georgia,"Noto Serif TC",serif; font-size:clamp(25px, 5vw, 36px); font-weight:500; letter-spacing:.02em; }
+    .section-note { max-width:200px; color:#aebdb2; font-size:11px; line-height:1.7; text-align:right; }
+
+    .gallery-panel { position:relative; overflow:hidden; padding:22px; border:1px solid rgba(242,223,181,.2); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,248,236,.09),rgba(255,255,255,.035)); }
+    .gallery-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; color:#bdcbbf; font-size:11px; letter-spacing:.08em; }
+    .gallery-counter { color:var(--gold-soft); font-family:Georgia,serif; letter-spacing:.16em; }
+    .photo-stage { min-height:340px; display:grid; place-items:center; position:relative; }
+    .polaroid { width:min(100%, 420px); padding:13px 13px 48px; position:relative; transform:rotate(-1.2deg); background:#fffdf8; box-shadow:0 15px 38px rgba(0,0,0,.28); transition:transform .35s ease; }
+    .polaroid:hover { transform:rotate(0deg) translateY(-3px); }
+    .photo-image, .photo-placeholder { display:block; width:100%; aspect-ratio: 4 / 3; object-fit:cover; background:#e7e4d8; }
+    .photo-placeholder { display:grid; place-items:center; position:relative; overflow:hidden; color:#fff8ec; text-align:center; background:radial-gradient(circle at 30% 22%, rgba(255,255,255,.25), transparent 35%),linear-gradient(145deg,#718d78,#274a3d 60%,#8c3b49); }
+    .photo-placeholder:before,.photo-placeholder:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.22); border-radius:50%; }
+    .photo-placeholder:before { width:230px; height:230px; }
+    .photo-placeholder:after { width:175px; height:175px; }
+    .placeholder-content { position:relative; z-index:1; padding:12px; }
+    .placeholder-content b { display:block; margin:3px 0; font-family:Georgia,serif; font-size:25px; font-weight:500; }
+    .placeholder-content span { font-size:12px; letter-spacing:.12em; }
+    .photo-caption { position:absolute; left:12px; right:12px; bottom:13px; color:#546257; text-align:center; font-family:"Segoe Print","Bradley Hand",cursive; font-size:15px; }
+    .photo-sticker { position:absolute; right:-17px; top:-20px; z-index:2; width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:var(--berry); color:#fff8ec; font-size:24px; box-shadow:0 5px 14px rgba(0,0,0,.22); transform:rotate(10deg); }
+    .gallery-controls { display:flex; align-items:center; justify-content:center; gap:15px; margin-top:21px; }
+    .round-btn { width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(242,223,181,.4); border-radius:50%; color:var(--cream); background:rgba(255,255,255,.06); cursor:pointer; font-size:18px; transition:.2s; }
+    .round-btn:hover { border-color:var(--gold); background:rgba(223,189,120,.13); }
+    .dots { display:flex; align-items:center; gap:8px; }
+    .dot { width:7px; height:7px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.32); cursor:pointer; transition:.25s; }
+    .dot.active { width:22px; background:var(--gold); }
+    .upload-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px; }
+    .upload-btn, .secondary-btn { min-height:42px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 17px; border:1px solid rgba(242,223,181,.34); border-radius:999px; color:#f4e7ca; background:rgba(255,255,255,.045); font-size:12px; letter-spacing:.06em; cursor:pointer; transition:.2s; }
+    .upload-btn:hover,.secondary-btn:hover { background:rgba(223,189,120,.12); border-color:var(--gold); }
+    #photoInput { display:none; }
+    .upload-tip { margin:11px 0 0; color:#91a79a; font-size:10px; line-height:1.7; text-align:center; }
+
+    .quiz-card { position:relative; overflow:hidden; padding:clamp(22px,5vw,38px); border:1px solid rgba(242,223,181,.24); border-radius:var(--radius); background:linear-gradient(145deg,#fffaf0,#f3eadb); color:var(--ink); box-shadow:0 18px 42px rgba(0,0,0,.18); }
+    .quiz-card:before { content:"❄"; position:absolute; top:-17px; right:15px; color:rgba(142,40,57,.09); font-size:145px; line-height:1; pointer-events:none; }
+    .quiz-overline { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:22px; color:#8e2839; font-family:Georgia,serif; font-size:11px; letter-spacing:.17em; }
+    .quiz-count { color:#8c958d; letter-spacing:.1em; }
+    .progress-track { position:relative; z-index:1; height:5px; overflow:hidden; margin-bottom:24px; border-radius:99px; background:#e9dfd0; }
+    .progress-fill { width:0%; height:100%; border-radius:99px; background:linear-gradient(90deg,#8e2839,#d4a75d); transition:width .35s ease; }
+    .question-label { position:relative; z-index:1; color:#9a7350; font-size:11px; letter-spacing:.16em; }
+    .question-title { position:relative; z-index:1; margin:10px 0 20px; color:#253c32; font-family:"Noto Serif TC",Georgia,serif; font-size:clamp(20px,4.4vw,27px); font-weight:600; line-height:1.6; }
+    .answer-list { position:relative; z-index:1; display:grid; gap:10px; }
+    .answer-option { width:100%; min-height:51px; display:flex; align-items:center; gap:12px; padding:12px 15px; border:1px solid #e7ddce; border-radius:14px; color:#41574b; background:rgba(255,255,255,.67); text-align:left; cursor:pointer; transition:.18s; }
+    .answer-option:hover { border-color:#c8a66b; background:#fffdf8; }
+    .answer-option.selected { border-color:#8e2839; background:#f8e9e8; box-shadow:0 0 0 2px rgba(142,40,57,.08); }
+    .answer-option:disabled { cursor:default; opacity:1; }
+    .option-letter { flex:0 0 25px; width:25px; height:25px; display:grid; place-items:center; border:1px solid #dfd3c2; border-radius:50%; color:#9a7350; font-family:Georgia,serif; font-size:12px; }
+    .answer-option.selected .option-letter { border-color:#8e2839; color:#8e2839; }
+    .option-text { font-size:13px; line-height:1.5; }
+    .quiz-feedback { min-height:25px; margin:15px 0 0; color:#8e2839; font-size:12px; line-height:1.7; }
+    .quiz-feedback.success { color:#28724c; }
+    .quiz-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .hint { max-width:180px; color:#899187; font-size:10px; line-height:1.6; }
+    .primary-btn { min-height:48px; padding:12px 21px; border:0; border-radius:999px; color:#fff8ec; background:linear-gradient(135deg,#963448,#752333); box-shadow:0 7px 17px rgba(142,40,57,.2); font-size:13px; letter-spacing:.08em; cursor:pointer; transition:transform .18s, box-shadow .18s; }
+    .primary-btn:hover { transform:translateY(-2px); box-shadow:0 10px 20px rgba(142,40,57,.27); }
+    .primary-btn:disabled { opacity:.45; cursor:not-allowed; transform:none; }
+    .quiz-finish { position:relative; z-index:1; text-align:center; padding:12px 0 2px; }
+    .finish-icon { font-size:54px; }
+    .quiz-finish h3 { margin:12px 0 8px; color:#253c32; font-family:Georgia,serif; font-size:27px; font-weight:500; }
+    .quiz-finish p { margin:0 auto 20px; max-width:360px; color:#6f7d72; font-size:13px; line-height:1.8; }
+
+    .letter-card { position:relative; padding:32px clamp(22px,5vw,46px); border:1px solid rgba(242,223,181,.21); border-radius:var(--radius); background:linear-gradient(140deg,rgba(142,40,57,.22),rgba(255,255,255,.035)); text-align:center; }
+    .letter-icon { font-size:32px; }
+    .letter-card p { max-width:570px; margin:15px auto 0; color:#d3dfd5; font-family:"Noto Serif TC",serif; font-size:14px; line-height:2.1; letter-spacing:.035em; }
+    .letter-sign { margin-top:19px; color:var(--gold); font-family:Georgia,serif; font-size:17px; font-style:italic; }
+    footer { padding:36px 8px 0; color:#82978a; text-align:center; font-family:Georgia,serif; font-size:10px; letter-spacing:.19em; }
+
+    /* Full-screen prize reveal */
+    .reward-overlay { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(5,18,15,.83); backdrop-filter:blur(8px); }
+    .reward-overlay.show { display:flex; animation:fadeIn .35s ease both; }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+    .voucher { position:relative; width:min(100%,440px); overflow:hidden; padding:34px 25px 28px; border:1px solid #e4c98e; border-radius:22px; color:#263d32; background:#fff9ec; box-shadow:0 25px 90px rgba(0,0,0,.4); text-align:center; }
+    .voucher:before,.voucher:after { content:""; position:absolute; left:-15px; right:-15px; height:1px; border-top:1px dashed #cdb77f; }
+    .voucher:before { top:17px; } .voucher:after { bottom:17px; }
+    .voucher-top { color:#986d37; font-family:Georgia,serif; font-size:10px; letter-spacing:.25em; }
+    .voucher-star { margin:17px 0 7px; color:#b48d4d; font-size:35px; }
+    .voucher h3 { margin:0; color:#7d2937; font-family:Georgia,serif; font-size:31px; font-weight:500; }
+    .voucher-sub { margin:8px 0 19px; color:#8d8f82; font-size:10px; letter-spacing:.16em; }
+    .voucher-main { padding:17px 12px; border-top:1px solid #eadfc8; border-bottom:1px solid #eadfc8; }
+    .voucher-main strong { display:block; margin-bottom:8px; color:#304c3d; font-family:"Noto Serif TC",serif; font-size:18px; }
+    .voucher-main p { margin:0; color:#6f796f; font-size:12px; line-height:1.8; }
+    .voucher-code { margin:17px 0 20px; color:#a28a5f; font-family:Georgia,serif; font-size:10px; letter-spacing:.22em; }
+    .voucher-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
+    .voucher-actions .primary-btn { min-height:43px; font-size:11px; }
+    .voucher-actions .secondary-btn { color:#6f705f; border-color:#dcd1bd; }
+
+    #effectsCanvas { position:fixed; inset:0; z-index:60; width:100%; height:100%; pointer-events:none; }
+    .mini-toast { position:fixed; left:50%; bottom:24px; z-index:70; max-width:calc(100% - 32px); transform:translate(-50%,20px); padding:10px 16px; border:1px solid rgba(242,223,181,.28); border-radius:99px; color:#fff7e8; background:#244438; box-shadow:0 8px 25px rgba(0,0,0,.25); font-size:12px; opacity:0; pointer-events:none; transition:.25s; text-align:center; }
+    .mini-toast.show { opacity:1; transform:translate(-50%,0); }
+
+    @media (max-width:680px) {
+      .page-shell { width:min(100% - 24px, 520px); padding-top:12px; }
+      .topbar { padding-bottom:14px; }
+      .hero { min-height:0; grid-template-columns:1fr; gap:0; padding:36px 24px 22px; border-radius:26px; text-align:center; }
+      .hero-copy { display:flex; flex-direction:column; align-items:center; }
+      .eyebrow { font-size:9px; }
+      h1 { font-size:clamp(48px,14vw,68px); }
+      .hero-message { margin-top:18px; font-size:13px; }
+      .hero-sign { margin-top:18px; }
+      .hero-art { min-height:225px; margin-top:4px; }
+      .moon { width:135px; height:135px; top:15px; }
+      .tree { margin-top:37px; font-size:155px; }
+      .hero-deer { right:8%; bottom:5px; font-size:39px; }
+      .hero-gift { left:9%; bottom:2px; font-size:33px; }
+      .hero-sparkle.one { top:7px; right:17%; }
+      .hero-sparkle.two { left:15%; top:43px; }
+      .section { margin-top:43px; }
+      .section-heading { align-items:start; }
+      .section-note { max-width:135px; font-size:10px; }
+      .gallery-panel { padding:16px 13px 18px; }
+      .photo-stage { min-height:275px; }
+      .polaroid { width:min(88%,360px); padding:10px 10px 42px; }
+      .photo-sticker { width:47px; height:47px; right:-13px; top:-16px; font-size:20px; }
+      .photo-caption { bottom:10px; font-size:13px; }
+      .quiz-card { padding:22px 17px; }
+      .quiz-actions { align-items:end; }
+      .hint { max-width:135px; }
+      .primary-btn { padding:12px 17px; }
+      .letter-card { padding:27px 19px; }
+      footer { padding-top:28px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+      .snow-layer { display:none; }
+    }
+    @media print {
+      body { background:#fff; }
+      .page-shell,.snow-layer,#effectsCanvas,.mini-toast { display:none !important; }
+      .reward-overlay { position:static; display:flex !important; padding:0; background:#fff; }
+      .voucher { box-shadow:none; }
+      .voucher-actions { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-layer" id="snowLayer" aria-hidden="true"></div>
+  <canvas id="effectsCanvas" aria-hidden="true"></canvas>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><span>MADE WITH LOVE</span></div>
+      <div class="top-tag">DECEMBER · 2026</div>
+    </header>
+
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero-copy">
+        <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
+        <h1 id="heroTitle">Our Little<span>Christmas</span></h1>
+        <p class="hero-message">今年的聖誕願望很簡單。<br>有雪、有燈、有一點點驚喜，<br>還有每一個想和妳一起收藏的日子。</p>
+        <div class="hero-sign">A tiny page, just for us <span>♥</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="moon"></div>
+        <span class="hero-sparkle one">✧</span><span class="hero-sparkle two">✦</span>
+        <div class="tree">🎄</div>
+        <span class="hero-gift">🎁</span><span class="hero-deer">🦌</span>
+      </div>
+    </section>
+
+    <section class="section" id="memories">
+      <div class="section-heading">
+        <div><span class="section-kicker">OUR LITTLE MOMENTS</span><h2>把回憶放進相框裡</h2></div>
+        <div class="section-note">一張一張，都是<br>只屬於我們的故事。</div>
+      </div>
+      <div class="gallery-panel">
+        <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter">01 / 03</span></div>
+        <div class="photo-stage" id="photoStage" aria-live="polite">
+          <div class="polaroid">
+            <span class="photo-sticker">♥</span>
+            <div class="photo-placeholder"><div class="placeholder-content"><span>OUR MEMORY NO. 01</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>
+            <div class="photo-caption">our favourite days ♡</div>
+          </div>
+        </div>
+        <div class="gallery-controls">
+          <button class="round-btn" id="prevPhoto" type="button" aria-label="上一張照片">‹</button>
+          <div class="dots" id="photoDots" aria-label="選擇照片"></div>
+          <button class="round-btn" id="nextPhoto" type="button" aria-label="下一張照片">›</button>
+        </div>
+        <div class="upload-row">
+          <label class="upload-btn" for="photoInput">＋ 放入我們的照片</label>
+          <input id="photoInput" type="file" accept="image/*" multiple>
+          <button class="secondary-btn" id="resetPhotos" type="button">恢復示範相框</button>
+        </div>
+        <p class="upload-tip">選取 1–8 張照片即可預覽；照片只會在目前瀏覽器畫面中顯示，不會上傳到任何伺服器。</p>
+      </div>
+    </section>
+
+    <section class="section" id="quiz">
+      <div class="section-heading">
+        <div><span class="section-kicker">A LITTLE MEMORY GAME</span><h2>妳有多了解我們？</h2></div>
+        <div class="section-note">答對所有小問題，<br>就能解鎖聖誕驚喜。</div>
+      </div>
+      <div class="quiz-card" id="quizCard">
+        <div class="quiz-overline"><span>✦ OUR SECRET QUESTIONS</span><span class="quiz-count" id="quizCount">01 / 04</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+        <div id="questionArea">
+          <div class="question-label">QUESTION 01</div>
+          <h3 class="question-title">我們第一次約會的地點是？</h3>
+          <div class="answer-list"></div>
+          <p class="quiz-feedback" aria-live="polite"></p>
+          <div class="quiz-actions"><span class="hint">慢慢想，這可是我們的小秘密 ♡</span><button class="primary-btn" type="button" disabled>確認答案 →</button></div>
+        </div>
+      </div>
+      <p class="upload-tip" style="margin-top:12px">小提醒：送給她之前，記得把程式最下方 CONFIG 裡的示範題目換成你們真正的回憶。</p>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="letter-card">
+        <div class="letter-icon">🕯️</div>
+        <span class="section-kicker">A NOTE FOR YOU</span>
+        <h2>To my favourite person</h2>
+        <p>謝謝妳，讓平凡的日子也有值得期待的小事。<br>希望往後每一個冬天，我們都能一起散步、一起分享熱飲，<br>把新的風景和新的故事，慢慢收進彼此的生活裡。</p>
+        <div class="letter-sign">With all my love, <span id="fromNameSign">Zucker</span> ♡</div>
+      </div>
+    </section>
+
+    <footer>MADE FOR TWO · MERRY CHRISTMAS 2026 ✦</footer>
+  </main>
+
+  <div class="reward-overlay" id="rewardOverlay" role="dialog" aria-modal="true" aria-labelledby="voucherTitle">
+    <div class="voucher">
+      <div class="voucher-top">A VERY SPECIAL CHRISTMAS GIFT</div>
+      <div class="voucher-star">✧ 🎄 ✧</div>
+      <h3 id="voucherTitle">You did it, my love!</h3>
+      <p class="voucher-sub">OFFICIAL LOVE REWARD · NO. 1225</p>
+      <div class="voucher-main">
+        <strong>專屬客製化實體獎勵一份 🎁</strong>
+        <p>恭喜妳成功解鎖所有我們的回憶！<br>憑此兌獎卡截圖，向 <span id="voucherFrom">Zucker</span> 領取妳的聖誕驚喜。</p>
+      </div>
+      <div class="voucher-code">VALID FOR MY FAVOURITE GIRL · FOREVER</div>
+      <div class="voucher-actions">
+        <button class="primary-btn" id="printVoucher" type="button">收藏／列印兌獎卡</button>
+        <button class="secondary-btn" id="closeReward" type="button">再看看這份驚喜</button>
+      </div>
+    </div>
+  </div>
+  <div class="mini-toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ============================================================
+       ✦ CUSTOMIZE HERE ✦
+       1) Names and reward text: edit the values below.
+       2) Photos: set `src` to an image path or URL, e.g. "photos/date-1.jpg".
+          Or use the photo-picker button on the page for a temporary preview.
+       3) Quiz: edit each question, its four options, and `answer` (0–3).
+          Example: answer: 2 means the THIRD option is correct.
+       ============================================================ */
+    const CONFIG = {
+      fromName: "Zucker",
+      toName: "my favourite person",
+      rewardTitle: "專屬客製化實體獎勵一份 🎁",
+      photos: [
+        { src: "", caption: "our favourite days ♡", placeholder: "OUR MEMORY NO. 01" },
+        { src: "", caption: "little moments, big love", placeholder: "OUR MEMORY NO. 02" },
+        { src: "", caption: "with you is my favourite place", placeholder: "OUR MEMORY NO. 03" }
+      ],
+      questions: [
+        {
+          question: "我們第一次約會的地點是？",
+          options: ["請填入回憶選項 A", "請填入回憶選項 B", "請填入回憶選項 C", "請填入回憶選項 D"],
+          answer: 0,
+          hint: "想想我們第一次單獨出門的那一天 ♡"
+        },
+        {
+          question: "我們第一次一起看的電影／影集是？",
+          options: ["請填入作品 A", "請填入作品 B", "請填入作品 C", "請填入作品 D"],
+          answer: 1,
+          hint: "這題妳一定記得，我們一起看過的。"
+        },
+        {
+          question: "我最喜歡和妳一起做的哪件小事？",
+          options: ["一起吃好吃的", "一起散步聊天", "一起旅行", "以上全部（偷偷選這個也可以）"],
+          answer: 3,
+          hint: "其實只要是和妳一起，好像都很喜歡。"
+        },
+        {
+          question: "如果明年冬天可以一起完成一件事，我最想要？",
+          options: ["一起去看雪", "一起去新的城市旅行", "一起佈置聖誕樹", "把每一天都過得很幸福"],
+          answer: 3,
+          hint: "最後一題了！答案藏在我想和妳一起度過的未來裡。"
+        }
+      ]
+    };
+
+    // Names and reward copy
+    document.getElementById("fromNameSign").textContent = CONFIG.fromName;
+    document.getElementById("voucherFrom").textContent = CONFIG.fromName;
+    document.querySelector(".voucher-main strong").textContent = CONFIG.rewardTitle;
+    document.title = `Our Little Christmas ♥ | ${CONFIG.fromName}`;
+
+    // Gentle falling snow: CSS animations keep this lightweight on phones.
+    const snowLayer = document.getElementById("snowLayer");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduceMotion) {
+      for (let i = 0; i < 34; i++) {
+        const flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = Math.random() > .45 ? "❄" : "·";
+        flake.style.setProperty("--left", `${Math.random() * 100}%`);
+        flake.style.setProperty("--size", `${7 + Math.random() * 12}px`);
+        flake.style.setProperty("--duration", `${9 + Math.random() * 13}s`);
+        flake.style.setProperty("--delay", `${-Math.random() * 20}s`);
+        flake.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
+        flake.style.setProperty("--opacity", `${.25 + Math.random() * .65}`);
+        snowLayer.appendChild(flake);
+      }
+    }
+
+    // Photo carousel. Local file selection uses object URLs only (no upload).
+    const photoStage = document.getElementById("photoStage");
+    const photoDots = document.getElementById("photoDots");
+    const galleryCounter = document.getElementById("galleryCounter");
+    let activePhoto = 0;
+    let uploadedPhotos = [];
+    let photoDeck = CONFIG.photos;
+
+    function safeText(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    }
+    function renderPhoto() {
+      const photo = photoDeck[activePhoto];
+      if (!photo) return;
+      const visual = photo.src
+        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}" loading="lazy">`
+        : `<div class="photo-placeholder"><div class="placeholder-content"><span>${safeText(photo.placeholder || `OUR MEMORY NO. ${String(activePhoto + 1).padStart(2,"0")}`)}</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>`;
+      photoStage.innerHTML = `<div class="polaroid"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}</div></div>`;
+      galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
+      photoDots.innerHTML = photoDeck.map((_, index) => `<button class="dot ${index === activePhoto ? "active" : ""}" type="button" aria-label="第 ${index + 1} 張照片" aria-pressed="${index === activePhoto}" data-index="${index}"></button>`).join("");
+    }
+    function movePhoto(step) {
+      activePhoto = (activePhoto + step + photoDeck.length) % photoDeck.length;
+      renderPhoto();
+    }
+    document.getElementById("prevPhoto").addEventListener("click", () => movePhoto(-1));
+    document.getElementById("nextPhoto").addEventListener("click", () => movePhoto(1));
+    photoDots.addEventListener("click", event => {
+      const button = event.target.closest("button[data-index]");
+      if (!button) return;
+      activePhoto = Number(button.dataset.index);
+      renderPhoto();
+    });
+    document.getElementById("photoInput").addEventListener("change", event => {
+      const files = [...event.target.files].filter(file => file.type.startsWith("image/")).slice(0, 8);
+      if (!files.length) return;
+      uploadedPhotos.forEach(url => URL.revokeObjectURL(url));
+      uploadedPhotos = files.map(file => URL.createObjectURL(file));
+      photoDeck = uploadedPhotos.map((src, index) => ({src, caption: files[index].name.replace(/\.[^.]+$/, "") || `our moment ${index + 1}`}));
+      activePhoto = 0;
+      renderPhoto();
+      showToast(`已放入 ${files.length} 張照片 ♡`);
+      event.target.value = "";
+    });
+    document.getElementById("resetPhotos").addEventListener("click", () => {
+      uploadedPhotos.forEach(url => URL.revokeObjectURL(url));
+      uploadedPhotos = [];
+      photoDeck = CONFIG.photos;
+      activePhoto = 0;
+      renderPhoto();
+    });
+    renderPhoto();
+
+    // Quiz: the next question appears only after a correct answer.
+    let questionIndex = 0;
+    let selectedAnswer = null;
+    let quizComplete = false;
+    const questionArea = document.getElementById("questionArea");
+    const quizCount = document.getElementById("quizCount");
+    const progressFill = document.getElementById("progressFill");
+    const letters = ["A", "B", "C", "D", "E", "F"];
+
+    function renderQuestion() {
+      const total = CONFIG.questions.length;
+      const q = CONFIG.questions[questionIndex];
+      selectedAnswer = null;
+      quizCount.textContent = `${String(questionIndex + 1).padStart(2,"0")} / ${String(total).padStart(2,"0")}`;
+      progressFill.style.width = `${(questionIndex / total) * 100}%`;
+      questionArea.innerHTML = `
+        <div class="question-label">QUESTION ${String(questionIndex + 1).padStart(2,"0")}</div>
+        <h3 class="question-title">${safeText(q.question)}</h3>
+        <div class="answer-list">
+          ${q.options.map((option, index) => `<button class="answer-option" type="button" data-answer="${index}" aria-pressed="false"><span class="option-letter">${letters[index] || index + 1}</span><span class="option-text">${safeText(option)}</span></button>`).join("")}
+        </div>
+        <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        <div class="quiz-actions"><span class="hint">${safeText(q.hint || "慢慢想，這可是我們的小秘密 ♡")}</span><button class="primary-btn" id="checkAnswer" type="button" disabled>確認答案 →</button></div>`;
+      questionArea.querySelectorAll(".answer-option").forEach(button => {
+        button.addEventListener("click", () => {
+          selectedAnswer = Number(button.dataset.answer);
+          questionArea.querySelectorAll(".answer-option").forEach(option => {
+            const active = option === button;
+            option.classList.toggle("selected", active);
+            option.setAttribute("aria-pressed", String(active));
+          });
+          document.getElementById("checkAnswer").disabled = false;
+          const feedback = document.getElementById("quizFeedback");
+          feedback.textContent = "選好了嗎？確認一下妳的答案吧。";
+          feedback.className = "quiz-feedback";
+        });
+      });
+      document.getElementById("checkAnswer").addEventListener("click", checkAnswer);
+    }
+
+    function checkAnswer() {
+      if (selectedAnswer === null || quizComplete) return;
+      const q = CONFIG.questions[questionIndex];
+      const feedback = document.getElementById("quizFeedback");
+      const checkButton = document.getElementById("checkAnswer");
+      if (selectedAnswer === q.answer) {
+        feedback.textContent = ["答對了！妳真的記得耶 ♡", "沒錯！這是我們的小小默契 ✨", "答對！獎勵離妳越來越近了 🎄"][questionIndex % 3];
+        feedback.className = "quiz-feedback success";
+        questionArea.querySelectorAll(".answer-option").forEach(option => option.disabled = true);
+        checkButton.disabled = true;
+        burst(window.innerWidth * .5, window.innerHeight * .58, 45);
+        window.setTimeout(() => {
+          questionIndex++;
+          if (questionIndex >= CONFIG.questions.length) finishQuiz();
+          else renderQuestion();
+        }, 850);
+      } else {
+        feedback.textContent = "哎呀，再想一下嘛！這段回憶妳一定記得的 ♡";
+        feedback.className = "quiz-feedback";
+        checkButton.disabled = true;
+        questionArea.querySelectorAll(".answer-option").forEach(option => {
+          option.classList.remove("selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        selectedAnswer = null;
+      }
+    }
+
+    function finishQuiz() {
+      quizComplete = true;
+      quizCount.textContent = `${String(CONFIG.questions.length).padStart(2,"0")} / ${String(CONFIG.questions.length).padStart(2,"0")}`;
+      progressFill.style.width = "100%";
+      questionArea.innerHTML = `<div class="quiz-finish"><div class="finish-icon">🎉💗🎄</div><h3>所有回憶都答對了！</h3><p>看來我們收藏的每一個小瞬間，妳都有好好放在心上。妳的聖誕驚喜已經準備好了！</p><button class="primary-btn" id="openVoucher" type="button">打開我的聖誕禮物 ✨</button></div>`;
+      burst(window.innerWidth * .5, window.innerHeight * .48, 160);
+      document.getElementById("openVoucher").addEventListener("click", () => {
+        document.getElementById("rewardOverlay").classList.add("show");
+        burst(window.innerWidth * .5, window.innerHeight * .45, 190);
+      });
+    }
+    renderQuestion();
+
+    // Canvas confetti / fireworks. Limited particle count for mobile performance.
+    const canvas = document.getElementById("effectsCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let animationFrame = null;
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.style.width = `${window.innerWidth}px`;
+      canvas.style.height = `${window.innerHeight}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+    function burst(x, y, amount = 90) {
+      if (reduceMotion) return;
+      const palette = ["#f5d98d", "#fff8ec", "#c76b78", "#9fc5a7", "#d9aa61", "#e9e4d7"];
+      for (let i = 0; i < amount; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1.3 + Math.random() * 5.2;
+        particles.push({x, y, vx:Math.cos(angle) * speed, vy:Math.sin(angle) * speed - 1.2, gravity:.075 + Math.random() * .06, size:2 + Math.random() * 4, life:55 + Math.random() * 45, color:palette[Math.floor(Math.random() * palette.length)], rotation:Math.random() * 6, spin:(Math.random() - .5) * .18});
+      }
+      if (!animationFrame) animateParticles();
+    }
+    function animateParticles() {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += p.gravity; p.vx *= .992; p.life--; p.rotation += p.spin;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rotation); ctx.globalAlpha = Math.min(1, p.life / 22); ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 1.7); ctx.restore();
+      });
+      if (particles.length) animationFrame = requestAnimationFrame(animateParticles);
+      else { cancelAnimationFrame(animationFrame); animationFrame = null; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+    document.getElementById("printVoucher").addEventListener("click", () => window.print());
+    document.getElementById("closeReward").addEventListener("click", () => document.getElementById("rewardOverlay").classList.remove("show"));
+    document.getElementById("rewardOverlay").addEventListener("click", event => {
+      if (event.target.id === "rewardOverlay") event.currentTarget.classList.remove("show");
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") document.getElementById("rewardOverlay").classList.remove("show");
+    });
+  </script>
+</body>
+</html>

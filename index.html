@@ -317,7 +317,7 @@
     .intro-screen.opening .envelope-flap { transform:rotateX(180deg); }
     .intro-screen.opening .envelope-letter { top:-43%; transform:translateY(-28%) scale(1.04); }
     .intro-screen.opening .wax-seal { opacity:0; transform:translate(-50%,-50%) scale(.3) rotate(35deg); }
-    .intro-screen.opening .envelope-glow { animation:envelopeBurst 2.15s cubic-bezier(.14,.72,.22,1) forwards; }
+    .intro-screen.opening .envelope-glow { z-index:9; box-shadow:0 0 90px 40px rgba(255,226,155,.22); animation:envelopeBurst 2.15s cubic-bezier(.14,.72,.22,1) forwards; }
     @keyframes envelopeBurst {
       0% { opacity:0; transform:translate(-50%,-50%) scale(.2); }
       18% { opacity:1; }

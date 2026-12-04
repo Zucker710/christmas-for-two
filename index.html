@@ -139,6 +139,8 @@
     .section-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:0 3px 20px; }
     .section-kicker { display:block; margin-bottom:7px; color:var(--gold); font-family:Georgia,serif; font-size:10px; letter-spacing:.24em; text-transform:uppercase; }
     h2 { margin:0; color:var(--cream); font-family:Georgia,"Noto Serif TC",serif; font-size:clamp(25px, 5vw, 36px); font-weight:500; letter-spacing:.02em; }
+    .section-heading h2 { white-space:nowrap; }
+    @media (max-width:420px) { .section-heading.section-heading { flex-direction:column; align-items:flex-start; gap:8px; } .section-heading .section-note { max-width:none; text-align:left; font-size:12px; } .section-heading .section-note br { display:none; } }
     .section-note { max-width:200px; color:#aebdb2; font-size:11px; line-height:1.7; text-align:right; }
 
     .gallery-panel { position:relative; overflow:hidden; padding:22px; border:1px solid rgba(251,239,194,.2); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,248,236,.09),rgba(255,255,255,.035)); }
@@ -625,7 +627,7 @@
       <div class="hero-copy">
         <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
         <h1 id="heroTitle">Our Little<span>Christmas</span></h1>
-        <p class="hero-message">今年的聖誕願望很簡單。<br>有雪、有燈、有一點點驚喜，<br>還有每一個想和妳一起收藏的日子。</p>
+        <p class="hero-message">今年的聖誕節，<br>很幸運有了妳可以和我一起度過。<br>所以我想用這封電子卡片，<br>讓妳愛上這個美好的節日。</p>
         <div class="hero-sign">A tiny page, just for us <span>♥︎</span></div>
       </div>
       <div class="hero-art">
@@ -664,8 +666,8 @@
 
     <section class="section" id="memories">
       <div class="section-heading">
-        <div><span class="section-kicker">OUR LITTLE MOMENTS</span><h2>把回憶放進相框裡</h2></div>
-        <div class="section-note">一張一張，都是<br>只屬於我們的故事。</div>
+        <div><span class="section-kicker">OUR LITTLE MOMENTS</span><h2>我們的小小時光</h2></div>
+        <div class="section-note">我們再一起用照片<br>繼續撰寫我們的故事吧</div>
       </div>
       <div class="gallery-panel">
         <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter">01 / 03</span></div>
@@ -687,8 +689,8 @@
 
     <section class="section" id="quiz">
       <div class="section-heading">
-        <div><span class="section-kicker">A LITTLE MEMORY GAME</span><h2>妳有多了解我們？</h2></div>
-        <div class="section-note">答對所有小問題，<br>就能解鎖聖誕驚喜。</div>
+        <div><span class="section-kicker">A LITTLE MEMORY GAME</span><h2>聖誕機智問答！</h2></div>
+        <div class="section-note">全對就可以得到<br>你家小寶的神秘聖誕小禮物</div>
       </div>
       <div class="light-stage" id="lightStage">
         <svg viewBox="0 0 300 250" role="img" aria-label="點亮聖誕樹">

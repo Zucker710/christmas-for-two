@@ -107,6 +107,18 @@
     .hero-art { position:relative; align-self:stretch; min-height:380px; overflow:hidden; isolation:isolate; border:1px solid rgba(246,223,138,.45); border-radius:180px 180px 22px 22px; box-shadow:0 18px 36px rgba(0,0,0,.3); }
     .scene { position:absolute; inset:0; width:100%; height:100%; display:block; }
     .scene .px { transition:transform .3s ease-out; }
+    .scene .px:not(:has(.egg)) { pointer-events:none; }
+    .egg { cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent; }
+    .egg-ring { fill:rgba(246,223,138,.35); stroke:#fff3c4; stroke-width:2; transform-box:fill-box; transform-origin:center; animation:eggPulse 1.4s ease-in-out infinite alternate; pointer-events:none; }
+    .egg.found .egg-ring { display:none; }
+    .egg:focus-visible { filter:drop-shadow(0 0 5px #fff3c4); }
+    .egg.hop { animation:eggHop .6s ease; }
+    @keyframes eggPulse { from { transform:scale(.65); opacity:.55; } to { transform:scale(1.2); opacity:1; } }
+    @keyframes eggHop { 35% { transform:translateY(-8px); } 65% { transform:translateY(1px); } }
+    .egg-bubble { position:absolute; z-index:3; left:20px; right:20px; padding:14px 16px; border:1px solid #f6df8a; border-radius:16px; color:#33473c; background:rgba(255,249,236,.97); box-shadow:0 12px 28px rgba(0,0,0,.3); font-family:"LXGW WenKai TC",serif; font-size:16px; line-height:1.75; text-align:center; opacity:0; visibility:hidden; transform:translateY(8px) scale(.96); transition:opacity .3s, transform .3s, visibility .3s; pointer-events:none; }
+    .egg-bubble.top { top:24%; } .egg-bubble.bottom { bottom:46px; }
+    .egg-bubble.show { opacity:1; visibility:visible; transform:none; }
+    .egg-hint { position:absolute; z-index:2; left:50%; bottom:10px; margin:0; padding:4px 12px; border-radius:99px; color:#fbefc2; background:rgba(12,38,32,.82); font-size:11px; letter-spacing:.06em; white-space:nowrap; transform:translateX(-50%); pointer-events:none; }
     .stars circle { animation:treeLight 2.6s ease-in-out infinite alternate; } .stars circle:nth-child(3n) { animation-delay:.9s; } .stars circle:nth-child(4n) { animation-delay:1.7s; }
     .bulb .halo { opacity:.18; } .bulb { animation:treeLight 1.7s ease-in-out infinite alternate; } .bulb:nth-of-type(2n) { animation-delay:.8s; }
     .tree-lights circle { animation:treeLight 1.9s ease-in-out infinite alternate; }
@@ -122,13 +134,13 @@
     .gallery-panel { position:relative; overflow:hidden; padding:22px; border:1px solid rgba(251,239,194,.2); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,248,236,.09),rgba(255,255,255,.035)); }
     .gallery-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; color:#bdcbbf; font-size:11px; letter-spacing:.08em; }
     .gallery-counter { color:var(--gold-soft); font-family:Georgia,serif; letter-spacing:.16em; }
-    .photo-stage { min-height:500px; display:grid; place-items:center; position:relative; touch-action:pan-y pinch-zoom; user-select:none; }
+    .photo-stage { min-height:545px; display:grid; place-items:center; position:relative; touch-action:pan-y pinch-zoom; user-select:none; }
     .polaroid.portrait { width:min(88%,320px); }
     .polaroid.portrait .photo-image { aspect-ratio:3 / 4; }
     .polaroid.enter { animation:photoIn .45s ease both; }
     @keyframes photoIn { from { opacity:0; transform:translateX(var(--from,24px)) rotate(1.5deg); } }
     .photo-image { -webkit-user-drag:none; }
-    .polaroid { width:min(100%, 420px); padding:13px 13px 48px; position:relative; transform:rotate(-1.2deg); background:#fffdf8; box-shadow:0 15px 38px rgba(0,0,0,.28); transition:transform .35s ease; }
+    .polaroid { width:min(100%, 420px); padding:13px 13px 12px; position:relative; transform:rotate(-1.2deg); background:#fffdf8; box-shadow:0 15px 38px rgba(0,0,0,.28); transition:transform .35s ease; }
     .polaroid:hover { transform:rotate(0deg) translateY(-3px); }
     .photo-image, .photo-placeholder { display:block; width:100%; aspect-ratio: 4 / 3; object-fit:cover; background:#e7e4d8; }
     .photo-placeholder { display:grid; place-items:center; position:relative; overflow:hidden; color:#fff8ec; text-align:center; background:radial-gradient(circle at 30% 22%, rgba(255,255,255,.25), transparent 35%),linear-gradient(145deg,#718d78,#274a3d 60%,#8c3b49); }
@@ -138,7 +150,8 @@
     .placeholder-content { position:relative; z-index:1; padding:12px; }
     .placeholder-content b { display:block; margin:3px 0; font-family:Georgia,serif; font-size:25px; font-weight:500; }
     .placeholder-content span { font-size:12px; letter-spacing:.12em; }
-    .photo-caption { position:absolute; left:12px; right:12px; bottom:13px; color:#546257; text-align:center; font-family:"Segoe Print","Bradley Hand",cursive; font-size:15px; }
+    .photo-caption { min-height:80px; display:flex; flex-direction:column; justify-content:center; padding-top:9px; color:#46554a; text-align:center; font-family:"LXGW WenKai TC","Noto Serif TC",serif; font-size:15px; line-height:1.65; text-wrap:balance; }
+    .photo-caption small, .lb-figure figcaption small { display:block; margin-top:3px; font-family:Georgia,serif; font-size:10px; letter-spacing:.14em; opacity:.65; }
     .photo-sticker { position:absolute; right:-17px; top:-20px; z-index:2; width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:var(--berry); color:#fff8ec; font-size:24px; box-shadow:0 5px 14px rgba(0,0,0,.22); transform:rotate(10deg); }
     .gallery-controls { display:flex; align-items:center; justify-content:center; gap:15px; margin-top:21px; }
     .round-btn { width:42px; height:42px; display:grid; place-items:center; border:1px solid rgba(251,239,194,.4); border-radius:50%; color:var(--cream); background:rgba(255,255,255,.06); cursor:pointer; font-size:18px; transition:.2s; }
@@ -211,6 +224,20 @@
     .test-panel div { display:grid; gap:7px; padding:0 10px 10px; }
     .test-panel button { min-height:40px; border:1px solid rgba(246,223,138,.5); border-radius:99px; color:#fff8ec; background:transparent; font-size:12px; cursor:pointer; }
 
+    .photo-image[role="button"] { cursor:zoom-in; }
+    .zoom-hint { margin:14px 0 -8px; color:#a9bcae; font-size:11px; text-align:center; letter-spacing:.08em; }
+    .lightbox { position:fixed; inset:0; z-index:90; display:flex; flex-direction:column; align-items:center; gap:12px; padding:max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom)); background:rgba(4,14,12,.97); touch-action:pinch-zoom; user-select:none; animation:fadeIn .25s ease both; }
+    .lightbox[hidden] { display:none; }
+    .lb-btn { flex:0 0 auto; width:48px; height:48px; border:1px solid rgba(246,223,138,.5); border-radius:50%; color:#fff8ec; background:rgba(255,255,255,.07); font-size:20px; cursor:pointer; }
+    .lb-close { align-self:flex-end; }
+    .lb-figure { flex:1; min-height:0; width:100%; margin:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+    .lb-figure img { min-height:0; max-width:100%; max-height:calc(100% - 112px); object-fit:contain; border:8px solid #fffdf8; box-shadow:0 18px 50px rgba(0,0,0,.45); -webkit-user-drag:none; }
+    .lb-figure img.enter { animation:photoIn .4s ease both; }
+    .lb-figure figcaption { max-width:520px; text-wrap:balance; color:#fbefc2; font-family:"LXGW WenKai TC",serif; font-size:16px; line-height:1.7; text-align:center; }
+    .lb-controls { display:flex; align-items:center; gap:22px; color:#fbefc2; font-size:13px; letter-spacing:.12em; }
+    body.viewing { overflow:hidden; }
+    body.viewing .music-btn, body.viewing .test-panel, body.viewing .mini-toast { visibility:hidden; }
+
     /* Full-screen prize reveal */
     .reward-overlay { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(5,18,15,.83); backdrop-filter:blur(8px); }
     .reward-overlay.show { display:flex; animation:fadeIn .35s ease both; }
@@ -248,11 +275,11 @@
       .section-heading { align-items:start; }
       .section-note { max-width:135px; font-size:10px; }
       .gallery-panel { padding:16px 13px 18px; }
-      .photo-stage { min-height:calc(min((100vw - 52px) * .88, 320px) * 1.3 + 40px); }
+      .photo-stage { min-height:calc(min((100vw - 52px) * .88, 320px) * 1.3 + 90px); }
       .polaroid.portrait { width:min(88%,320px); }
-      .polaroid { width:min(88%,360px); padding:10px 10px 42px; }
+      .polaroid { width:min(88%,360px); padding:10px 10px 8px; }
       .photo-sticker { width:47px; height:47px; right:-13px; top:-16px; font-size:20px; }
-      .photo-caption { bottom:10px; font-size:13px; }
+      .photo-caption { font-size:14px; }
       .quiz-card { padding:22px 17px; }
       .quiz-actions { align-items:end; }
       .hint { max-width:135px; }
@@ -273,7 +300,7 @@
       .page-shell,.snow-layer,#effectsCanvas,.mini-toast { display:none !important; }
       .reward-overlay { position:static; display:flex !important; padding:0; background:#fff; }
       .voucher { box-shadow:none; }
-      .voucher-actions, .coupon-buttons, .music-btn, .test-panel { display:none !important; }
+      .voucher-actions, .coupon-buttons, .coupon-btn.share, .music-btn, .test-panel, .lightbox { display:none !important; }
       .reward-coupon { animation:none !important; break-inside:avoid; }
     }
   
@@ -457,6 +484,7 @@
     .coupon-state { color:#6f6a55; font-size:11px; }
     .coupon-buttons { display:flex; gap:7px; margin-left:auto; }
     .coupon-btn { min-height:40px; padding:7px 17px; border:1px solid #8e2839; border-radius:99px; color:#8e2839; background:transparent; font-size:12px; cursor:pointer; }
+    .coupon-btn.share { flex:1 0 100%; border-style:dashed; background:#fff6dc; }
     .coupon-btn.solid { color:#fff8ec; background:#8e2839; }
     .coupon-btn:disabled { border-color:#c9c2b0; color:#9a9484; cursor:default; }
     .coupon-stamp { position:absolute; top:7px; right:16px; z-index:2; padding:3px 8px; border:3px double #b0293c; border-radius:8px; color:#b0293c; background:rgba(255,249,236,.55); font-family:"LXGW WenKai TC",serif; font-size:13px; font-weight:700; line-height:1.2; text-align:center; transform:rotate(-6deg); pointer-events:none; opacity:.9; }
@@ -574,21 +602,21 @@
         <p class="hero-message">今年的聖誕願望很簡單。<br>有雪、有燈、有一點點驚喜，<br>還有每一個想和妳一起收藏的日子。</p>
         <div class="hero-sign">A tiny page, just for us <span>♥</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art">
         <svg class="scene" id="heroScene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
           <rect x="-40" y="-40" width="480" height="460" fill="url(#skyFill)"/>
           <g class="px" data-depth="2"><g class="stars" fill="#fdf4c8"><circle cx="173" cy="48" r="1.8"/><circle cx="341" cy="22" r="0.8"/><circle cx="282" cy="34" r="1.3"/><circle cx="306" cy="24" r="1"/><circle cx="27" cy="32" r="1.8"/><circle cx="222" cy="27" r="1"/><circle cx="54" cy="151" r="1.8"/><circle cx="38" cy="154" r="0.8"/><circle cx="122" cy="170" r="0.8"/><circle cx="303" cy="159" r="1.8"/><circle cx="33" cy="66" r="0.8"/><circle cx="293" cy="44" r="1.3"/><circle cx="222" cy="46" r="0.8"/><circle cx="300" cy="88" r="1"/><circle cx="60" cy="158" r="1"/><circle cx="198" cy="34" r="0.8"/><circle cx="296" cy="25" r="1"/><circle cx="262" cy="146" r="1.8"/><circle cx="168" cy="129" r="1.8"/><circle cx="193" cy="86" r="1"/><circle cx="100" cy="72" r="0.8"/><circle cx="302" cy="86" r="1.8"/><circle cx="183" cy="124" r="1.3"/><circle cx="319" cy="28" r="0.8"/><circle cx="270" cy="117" r="1"/><circle cx="183" cy="48" r="1.8"/><circle cx="223" cy="20" r="0.8"/><circle cx="293" cy="156" r="1.3"/><circle cx="182" cy="99" r="1.8"/><circle cx="304" cy="126" r="0.8"/><circle cx="55" cy="79" r="1.8"/><circle cx="364" cy="26" r="0.8"/><circle cx="382" cy="89" r="1.8"/><circle cx="153" cy="108" r="1.3"/></g></g>
-          <g class="px" data-depth="4"><circle cx="296" cy="126" r="66" fill="url(#moonGlow)"/><circle cx="296" cy="126" r="34" fill="url(#goldFill)"/><circle cx="285" cy="117" r="6" fill="#e5c96e" opacity=".5"/><circle cx="308" cy="137" r="4" fill="#e5c96e" opacity=".5"/></g>
+          <g class="px" data-depth="4"><circle cx="296" cy="126" r="66" fill="url(#moonGlow)"/><g class="egg" data-egg="moon" role="button" tabindex="0" aria-label="月亮的悄悄話"><circle cx="296" cy="126" r="34" fill="url(#goldFill)"/><circle cx="285" cy="117" r="6" fill="#e5c96e" opacity=".5"/><circle cx="308" cy="137" r="4" fill="#e5c96e" opacity=".5"/><circle cx="296" cy="126" r="48" fill="transparent"/><circle class="egg-ring" cx="322" cy="100" r="7"/></g></g>
           <g class="px" data-depth="6"><path d="M-40 232 C40 180 100 196 160 222 C230 250 290 170 440 206 V420 H-40 Z" fill="#40695f"/><path transform="translate(18 232) scale(0.55)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(45 226) scale(0.7)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(76 236) scale(0.45)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(150 222) scale(0.4)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(285 224) scale(0.5)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(318 214) scale(0.75)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(352 226) scale(0.55)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(388 218) scale(0.7)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/></g>
           <g class="px" data-depth="10">
             <path d="M-40 272 C50 230 120 246 200 270 C280 292 350 244 440 252 V420 H-40 Z" fill="#a9c4bd"/>
-            <ellipse cx="86" cy="268" rx="70" ry="20" fill="url(#windowGlow)"/>
+            <g class="egg" data-egg="cabin" role="button" tabindex="0" aria-label="小屋裡的悄悄話"><ellipse cx="86" cy="268" rx="70" ry="20" fill="url(#windowGlow)"/>
             <path d="M44 216 h84 v52 h-84 z" fill="#6e3f32"/><path d="M34 220 L86 178 L138 220 Z" fill="#4c2a28"/>
             <path d="M32 221 L86 176 L140 221 L132 222 L86 186 L40 222 Z" fill="#f4faf7"/>
             <path d="M106 182 h12 v22 l-12 -10 z" fill="#4c2a28"/><path d="M104 180 h16 v5 h-16 z" fill="#f4faf7"/>
             <rect x="55" y="229" width="18" height="18" rx="2" fill="#f6df8a"/><path d="M64.0 229v18M55 238.0h18" stroke="#7a4a2c" stroke-width="2"/><rect x="99" y="229" width="18" height="18" rx="2" fill="#f6df8a"/><path d="M108.0 229v18M99 238.0h18" stroke="#7a4a2c" stroke-width="2"/>
             <path d="M78 268 v-26 a8 8 0 0 1 16 0 v26 z" fill="#e8b95c"/>
-            <circle cx="86" cy="206" r="6" fill="#f6df8a"/>
+            <circle cx="86" cy="206" r="6" fill="#f6df8a"/><rect x="30" y="168" width="112" height="104" fill="transparent"/><circle class="egg-ring" cx="86" cy="172" r="7"/></g>
             <path transform="translate(168 258) scale(0.85)" fill="#24574a" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(372 254) scale(1.05)" fill="#24574a" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/>
           </g>
           <g class="px" data-depth="15">
@@ -598,11 +626,13 @@
               <g class="tree-lights" fill="#f6df8a"><circle cx="104" cy="58" r="3.6"/><circle cx="86" cy="94" r="3.6"/><circle cx="128" cy="96" r="3.6"/><circle cx="97" cy="124" r="3.6"/><circle cx="60" cy="146" r="3.6"/><circle cx="146" cy="142" r="3.6"/><circle cx="96" cy="171" r="3.6"/><circle cx="130" cy="157" r="3.6"/><circle cx="52" cy="167" r="3.6"/></g>
             </svg>
             <use href="#art-gift" x="142" y="300" width="40" height="40"/>
-            <use href="#art-deer" x="302" y="262" width="76" height="83"/>
+            <g class="egg" data-egg="deer" role="button" tabindex="0" aria-label="馴鹿的悄悄話"><use href="#art-deer" x="302" y="262" width="76" height="83"/><rect x="298" y="256" width="84" height="92" fill="transparent"/><circle class="egg-ring" cx="370" cy="266" r="7"/></g>
           </g>
           <g class="px" data-depth="8"><g class="string-lights" fill="#f6df8a"><path d="M-20 62 Q70 128 168 70" fill="none" stroke="#7f9488" stroke-width="1"/><path d="M168 70 Q300 142 420 66" fill="none" stroke="#7f9488" stroke-width="1"/><g class="bulb"><circle class="halo" cx="3" cy="82" r="9"/><ellipse cx="3" cy="82" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="26" cy="92" r="9"/><ellipse cx="26" cy="92" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="49" cy="99" r="9"/><ellipse cx="49" cy="99" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="72" cy="102" r="9"/><ellipse cx="72" cy="102" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="96" cy="101" r="9"/><ellipse cx="96" cy="101" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="120" cy="96" r="9"/><ellipse cx="120" cy="96" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="144" cy="88" r="9"/><ellipse cx="144" cy="88" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="201" cy="91" r="9"/><ellipse cx="201" cy="91" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="233" cy="102" r="9"/><ellipse cx="233" cy="102" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="265" cy="108" r="9"/><ellipse cx="265" cy="108" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="297" cy="110" r="9"/><ellipse cx="297" cy="110" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="328" cy="107" r="9"/><ellipse cx="328" cy="107" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="359" cy="100" r="9"/><ellipse cx="359" cy="100" rx="3.2" ry="4.6"/></g><g class="bulb"><circle class="halo" cx="390" cy="88" r="9"/><ellipse cx="390" cy="88" rx="3.2" ry="4.6"/></g></g></g>
           <g class="px" data-depth="24"><path d="M-40 366 C40 338 110 364 190 366 C280 368 340 338 440 354 V430 H-40 Z" fill="#fbfffd"/></g>
         </svg>
+        <div class="egg-bubble" id="eggBubble" role="status" aria-live="polite"></div>
+        <p class="egg-hint" id="eggHint">✦ 點點看小屋、月亮和馴鹿</p>
       </div>
     </section>
 
@@ -620,6 +650,7 @@
             <div class="photo-caption">our favourite days ♡</div>
           </div>
         </div>
+        <p class="zoom-hint">點一下照片可以放大 ♡</p>
         <div class="gallery-controls">
           <button class="round-btn" id="prevPhoto" type="button" aria-label="上一張照片">‹</button>
           <div class="dots" id="photoDots" aria-label="選擇照片"></div>
@@ -704,6 +735,18 @@
       <button type="button" id="testReset">清除測試紀錄並重來</button>
     </div>
   </details>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片全螢幕檢視" hidden>
+    <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
+    <figure class="lb-figure" id="lbFigure">
+      <img id="lbImage" alt="" draggable="false">
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <div class="lb-controls">
+      <button class="lb-btn" id="lbPrev" type="button" aria-label="上一張">‹</button>
+      <span id="lbCounter"></span>
+      <button class="lb-btn" id="lbNext" type="button" aria-label="下一張">›</button>
+    </div>
+  </div>
   <button class="music-btn" id="musicToggle" type="button" hidden aria-pressed="false" aria-label="關閉音樂">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg>
   </button>
@@ -728,13 +771,18 @@
         { id: "outing", total: 5, icon: "🎡", title: "一起出去玩券", amount: "× 5", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
       ],
       photos: [
-        { src: "photos/web/01-2026-06-16.jpg", width: 900, height: 1600, caption: "a little day to remember · 2026.06.16" },
-        { src: "photos/web/02-2026-07-10.jpg", width: 1600, height: 1200, caption: "one of our favourite moments · 2026.07.10" },
-        { src: "photos/web/03-2026-08-18.jpg", width: 900, height: 1600, caption: "together, always · 2026.08.18" },
-        { src: "photos/web/04-2026-08-18.jpg", width: 900, height: 1600, caption: "another little memory · 2026.08.18" },
-        { src: "photos/web/05-2026-10-12.jpg", width: 1600, height: 1067, caption: "a day I want to keep · 2026.10.12" },
-        { src: "photos/web/06-2026-11-12.jpg", width: 900, height: 1600, caption: "our latest chapter · 2026.11.12" }
+        { src: "photos/web/01-2026-06-16.jpg", width: 900, height: 1600, caption: "是我們在新崛江時的拍貼，那天的成果真的超級滿意", date: "2026.06.16" },
+        { src: "photos/web/02-2026-07-10.jpg", width: 1600, height: 1200, caption: "寶貝在我生日送蛋糕來，超級感動", date: "2026.07.10" },
+        { src: "photos/web/03-2026-08-18.jpg", width: 900, height: 1600, caption: "嘿嘿，是小寶準備的小禮物", date: "2026.08.18" },
+        { src: "photos/web/04-2026-08-18.jpg", width: 900, height: 1600, caption: "希望妳喜歡我準備的針織花和烏薩奇呦！", date: "2026.08.18" },
+        { src: "photos/web/05-2026-10-12.jpg", width: 1600, height: 1067, caption: "台東的夜景咖啡廳，雖然去程路上有點可怕，還好風景很漂亮！", date: "2026.10.12" },
+        { src: "photos/web/06-2026-11-12.jpg", width: 900, height: 1600, caption: "是我們在及時樂的時候，嘿嘿", date: "2026.11.12" }
       ],
+      eggs: {
+        cabin: "這次聖誕節，有小寶在我家一起度過！",
+        moon: "希望有一天可以和我家寶貝一起看看極光呢",
+        deer: "也想和寶貝真的去芬蘭看看真的聖誕馴鹿！"
+      },
       questions: [
         {
           question: "我們的第一張拍貼是在哪裡拍的呢？",
@@ -812,10 +860,10 @@
       const photo = photoDeck[activePhoto];
       if (!photo) return;
       const visual = photo.src
-        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}" draggable="false" decoding="async">`
+        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button">`
         : `<div class="photo-placeholder"><div class="placeholder-content"><span>${safeText(photo.placeholder || `OUR MEMORY NO. ${String(activePhoto + 1).padStart(2,"0")}`)}</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>`;
       const shape = photo.height > photo.width ? " portrait" : "";
-      photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}</div></div>`;
+      photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}<small>${safeText(photo.date || "")}</small></div></div>`;
       galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
       photoDots.innerHTML = photoDeck.map((_, index) => `<button class="dot ${index === activePhoto ? "active" : ""}" type="button" aria-label="第 ${index + 1} 張照片" aria-pressed="${index === activePhoto}" data-index="${index}"></button>`).join("");
     }
@@ -846,6 +894,66 @@
       });
     }
 
+    // Full-screen viewer.
+    const lightbox = document.getElementById("lightbox");
+    const lbImage = document.getElementById("lbImage");
+    let lastSwipe = 0;
+    function renderLightbox(direction = 0) {
+      const photo = photoDeck[activePhoto];
+      lbImage.src = photo.src;
+      lbImage.alt = `我們的合照 ${activePhoto + 1}`;
+      document.getElementById("lbCaption").innerHTML = `${safeText(photo.caption)}<small>${safeText(photo.date || "")}</small>`;
+      document.getElementById("lbCounter").textContent = `${activePhoto + 1} / ${photoDeck.length}`;
+      lbImage.classList.remove("enter");
+      if (direction) { lbImage.style.setProperty("--from", `${direction * 40}px`); void lbImage.offsetWidth; lbImage.classList.add("enter"); }
+    }
+    function openLightbox() {
+      lightbox.hidden = false;
+      document.body.classList.add("viewing");
+      renderLightbox();
+      document.getElementById("lbClose").focus();
+    }
+    function closeLightbox() {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.classList.remove("viewing");
+      const image = photoStage.querySelector(".photo-image");
+      if (image) image.focus({ preventScroll: true });
+    }
+    function moveLightbox(step) { movePhoto(step); renderLightbox(Math.sign(step)); }
+    photoStage.addEventListener("click", event => {
+      if (event.target.closest(".photo-image") && Date.now() - lastSwipe > 350) openLightbox();
+    });
+    photoStage.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target.closest(".photo-image")) { event.preventDefault(); openLightbox(); }
+    });
+    document.getElementById("lbClose").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrev").addEventListener("click", () => moveLightbox(-1));
+    document.getElementById("lbNext").addEventListener("click", () => moveLightbox(1));
+    lightbox.addEventListener("click", event => {
+      if ((event.target === lightbox || event.target.id === "lbFigure") && Date.now() - lastSwipe > 350) closeLightbox();
+    });
+    let lbStart = null, lbFingers = 0;
+    lightbox.addEventListener("pointerdown", event => {
+      lbFingers = event.isPrimary ? 1 : lbFingers + 1;
+      lbStart = lbFingers === 1 && !event.target.closest("button") ? { x: event.clientX, y: event.clientY } : null;
+    });
+    lightbox.addEventListener("pointerup", event => {
+      if (!lbStart) return;
+      const dx = event.clientX - lbStart.x, dy = event.clientY - lbStart.y;
+      lbStart = null;
+      if (window.visualViewport && window.visualViewport.scale > 1.05) return;   // zoomed in: let the finger pan
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { lastSwipe = Date.now(); moveLightbox(dx < 0 ? 1 : -1); }
+      else if (dy > 90 && dy > Math.abs(dx) * 1.3) { lastSwipe = Date.now(); closeLightbox(); }
+    });
+    lightbox.addEventListener("pointercancel", () => { lbStart = null; });
+    document.addEventListener("keydown", event => {
+      if (lightbox.hidden) return;
+      if (event.key === "Escape") closeLightbox();
+      if (event.key === "ArrowLeft") moveLightbox(-1);
+      if (event.key === "ArrowRight") moveLightbox(1);
+    });
+
     // Swipe left / right on the photo to switch.
     let swipeStart = null;
     photoStage.addEventListener("pointerdown", event => {
@@ -856,7 +964,7 @@
       const dx = event.clientX - swipeStart.x;
       const dy = event.clientY - swipeStart.y;
       swipeStart = null;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) movePhoto(dx < 0 ? 1 : -1);
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) { lastSwipe = Date.now(); movePhoto(dx < 0 ? 1 : -1); }
     });
     photoStage.addEventListener("pointercancel", () => { swipeStart = null; });
 
@@ -1211,7 +1319,7 @@
 
     document.addEventListener("pointerdown", event => {
       if (!document.body.classList.contains("intro-complete") || reduceMotion) return;
-      if (event.target.closest("button,a,input,label,select,textarea,.answer-option,.voucher,[role='dialog']")) return;
+      if (event.target.closest("button,a,input,label,select,textarea,summary,.answer-option,.voucher,.egg,.egg-bubble,.photo-image,[role='dialog']")) return;
       const layer = document.getElementById("clickSnowLayer");
       const glyphs = ["❄","❅","✧","✦"];
       for (let i = 0; i < 10; i++) {
@@ -1249,13 +1357,14 @@
         const buttons = confirmingId === reward.id
           ? '<button class="coupon-btn" type="button" data-cancel="' + reward.id + '">再想想</button><button class="coupon-btn solid" type="button" data-confirm="' + reward.id + '">確定使用</button>'
           : '<button class="coupon-btn" type="button" data-use="' + reward.id + '"' + (left ? "" : " disabled") + '>' + (left ? "使用" : "已用完") + '</button>';
+        const share = used && confirmingId !== reward.id ? '<button class="coupon-btn share" type="button" data-share="' + reward.id + '">傳給 ' + safeText(CONFIG.fromName) + ' 💌</button>' : "";
         const stamp = used && confirmingId !== reward.id ? '<div class="coupon-stamp' + (freshId === reward.id ? " fresh" : "") + '">已使用<small>' + safeText(record.last || "") + '</small></div>' : "";
         return '<article class="reward-coupon' + (used ? " used" : "") + '" data-id="' + reward.id + '">' + stamp +
           '<div class="coupon-icon" aria-hidden="true">' + safeText(reward.icon) + '</div>' +
           '<div class="coupon-copy"><small>' + safeText(reward.subtitle) + '</small>' +
           '<strong>' + safeText(reward.title) + '</strong><p>' + safeText(reward.detail) + '</p></div>' +
           '<div class="coupon-amount">' + amount + '</div>' +
-          '<div class="coupon-use"><span class="coupon-state" aria-live="polite">' + (confirmingId === reward.id ? "確定要使用一次嗎？" : state) + '</span><span class="coupon-buttons">' + buttons + '</span></div></article>';
+          '<div class="coupon-use"><span class="coupon-state" aria-live="polite">' + (confirmingId === reward.id ? "確定要使用一次嗎？" : state) + '</span><span class="coupon-buttons">' + buttons + '</span>' + share + '</div></article>';
       }).join("");
       // Only pop the cards in when the overlay opens, not on every re-render.
       if (document.getElementById("rewardOverlay").classList.contains("show")) rewardsElement.querySelectorAll(".reward-coupon").forEach(card => card.style.animation = "none");
@@ -1263,7 +1372,8 @@
     rewardsElement.addEventListener("click", event => {
       const button = event.target.closest("button");
       if (!button || button.disabled) return;
-      const { use, cancel, confirm } = button.dataset;
+      const { use, cancel, confirm, share } = button.dataset;
+      if (share) { shareCoupon(share); return; }
       if (use) { confirmingId = use; renderCoupons(); rewardsElement.querySelector('[data-cancel="' + use + '"]').focus(); return; }
       if (cancel) { confirmingId = null; renderCoupons(); return; }
       if (!confirm) return;
@@ -1275,9 +1385,28 @@
       usage[confirm] = { used: used + 1, last: now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0") };
       const saved = saveUsage();
       renderCoupons(confirm);
-      showToast(saved ? "蓋章完成 ♡ 記得截圖保存" : "這個瀏覽器無法記住次數，請先截圖保存");
+      showToast(saved ? "蓋章完成 ♡ 按「傳給 " + CONFIG.fromName + "」告訴他" : "這個瀏覽器無法記住次數，請先截圖保存");
     });
     renderCoupons();
+
+    function couponMessage(id) {
+      const reward = CONFIG.rewards.find(item => item.id === id);
+      const record = usage[id] || {};
+      const count = reward.total === null ? "目前已使用 " + record.used + " 次" : "剩餘 " + Math.max(0, reward.total - record.used) + " 次";
+      return (TEST_MODE ? "【測試】" : "") + "🎄 我使用了一張「" + reward.title + "」！\n日期：" + record.last + "（" + count + "）";
+    }
+    function copyText(text) {
+      const done = () => showToast("訊息已複製，貼到聊天室傳給 " + CONFIG.fromName + " ♡");
+      const manual = () => window.prompt("請複製這段訊息傳給 " + CONFIG.fromName, text);
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, manual);
+      else manual();
+    }
+    // Opens the phone's share sheet (pick LINE there); copies the text if sharing is unavailable.
+    function shareCoupon(id) {
+      const text = couponMessage(id);
+      if (!navigator.share) { copyText(text); return; }
+      navigator.share({ text }).catch(error => { if (error.name !== "AbortError") copyText(text); });
+    }
 
     if (TEST_MODE) {
       const panel = document.getElementById("testPanel");
@@ -1306,6 +1435,29 @@
       }, { rootMargin: "0px 0px -8% 0px", threshold: .2 });
       lines.forEach(line => { line.classList.add("reveal"); watcher.observe(line); });
     }
+
+    // Easter eggs hidden in the snowy scene.
+    const eggBubble = document.getElementById("eggBubble");
+    const foundEggs = new Set();
+    let eggTimer = 0;
+    function openEgg(egg) {
+      const key = egg.dataset.egg;
+      eggBubble.textContent = CONFIG.eggs[key];
+      eggBubble.className = "egg-bubble show " + (key === "moon" ? "bottom" : "top");
+      egg.classList.add("found");
+      egg.classList.remove("hop"); void egg.getBoundingClientRect(); egg.classList.add("hop");
+      foundEggs.add(key);
+      const total = Object.keys(CONFIG.eggs).length;
+      document.getElementById("eggHint").textContent = foundEggs.size === total ? "✦ 三個悄悄話都找到了 ♡" : `✦ 已找到 ${foundEggs.size} / ${total} 個悄悄話`;
+      const box = egg.getBoundingClientRect();
+      burst(box.left + box.width / 2, box.top + box.height / 2, foundEggs.size === total ? 90 : 28);
+      window.clearTimeout(eggTimer);
+      eggTimer = window.setTimeout(() => eggBubble.classList.remove("show"), 6000);
+    }
+    document.querySelectorAll(".egg").forEach(egg => {
+      egg.addEventListener("click", () => openEgg(egg));
+      egg.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); openEgg(egg); } });
+    });
 
     // Gentle parallax for the snowy scene (mouse on desktop, scrolling on phones).
     if (!reduceMotion) {

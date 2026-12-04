@@ -814,31 +814,36 @@
           question: "我們的第一張拍貼是在哪裡拍的呢？",
           options: ["新崛江", "新光三越", "夢時代", "大立百貨"],
           answer: 1,
-          hint: "想想我們第一次留下拍貼回憶的地方 ♡"
+          hint: "想想我們第一次留下拍貼回憶的地方 ♡",
+          wrong: "再想一下！是第一次的拍貼喔！"
         },
         {
           question: "我們第一次出遠門去的城市是？",
           options: ["台南", "花蓮", "新竹", "台東"],
           answer: 3,
-          hint: "那趟一起出發的小旅行，妳還記得嗎？"
+          hint: "那趟一起出發的小旅行，妳還記得嗎？",
+          wrong: "我們摔車車的地方嗚嗚嗚"
         },
         {
           question: "最喜歡和我家寶貝做什麼呢？",
           options: ["看電影", "吃美食", "約會", "以上皆是"],
           answer: 3,
-          hint: "只要是和妳一起，好像每件事都會變得很可愛。"
+          hint: "只要是和妳一起，好像每件事都會變得很可愛。",
+          wrong: "跟寶貝在一起，做什麼都開心呢"
         },
         {
           question: "你家寶貝是什麼蔬菜？",
           options: ["高麗菜", "金針花", "花椰菜", "大白菜"],
           answer: 2,
-          hint: "這可是妳家寶貝的專屬蔬菜身分！"
+          hint: "這可是妳家寶貝的專屬蔬菜身分！",
+          wrong: "這個答錯的話屁屁五十大板"
         },
         {
           question: "你家寶貝是在西元幾年出生？",
           options: ["2001", "2002", "2003", "2004"],
           answer: 2,
-          hint: "最後一題！這個年份可要牢牢記住喔 ♡"
+          hint: "最後一題！這個年份可要牢牢記住喔 ♡",
+          wrong: "小我家寶貝三歲，嘿嘿嘿"
         }
       ]
     };
@@ -1070,7 +1075,7 @@
           else renderQuestion();
         }, 1100);
       } else {
-        feedback.textContent = "哎呀，再想一下嘛！這段回憶妳一定記得的 ♡";
+        feedback.textContent = q.wrong || "哎呀，再想一下嘛！這段回憶妳一定記得的 ♡";
         feedback.className = "quiz-feedback";
         checkButton.disabled = true;
         const wrong = questionArea.querySelector(".answer-option.selected");

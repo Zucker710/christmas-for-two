@@ -107,7 +107,12 @@
     .gallery-panel { position:relative; overflow:hidden; padding:22px; border:1px solid rgba(242,223,181,.2); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,248,236,.09),rgba(255,255,255,.035)); }
     .gallery-topline { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:18px; color:#bdcbbf; font-size:11px; letter-spacing:.08em; }
     .gallery-counter { color:var(--gold-soft); font-family:Georgia,serif; letter-spacing:.16em; }
-    .photo-stage { min-height:340px; display:grid; place-items:center; position:relative; }
+    .photo-stage { min-height:500px; display:grid; place-items:center; position:relative; touch-action:pan-y pinch-zoom; user-select:none; }
+    .polaroid.portrait { width:min(88%,320px); }
+    .polaroid.portrait .photo-image { aspect-ratio:3 / 4; }
+    .polaroid.enter { animation:photoIn .45s ease both; }
+    @keyframes photoIn { from { opacity:0; transform:translateX(var(--from,24px)) rotate(1.5deg); } }
+    .photo-image { -webkit-user-drag:none; }
     .polaroid { width:min(100%, 420px); padding:13px 13px 48px; position:relative; transform:rotate(-1.2deg); background:#fffdf8; box-shadow:0 15px 38px rgba(0,0,0,.28); transition:transform .35s ease; }
     .polaroid:hover { transform:rotate(0deg) translateY(-3px); }
     .photo-image, .photo-placeholder { display:block; width:100%; aspect-ratio: 4 / 3; object-fit:cover; background:#e7e4d8; }
@@ -209,7 +214,8 @@
       .section-heading { align-items:start; }
       .section-note { max-width:135px; font-size:10px; }
       .gallery-panel { padding:16px 13px 18px; }
-      .photo-stage { min-height:275px; }
+      .photo-stage { min-height:calc(min((100vw - 52px) * .88, 320px) * 1.3 + 40px); }
+      .polaroid.portrait { width:min(88%,320px); }
       .polaroid { width:min(88%,360px); padding:10px 10px 42px; }
       .photo-sticker { width:47px; height:47px; right:-13px; top:-16px; font-size:20px; }
       .photo-caption { bottom:10px; font-size:13px; }
@@ -220,12 +226,16 @@
       .letter-card { padding:27px 19px; }
       footer { padding-top:28px; }
     }
+    @media (max-width:360px) {
+      .brand { font-size:11px; letter-spacing:.08em; }
+      .top-tag { padding:6px 9px; font-size:9px; letter-spacing:.08em; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
       .snow-layer { display:none; }
     }
     @media print {
-      body { background:#fff; }
+      body, body:has(.reward-overlay.show) { background:#fff; overflow:visible; }
       .page-shell,.snow-layer,#effectsCanvas,.mini-toast { display:none !important; }
       .reward-overlay { position:static; display:flex !important; padding:0; background:#fff; }
       .voucher { box-shadow:none; }
@@ -380,7 +390,9 @@
     .letter-card .letter-greeting { color:var(--gold-soft); font-size:16px; }
     .letter-card .letter-closing { margin-top:17px; color:var(--gold); font-family:Georgia,serif; font-style:italic; text-align:center; }
     .reward-overlay { overflow-y:auto; align-items:flex-start; }
-    .voucher { margin:auto; max-height:calc(100dvh - 36px); overflow-y:auto; }
+    .reward-overlay { overscroll-behavior:contain; }
+    .voucher { margin:auto; flex-shrink:0; }
+    body:has(.reward-overlay.show) { overflow:hidden; }
     .reward-coupons { display:grid; gap:12px; margin:17px 0 5px; text-align:left; }
     .reward-coupon {
       position:relative; display:grid; grid-template-columns:66px minmax(0,1fr) auto; align-items:center;
@@ -581,12 +593,12 @@
         { icon: "🎡", title: "一起出去玩券", amount: "× 5", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
       ],
       photos: [
-        { src: "photos/fxn%202026-06-16%20155952A50E075D5125.jpg", caption: "a little day to remember · 2026.06.16" },
-        { src: "photos/fxn%202026-07-10%20133347D29355A579DD.jpg", caption: "one of our favourite moments · 2026.07.10" },
-        { src: "photos/fxn%202026-08-18%20180149B6C832D37BB6.jpg", caption: "together, always · 2026.08.18" },
-        { src: "photos/fxn%202026-08-18%20180823CF32644A68C6.jpg", caption: "another little memory · 2026.08.18" },
-        { src: "photos/dqs%202026-10-12%2020250647211B9F7B20.jpg", caption: "a day I want to keep · 2026.10.12" },
-        { src: "photos/fxn%202026-11-12%201422517EF47B10153A.jpg", caption: "our latest chapter · 2026.11.12" }
+        { src: "photos/web/01-2026-06-16.jpg", width: 900, height: 1600, caption: "a little day to remember · 2026.06.16" },
+        { src: "photos/web/02-2026-07-10.jpg", width: 1600, height: 1200, caption: "one of our favourite moments · 2026.07.10" },
+        { src: "photos/web/03-2026-08-18.jpg", width: 900, height: 1600, caption: "together, always · 2026.08.18" },
+        { src: "photos/web/04-2026-08-18.jpg", width: 900, height: 1600, caption: "another little memory · 2026.08.18" },
+        { src: "photos/web/05-2026-10-12.jpg", width: 1600, height: 1067, caption: "a day I want to keep · 2026.10.12" },
+        { src: "photos/web/06-2026-11-12.jpg", width: 900, height: 1600, caption: "our latest chapter · 2026.11.12" }
       ],
       questions: [
         {
@@ -657,27 +669,32 @@
     function safeText(value) {
       return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
     }
-    function renderPhoto() {
+    function renderPhoto(direction = 0) {
       const photo = photoDeck[activePhoto];
       if (!photo) return;
       const visual = photo.src
-        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}" loading="lazy">`
+        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}" draggable="false" decoding="async">`
         : `<div class="photo-placeholder"><div class="placeholder-content"><span>${safeText(photo.placeholder || `OUR MEMORY NO. ${String(activePhoto + 1).padStart(2,"0")}`)}</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>`;
-      photoStage.innerHTML = `<div class="polaroid"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}</div></div>`;
+      const shape = photo.height > photo.width ? " portrait" : "";
+      photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}</div></div>`;
       galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
       photoDots.innerHTML = photoDeck.map((_, index) => `<button class="dot ${index === activePhoto ? "active" : ""}" type="button" aria-label="第 ${index + 1} 張照片" aria-pressed="${index === activePhoto}" data-index="${index}"></button>`).join("");
     }
     function movePhoto(step) {
       activePhoto = (activePhoto + step + photoDeck.length) % photoDeck.length;
-      renderPhoto();
+      renderPhoto(Math.sign(step));
+      preloadNeighbours();
     }
     document.getElementById("prevPhoto").addEventListener("click", () => movePhoto(-1));
     document.getElementById("nextPhoto").addEventListener("click", () => movePhoto(1));
     photoDots.addEventListener("click", event => {
       const button = event.target.closest("button[data-index]");
       if (!button) return;
-      activePhoto = Number(button.dataset.index);
-      renderPhoto();
+      const next = Number(button.dataset.index);
+      const direction = Math.sign(next - activePhoto);
+      activePhoto = next;
+      renderPhoto(direction);
+      preloadNeighbours();
     });
     document.getElementById("photoInput").addEventListener("change", event => {
       const files = [...event.target.files].filter(file => file.type.startsWith("image/")).slice(0, 8);
@@ -698,6 +715,29 @@
       renderPhoto();
     });
     renderPhoto();
+    preloadNeighbours();
+
+    // Load the previous and next photo early so switching feels instant.
+    function preloadNeighbours() {
+      [1, -1].forEach(step => {
+        const photo = photoDeck[(activePhoto + step + photoDeck.length) % photoDeck.length];
+        if (photo && photo.src) new Image().src = photo.src;
+      });
+    }
+
+    // Swipe left / right on the photo to switch.
+    let swipeStart = null;
+    photoStage.addEventListener("pointerdown", event => {
+      swipeStart = event.isPrimary ? { x: event.clientX, y: event.clientY } : null;
+    });
+    photoStage.addEventListener("pointerup", event => {
+      if (!swipeStart) return;
+      const dx = event.clientX - swipeStart.x;
+      const dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.3) movePhoto(dx < 0 ? 1 : -1);
+    });
+    photoStage.addEventListener("pointercancel", () => { swipeStart = null; });
 
     // Quiz: the next question appears only after a correct answer.
     let questionIndex = 0;
@@ -833,27 +873,34 @@
     resizeIntroCanvas();
     window.addEventListener("resize", resizeIntroCanvas);
 
+    // Draw one glowing snowflake once, then reuse the image (much lighter on phones).
+    const flakeSprite = document.createElement("canvas");
+    flakeSprite.width = flakeSprite.height = 64;
+    (function paintFlake(c) {
+      const radius = 20;
+      c.translate(32, 32);
+      c.strokeStyle = "rgba(255,255,255,.96)";
+      c.lineWidth = radius * .16;
+      c.lineCap = "round";
+      c.shadowColor = "rgba(219,240,255,.8)";
+      c.shadowBlur = radius * .45;
+      for (let arm = 0; arm < 6; arm++) {
+        c.rotate(Math.PI / 3);
+        c.beginPath();
+        c.moveTo(0, 0); c.lineTo(0, -radius);
+        c.moveTo(0, -radius * .55); c.lineTo(-radius * .22, -radius * .78);
+        c.moveTo(0, -radius * .55); c.lineTo(radius * .22, -radius * .78);
+        c.stroke();
+      }
+    })(flakeSprite.getContext("2d"));
+
     function drawSnowflake(ctx, x, y, radius, rotation, alpha) {
+      const size = radius * 3.2;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(rotation);
-      ctx.globalAlpha = alpha;
-      ctx.strokeStyle = "rgba(255,255,255,.96)";
-      ctx.lineWidth = Math.max(.8, radius * .16);
-      ctx.lineCap = "round";
-      ctx.shadowColor = "rgba(219,240,255,.8)";
-      ctx.shadowBlur = radius * .9;
-      for (let arm = 0; arm < 6; arm++) {
-        ctx.rotate(Math.PI / 3);
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(0, -radius);
-        ctx.moveTo(0, -radius * .55);
-        ctx.lineTo(-radius * .22, -radius * .78);
-        ctx.moveTo(0, -radius * .55);
-        ctx.lineTo(radius * .22, -radius * .78);
-        ctx.stroke();
-      }
+      ctx.globalAlpha = Math.max(0, alpha);
+      ctx.drawImage(flakeSprite, -size / 2, -size / 2, size, size);
       ctx.restore();
     }
 
@@ -919,6 +966,7 @@
       }, 2050);
       window.setTimeout(() => {
         introScreen.remove();
+        document.getElementById("sleighSilhouette").remove();
         showToast("Merry Christmas, my love ♡");
       }, 3100);
     }

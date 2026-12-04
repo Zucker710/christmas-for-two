@@ -205,6 +205,12 @@
     .music-btn svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .music-btn .slash { display:none; } .music-btn.muted { color:#9db0a5; } .music-btn.muted .slash { display:inline; }
 
+    .text-btn { min-height:40px; margin-top:10px; padding:8px 14px; border:0; color:#6f7d72; background:transparent; font-size:12px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
+    .test-panel { position:fixed; left:12px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:45; max-width:210px; border:1px dashed #f6df8a; border-radius:14px; color:#fbefc2; background:rgba(12,38,32,.95); font-size:12px; }
+    .test-panel summary { padding:12px 14px; cursor:pointer; }
+    .test-panel div { display:grid; gap:7px; padding:0 10px 10px; }
+    .test-panel button { min-height:40px; border:1px solid rgba(246,223,138,.5); border-radius:99px; color:#fff8ec; background:transparent; font-size:12px; cursor:pointer; }
+
     /* Full-screen prize reveal */
     .reward-overlay { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(5,18,15,.83); backdrop-filter:blur(8px); }
     .reward-overlay.show { display:flex; animation:fadeIn .35s ease both; }
@@ -267,7 +273,7 @@
       .page-shell,.snow-layer,#effectsCanvas,.mini-toast { display:none !important; }
       .reward-overlay { position:static; display:flex !important; padding:0; background:#fff; }
       .voucher { box-shadow:none; }
-      .voucher-actions, .coupon-buttons, .music-btn { display:none !important; }
+      .voucher-actions, .coupon-buttons, .music-btn, .test-panel { display:none !important; }
       .reward-coupon { animation:none !important; break-inside:avoid; }
     }
   
@@ -691,6 +697,13 @@
       </div>
     </div>
   </div>
+  <details class="test-panel" id="testPanel" hidden>
+    <summary>🧪 測試模式</summary>
+    <div>
+      <button type="button" id="testFinish">跳到全部答對</button>
+      <button type="button" id="testReset">清除測試紀錄並重來</button>
+    </div>
+  </details>
   <button class="music-btn" id="musicToggle" type="button" hidden aria-pressed="false" aria-label="關閉音樂">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="slash" d="M3 3l18 18"/></svg>
   </button>
@@ -755,6 +768,11 @@
         }
       ]
     };
+
+    // Test mode: add ?test to the URL. It keeps its own records, so testing never touches the real ones.
+    const TEST_MODE = new URLSearchParams(window.location.search).has("test");
+    const KEY_PREFIX = "ourLittleChristmas." + (TEST_MODE ? "test." : "");
+    const UNLOCK_KEY = KEY_PREFIX + "unlocked.v1";
 
     // Names and reward copy
     document.getElementById("fromNameSign").textContent = CONFIG.fromName;
@@ -927,21 +945,54 @@
       }
     }
 
-    function finishQuiz() {
+    let finishTimers = [];
+    function isUnlocked() {
+      try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch (error) { return false; }
+    }
+    function showFinishPanel() {
+      const total = String(CONFIG.questions.length).padStart(2,"0");
       quizComplete = true;
-      quizCount.textContent = `${String(CONFIG.questions.length).padStart(2,"0")} / ${String(CONFIG.questions.length).padStart(2,"0")}`;
+      quizCount.textContent = `${total} / ${total}`;
       progressFill.style.transform = "scaleX(1)";
-      questionArea.innerHTML = `<div class="quiz-finish"><div class="finish-icon">🎉💗<svg class="inline-tree"><use href="#art-tree"/></svg></div><h3>所有回憶都答對了！</h3><p>看來我們收藏的每一個小瞬間，妳都有好好放在心上。妳的聖誕驚喜已經準備好了！</p><button class="primary-btn" id="openVoucher" type="button">打開我的聖誕禮物 ✨</button></div>`;
+      questionArea.innerHTML = `<div class="quiz-finish"><div class="finish-icon">🎉💗<svg class="inline-tree"><use href="#art-tree"/></svg></div><h3>所有回憶都答對了！</h3><p>看來我們收藏的每一個小瞬間，妳都有好好放在心上。妳的聖誕驚喜已經準備好了！</p><button class="primary-btn" id="openVoucher" type="button">打開我的聖誕禮物 ✨</button><br><button class="text-btn" id="replayQuiz" type="button">再玩一次問答</button></div>`;
+      lightStage.querySelectorAll(".tier").forEach(tier => tier.classList.add("lit"));
+      document.getElementById("stageNote").textContent = "整棵樹都亮起來了 ✨";
+      document.getElementById("openVoucher").addEventListener("click", () => { clearFinishTimers(); lightStage.classList.add("star-on", "gift-open"); openRewards(); });
+      document.getElementById("replayQuiz").addEventListener("click", replayQuiz);
+    }
+    function clearFinishTimers() {
+      finishTimers.forEach(timer => window.clearTimeout(timer));
+      finishTimers = [];
+    }
+    // Playing again only resets the screen; the vouchers stay unlocked.
+    function replayQuiz() {
+      clearFinishTimers();
+      questionIndex = 0;
+      quizComplete = false;
+      lightStage.classList.remove("star-on", "gift-open");
+      lightStage.querySelectorAll(".tier").forEach(tier => tier.classList.remove("lit"));
+      document.getElementById("stageNote").textContent = `每答對一題，就點亮一層燈（0 / ${CONFIG.questions.length}）`;
+      renderQuestion();
+    }
+
+    function finishQuiz() {
+      try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (error) {}
+      clearFinishTimers();
+      showFinishPanel();
       // Star first, then the gift box opens, then the vouchers appear.
       const wait = ms => reduceMotion ? 0 : ms;
-      document.getElementById("stageNote").textContent = "整棵樹都亮起來了 ✨";
-      let autoOpen = 0;
-      window.setTimeout(() => lightStage.classList.add("star-on"), wait(150));
-      window.setTimeout(() => { lightStage.classList.add("gift-open"); burst(window.innerWidth * .5, window.innerHeight * .4, 120); }, wait(900));
-      autoOpen = window.setTimeout(openRewards, reduceMotion ? 600 : 3000);
-      document.getElementById("openVoucher").addEventListener("click", () => { window.clearTimeout(autoOpen); openRewards(); });
+      finishTimers = [
+        window.setTimeout(() => lightStage.classList.add("star-on"), wait(150)),
+        window.setTimeout(() => { lightStage.classList.add("gift-open"); burst(window.innerWidth * .5, window.innerHeight * .4, 120); }, wait(900)),
+        window.setTimeout(openRewards, reduceMotion ? 600 : 3000)
+      ];
     }
-    renderQuestion();
+    if (isUnlocked()) {
+      showFinishPanel();
+      lightStage.classList.add("star-on", "gift-open");
+    } else {
+      renderQuestion();
+    }
 
     // Canvas confetti / fireworks. Limited particle count for mobile performance.
     const canvas = document.getElementById("effectsCanvas");
@@ -1178,7 +1229,7 @@
     }, {passive:true});
 
     // Vouchers: how many times each was used is saved in this browser (localStorage).
-    const STORE_KEY = "ourLittleChristmas.coupons.v1";
+    const STORE_KEY = KEY_PREFIX + "coupons.v1";
     const rewardsElement = document.getElementById("rewardCoupons");
     function loadUsage() {
       try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (error) { return {}; }
@@ -1228,6 +1279,21 @@
     });
     renderCoupons();
 
+    if (TEST_MODE) {
+      const panel = document.getElementById("testPanel");
+      panel.hidden = false;
+      document.getElementById("testFinish").addEventListener("click", () => {
+        panel.open = false;
+        questionIndex = CONFIG.questions.length;
+        document.getElementById("lightStage").scrollIntoView({ block: "start" });
+        finishQuiz();
+      });
+      document.getElementById("testReset").addEventListener("click", () => {
+        try { ["unlocked.v1", "coupons.v1", "muted"].forEach(name => localStorage.removeItem(KEY_PREFIX + name)); } catch (error) {}
+        window.location.reload();
+      });
+    }
+
     // Letter: reveal one paragraph at a time while scrolling.
     if ("IntersectionObserver" in window && !reduceMotion) {
       const lines = [...document.querySelectorAll(".letter-card > *")];
@@ -1263,7 +1329,7 @@
 
     // Music box "Silent Night" (Gruber, 1818, public domain), synthesised with Web Audio.
     const music = (() => {
-      const MUTE_KEY = "ourLittleChristmas.muted";
+      const MUTE_KEY = KEY_PREFIX + "muted";
       const button = document.getElementById("musicToggle");
       const N = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46 };
       const melody = ("G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 " +

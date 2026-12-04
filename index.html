@@ -18,6 +18,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest" id="appManifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="聖誕卡片">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
@@ -125,6 +130,11 @@
     .tree-lights circle:nth-child(2n) { animation-delay:.7s; } .tree-lights circle:nth-child(3n) { animation-delay:1.3s; }
     @keyframes treeLight { from { opacity:.35; } to { opacity:1; } }
     .inline-tree { width:42px; height:52px; vertical-align:middle; }
+    .ico { width:1.35em; height:1.35em; vertical-align:-.3em; flex:0 0 auto; }
+    .finish-icon .ico { width:50px; height:50px; margin:0 5px; vertical-align:middle; }
+    .letter-icon .ico { width:54px; height:54px; }
+    .coupon-icon .ico { width:70%; height:70%; }
+    .coupon-btn.share .ico, .replay-intro .ico { width:1.9em; height:1.9em; vertical-align:middle; margin:-4px 2px; }
     .section { margin-top:60px; }
     .section-heading { display:flex; align-items:end; justify-content:space-between; gap:16px; margin:0 3px 20px; }
     .section-kicker { display:block; margin-bottom:7px; color:var(--gold); font-family:Georgia,serif; font-size:10px; letter-spacing:.24em; text-transform:uppercase; }
@@ -180,7 +190,7 @@
     .reward-overlay.show .reward-coupon:nth-child(2) { animation-delay:.15s; } .reward-overlay.show .reward-coupon:nth-child(3) { animation-delay:.3s; }
     @keyframes couponPop { from { opacity:0; transform:translateY(26px) scale(.86); } }
     .quiz-card { position:relative; overflow:hidden; padding:clamp(22px,5vw,38px); border:1px solid rgba(251,239,194,.24); border-radius:var(--radius); background:linear-gradient(145deg,#fffaf0,#f3eadb); color:var(--ink); box-shadow:0 18px 42px rgba(0,0,0,.18); }
-    .quiz-card:before { content:"❄"; position:absolute; top:-17px; right:15px; color:rgba(142,40,57,.09); font-size:145px; line-height:1; pointer-events:none; }
+    .quiz-card:before { content:"❄\FE0E"; position:absolute; top:-17px; right:15px; color:rgba(142,40,57,.09); font-size:145px; line-height:1; pointer-events:none; }
     .quiz-overline { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:22px; color:#8e2839; font-family:Georgia,serif; font-size:11px; letter-spacing:.17em; }
     .quiz-count { color:#8c958d; letter-spacing:.1em; }
     .progress-track { position:relative; z-index:1; height:5px; overflow:hidden; margin-bottom:24px; border-radius:99px; background:#e9dfd0; }
@@ -196,6 +206,10 @@
     .answer-option.selected .option-letter { border-color:#8e2839; color:#8e2839; }
     .option-text { font-size:13px; line-height:1.5; }
     .quiz-feedback { min-height:25px; margin:15px 0 0; color:#8e2839; font-size:12px; line-height:1.7; }
+    .answer-option.wrong { border-color:#b0293c; background:#f8dfe0; animation:shake .55s ease; }
+    .answer-option.wrong .option-letter { border-color:#b0293c; color:#b0293c; }
+    .quiz-feedback.nudge { font-weight:700; animation:shake .55s ease; }
+    @keyframes shake { 15% { transform:translateX(-10px) rotate(-.8deg); } 30% { transform:translateX(9px) rotate(.8deg); } 45% { transform:translateX(-7px); } 60% { transform:translateX(5px); } 80% { transform:translateX(-2px); } }
     .quiz-feedback.success { color:#28724c; }
     .quiz-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
     .hint { max-width:180px; color:#899187; font-size:10px; line-height:1.6; }
@@ -294,6 +308,11 @@
     @media (prefers-reduced-motion: reduce) {
       *, *:before, *:after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
       .snow-layer { display:none; }
+    }
+    /* Opened from the home screen: keep content clear of the notch and home bar. */
+    @media (display-mode: standalone) {
+      .page-shell { padding-top:calc(env(safe-area-inset-top) + 14px); padding-bottom:calc(env(safe-area-inset-bottom) + 50px); }
+      .reward-overlay { padding-top:calc(env(safe-area-inset-top) + 14px); }
     }
     @media print {
       body, body:has(.reward-overlay.show) { background:#fff; overflow:visible; }
@@ -412,6 +431,8 @@
     .intro-prompt span { display:inline-block; margin-left:8px; animation:promptArrow .9s ease-in-out infinite alternate; }
     @keyframes promptGlow { to { background:rgba(246,223,138,.14); box-shadow:0 0 26px rgba(246,223,138,.15); } }
     @keyframes promptArrow { to { transform:translateY(4px); } }
+    .intro-screen[hidden] { display:none; }
+    .replay-intro { margin-bottom:22px; letter-spacing:.08em; font-family:ui-rounded,"Noto Sans TC","PingFang TC",sans-serif; }
     .intro-screen.fade-out { opacity:0; visibility:hidden; pointer-events:none; }
     #introBurstCanvas { position:fixed; inset:0; z-index:130; width:100%; height:100%; pointer-events:none; }
     .sleigh {
@@ -542,6 +563,11 @@
       <path d="M38 75 Q52 86 66 75 L67 83 Q52 94 40 84 Z M60 83 L70 101 L61 104 L54 87 Z" fill="#8e2839"/>
       <circle cx="53" cy="89" r="4" fill="url(#goldFill)"/>
     </symbol>
+    <symbol id="i-lotus" viewBox="0 0 48 48"><g stroke="#8e6a22" stroke-width="1" stroke-linejoin="round"><path d="M24 36 C10 38 4 30 3 22 C13 21 21 27 24 36 Z M24 36 C38 38 44 30 45 22 C35 21 27 27 24 36 Z" fill="#fdf4c8"/><path d="M24 36 C13 31 11 20 14 12 C22 16 26 26 24 36 Z M24 36 C35 31 37 20 34 12 C26 16 22 26 24 36 Z" fill="url(#goldFill)"/><path d="M24 36 C16 27 17 15 24 6 C31 15 32 27 24 36 Z" fill="#fff8ec"/></g><path d="M10 42 Q24 46 38 42" fill="none" stroke="url(#goldFill)" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 48 48"><path d="M24 42 C8 31 4 23 4 17 C4 11 9 7 14 7 C19 7 22 10 24 14 C26 10 29 7 34 7 C39 7 44 11 44 17 C44 23 40 31 24 42 Z" fill="#b13d4e" stroke="url(#goldFill)" stroke-width="2.6" stroke-linejoin="round"/><path d="M12 17 C12 14 14 12 17 12" fill="none" stroke="#ffd9d9" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-wheel" viewBox="0 0 48 48"><g fill="none" stroke="url(#goldFill)" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="20" r="15"/><path d="M24 5v30M9 20h30M13.4 9.400l21.200 21.200M34.600 9.400L13.400 30.600M24 20L14 44M24 20l10 24M10 44h28"/></g><g fill="#b13d4e" stroke="#fff8ec" stroke-width="1"><circle cx="24" cy="5" r="3.4"/><circle cx="39" cy="20" r="3.4"/><circle cx="24" cy="35" r="3.4"/><circle cx="9" cy="20" r="3.4"/></g><circle cx="24" cy="20" r="3.6" fill="#fff8ec"/></symbol>
+    <symbol id="i-candle" viewBox="0 0 48 48"><circle cx="24" cy="12" r="12" fill="url(#moonGlow)"/><path d="M24 3 C30 10 30 18 24 19 C18 18 18 10 24 3 Z" fill="url(#goldFill)"/><path d="M18 22 h12 v20 h-12 z" fill="#fff8ec"/><path d="M18 22 h12 v4 q-3 5 -5 0 q-3 3 -7 0 z" fill="#eadfc4"/><g fill="#3d7d5e"><path d="M22 41 C16 33 8 35 4 38 C10 40 8 44 14 45 C17 45 20 44 22 41 Z M26 41 C32 33 40 35 44 38 C38 40 40 44 34 45 C31 45 28 44 26 41 Z"/></g><g fill="#b13d4e"><circle cx="21" cy="43" r="3"/><circle cx="27" cy="43" r="3"/><circle cx="24" cy="39" r="3"/></g></symbol>
+    <symbol id="i-letter" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="28" rx="4" fill="#fff8ec" stroke="url(#goldFill)" stroke-width="2.4"/><path d="M5 14 L24 28 L43 14" fill="none" stroke="url(#goldFill)" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 34 C18 30 17 27 17 25.500 C17 22 22 21 24 24.500 C26 21 31 22 31 25.500 C31 27 30 30 24 34 Z" fill="#b13d4e"/></symbol>
     <symbol id="art-gift" viewBox="0 0 80 80">
       <path d="M12 32 h56 v42 h-56 z" fill="#8e2839"/><path d="M8 24 h64 v13 h-64 z" fill="#b13d4e"/>
       <path d="M35 24 h10 v50 h-10 z" fill="url(#goldFill)"/>
@@ -556,7 +582,7 @@
       <span class="envelope-letter"><small>TO MY FAVOURITE PERSON</small><strong>For you, with love</strong><span>有一份小小的聖誕驚喜想送給妳 ♡</span></span>
       <span class="envelope-glow"></span>
       <span class="envelope-front"></span><span class="envelope-fold"></span>
-      <span class="envelope-flap"></span><span class="wax-seal">♥</span>
+      <span class="envelope-flap"></span><span class="wax-seal">♥︎</span>
     </button>
     <button class="intro-prompt" id="openPrompt" type="button">✧ 點擊此處拆信 ✧ <span>↓</span></button>
     <p class="intro-caption">A LITTLE SURPRISE FROM ZUCKER</p>
@@ -600,7 +626,7 @@
         <p class="eyebrow">A LITTLE CHRISTMAS SURPRISE</p>
         <h1 id="heroTitle">Our Little<span>Christmas</span></h1>
         <p class="hero-message">今年的聖誕願望很簡單。<br>有雪、有燈、有一點點驚喜，<br>還有每一個想和妳一起收藏的日子。</p>
-        <div class="hero-sign">A tiny page, just for us <span>♥</span></div>
+        <div class="hero-sign">A tiny page, just for us <span>♥︎</span></div>
       </div>
       <div class="hero-art">
         <svg class="scene" id="heroScene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
@@ -645,7 +671,7 @@
         <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter">01 / 03</span></div>
         <div class="photo-stage" id="photoStage" aria-live="polite">
           <div class="polaroid">
-            <span class="photo-sticker">♥</span>
+            <span class="photo-sticker">♥︎</span>
             <div class="photo-placeholder"><div class="placeholder-content"><span>OUR MEMORY NO. 01</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>
             <div class="photo-caption">our favourite days ♡</div>
           </div>
@@ -674,7 +700,7 @@
           <g class="stage-gift"><path d="M218 202 h48 v32 h-48 z" fill="#8e2839"/><path d="M238 202 h8 v32 h-8 z" fill="url(#goldFill)"/>
             <g class="lid"><path d="M214 192 h56 v12 h-56 z" fill="#b13d4e"/><path d="M238 192 h8 v12 h-8 z" fill="url(#goldFill)"/><path d="M242 192 C232 176 220 184 228 190 C232 193 238 192 242 192 C252 176 264 184 256 190 C252 193 246 192 242 192" fill="none" stroke="url(#goldFill)" stroke-width="3.5"/></g>
           </g>
-        <g class="pop-ticket t1"><rect x="224" y="196" width="34" height="22" rx="3" fill="#fff8ec" stroke="#f6df8a" stroke-width="2"/><text x="241" y="212" text-anchor="middle" font-size="13">💆</text></g><g class="pop-ticket t2"><rect x="224" y="196" width="34" height="22" rx="3" fill="#fff8ec" stroke="#f6df8a" stroke-width="2"/><text x="241" y="212" text-anchor="middle" font-size="13">💗</text></g><g class="pop-ticket t3"><rect x="224" y="196" width="34" height="22" rx="3" fill="#fff8ec" stroke="#f6df8a" stroke-width="2"/><text x="241" y="212" text-anchor="middle" font-size="13">🎡</text></g>
+        <g class="pop-ticket t1"><rect x="224" y="196" width="34" height="22" rx="3" fill="#fff8ec" stroke="#f6df8a" stroke-width="2"/><use href="#i-lotus" x="232" y="198" width="18" height="18"/></g><g class="pop-ticket t2"><rect x="224" y="196" width="34" height="22" rx="3" fill="#fff8ec" stroke="#f6df8a" stroke-width="2"/><use href="#i-heart" x="232" y="198" width="18" height="18"/></g><g class="pop-ticket t3"><rect x="224" y="196" width="34" height="22" rx="3" fill="#173b34" stroke="#f6df8a" stroke-width="2"/><use href="#i-wheel" x="232" y="198" width="18" height="18"/></g>
         </svg>
         <p class="stage-note" id="stageNote">每答對一題，就點亮一層燈（0 / 5）</p>
       </div>
@@ -694,7 +720,7 @@
 
     <section class="section" id="letter">
       <div class="letter-card">
-        <div class="letter-icon">🕯️</div>
+        <div class="letter-icon"><svg class="ico" aria-hidden="true"><use href="#i-candle"/></svg></div>
         <span class="section-kicker">A NOTE FOR YOU</span>
         <h2>To my favourite person</h2>
         <p class="letter-greeting">哈囉，我的小寶貝：</p>
@@ -707,7 +733,7 @@
       </div>
     </section>
 
-    <footer>MADE FOR TWO · MERRY CHRISTMAS 2026 ✦</footer>
+    <footer><button class="secondary-btn replay-intro" id="replayIntro" type="button"><svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg> 再看一次拆信</button><br>MADE FOR TWO · MERRY CHRISTMAS 2026 ✦</footer>
   </main>
 
   <div class="reward-overlay" id="rewardOverlay" role="dialog" aria-modal="true" aria-labelledby="voucherTitle">
@@ -717,7 +743,7 @@
       <h3 id="voucherTitle">A little love, just for you</h3>
       <p class="voucher-sub">THREE LITTLE PROMISES · CHRISTMAS 2026</p>
       <div class="voucher-main">
-        <strong>妳的三份聖誕小禮物 🎁</strong>
+        <strong>妳的三份聖誕小禮物</strong>
         <p>恭喜寶貝成功解鎖所有回憶！<br>這三張兌換券，都是我想送給妳的小小特權。</p>
       </div>
       <div class="reward-coupons" id="rewardCoupons"></div>
@@ -729,7 +755,7 @@
     </div>
   </div>
   <details class="test-panel" id="testPanel" hidden>
-    <summary>🧪 測試模式</summary>
+    <summary>測試模式</summary>
     <div>
       <button type="button" id="testFinish">跳到全部答對</button>
       <button type="button" id="testReset">清除測試紀錄並重來</button>
@@ -764,11 +790,11 @@
     const CONFIG = {
       fromName: "Zucker",
       toName: "my favourite person",
-      rewardTitle: "三份只屬於妳的專屬兌換券 🎁",
+      rewardTitle: "三份只屬於妳的專屬兌換券",
       rewards: [
-        { id: "massage", total: null, icon: "💆🏻‍♀️", title: "無限次按摩兌換券", amount: "∞", subtitle: "INFINITE MASSAGE PASS", detail: "只要寶貝想放鬆，就可以向我兌換一次按摩。沒有次數上限，也沒有使用期限。" },
-        { id: "patience", total: 10, icon: "💗", title: "不生氣兌換券", amount: "× 10", subtitle: "TEN TIMES OF EXTRA PATIENCE", detail: "每張可兌換一次溫柔暫停鍵：先抱抱、好好聽妳說，再一起把事情說開。" },
-        { id: "outing", total: 5, icon: "🎡", title: "一起出去玩券", amount: "× 5", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
+        { id: "massage", total: null, icon: "i-lotus", title: "無限次按摩兌換券", amount: "∞", subtitle: "INFINITE MASSAGE PASS", detail: "只要寶貝想放鬆，就可以向我兌換一次按摩。沒有次數上限，也沒有使用期限。" },
+        { id: "patience", total: 10, icon: "i-heart", title: "不生氣兌換券", amount: "× 10", subtitle: "TEN TIMES OF EXTRA PATIENCE", detail: "每張可兌換一次溫柔暫停鍵：先抱抱、好好聽妳說，再一起把事情說開。" },
+        { id: "outing", total: 5, icon: "i-wheel", title: "一起出去玩券", amount: "× 5", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
       ],
       photos: [
         { src: "photos/web/01-2026-06-16.jpg", width: 900, height: 1600, caption: "是我們在新崛江時的拍貼，那天的成果真的超級滿意", date: "2026.06.16" },
@@ -821,11 +847,13 @@
     const TEST_MODE = new URLSearchParams(window.location.search).has("test");
     const KEY_PREFIX = "ourLittleChristmas." + (TEST_MODE ? "test." : "");
     const UNLOCK_KEY = KEY_PREFIX + "unlocked.v1";
+    // In test mode, drop the manifest so a home-screen shortcut keeps the ?test address.
+    if (TEST_MODE) document.getElementById("appManifest").remove();
 
     // Names and reward copy
     document.getElementById("fromNameSign").textContent = CONFIG.fromName;
     document.getElementById("voucherFrom").textContent = CONFIG.fromName;
-    document.querySelector(".voucher-main strong").textContent = CONFIG.rewardTitle;
+    document.querySelector(".voucher-main strong").innerHTML = CONFIG.rewardTitle.replace(/[<>&]/g, "") + ' <svg class="ico" aria-hidden="true"><use href="#art-gift"/></svg>';
     document.title = `Our Little Christmas ♥ | ${CONFIG.fromName}`;
 
     // Gentle falling snow: CSS animations keep this lightweight on phones.
@@ -835,7 +863,7 @@
       for (let i = 0; i < 34; i++) {
         const flake = document.createElement("span");
         flake.className = "snowflake";
-        flake.textContent = Math.random() > .45 ? "❄" : "·";
+        flake.textContent = Math.random() > .45 ? "❄\uFE0E" : "·";
         flake.style.setProperty("--left", `${Math.random() * 100}%`);
         flake.style.setProperty("--size", `${7 + Math.random() * 12}px`);
         flake.style.setProperty("--duration", `${9 + Math.random() * 13}s`);
@@ -863,7 +891,7 @@
         ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button">`
         : `<div class="photo-placeholder"><div class="placeholder-content"><span>${safeText(photo.placeholder || `OUR MEMORY NO. ${String(activePhoto + 1).padStart(2,"0")}`)}</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>`;
       const shape = photo.height > photo.width ? " portrait" : "";
-      photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}<small>${safeText(photo.date || "")}</small></div></div>`;
+      photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥︎</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}<small>${safeText(photo.date || "")}</small></div></div>`;
       galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
       photoDots.innerHTML = photoDeck.map((_, index) => `<button class="dot ${index === activePhoto ? "active" : ""}" type="button" aria-label="第 ${index + 1} 張照片" aria-pressed="${index === activePhoto}" data-index="${index}"></button>`).join("");
     }
@@ -1030,7 +1058,7 @@
       const feedback = document.getElementById("quizFeedback");
       const checkButton = document.getElementById("checkAnswer");
       if (selectedAnswer === q.answer) {
-        feedback.textContent = ["答對了！妳真的記得耶 ♡", "沒錯！這是我們的小小默契 ✨", "答對！獎勵離妳越來越近了 🎄"][questionIndex % 3];
+        feedback.textContent = ["答對了！妳真的記得耶 ♡", "沒錯！這是我們的小小默契 ✦", "答對！獎勵離妳越來越近了 ♡"][questionIndex % 3];
         feedback.className = "quiz-feedback success";
         questionArea.querySelectorAll(".answer-option").forEach(option => option.disabled = true);
         checkButton.disabled = true;
@@ -1045,6 +1073,13 @@
         feedback.textContent = "哎呀，再想一下嘛！這段回憶妳一定記得的 ♡";
         feedback.className = "quiz-feedback";
         checkButton.disabled = true;
+        const wrong = questionArea.querySelector(".answer-option.selected");
+        if (wrong) {
+          wrong.classList.remove("wrong"); void wrong.offsetWidth; wrong.classList.add("wrong");
+          window.setTimeout(() => wrong.classList.remove("wrong"), 900);
+        }
+        if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+        feedback.classList.add("nudge");
         questionArea.querySelectorAll(".answer-option").forEach(option => {
           option.classList.remove("selected");
           option.setAttribute("aria-pressed", "false");
@@ -1062,9 +1097,9 @@
       quizComplete = true;
       quizCount.textContent = `${total} / ${total}`;
       progressFill.style.transform = "scaleX(1)";
-      questionArea.innerHTML = `<div class="quiz-finish"><div class="finish-icon">🎉💗<svg class="inline-tree"><use href="#art-tree"/></svg></div><h3>所有回憶都答對了！</h3><p>看來我們收藏的每一個小瞬間，妳都有好好放在心上。妳的聖誕驚喜已經準備好了！</p><button class="primary-btn" id="openVoucher" type="button">打開我的聖誕禮物 ✨</button><br><button class="text-btn" id="replayQuiz" type="button">再玩一次問答</button></div>`;
+      questionArea.innerHTML = `<div class="quiz-finish"><div class="finish-icon"><svg class="ico" aria-hidden="true"><use href="#art-gift"/></svg><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><svg class="ico" aria-hidden="true"><use href="#art-tree"/></svg></div><h3>所有回憶都答對了！</h3><p>看來我們收藏的每一個小瞬間，妳都有好好放在心上。妳的聖誕驚喜已經準備好了！</p><button class="primary-btn" id="openVoucher" type="button">打開我的聖誕禮物 ✦</button><br><button class="text-btn" id="replayQuiz" type="button">再玩一次問答</button></div>`;
       lightStage.querySelectorAll(".tier").forEach(tier => tier.classList.add("lit"));
-      document.getElementById("stageNote").textContent = "整棵樹都亮起來了 ✨";
+      document.getElementById("stageNote").textContent = "✦ 整棵樹都亮起來了 ✦";
       document.getElementById("openVoucher").addEventListener("click", () => { clearFinishTimers(); lightStage.classList.add("star-on", "gift-open"); openRewards(); });
       document.getElementById("replayQuiz").addEventListener("click", replayQuiz);
     }
@@ -1309,11 +1344,27 @@
         document.body.classList.add("intro-complete");
       }, reduceMotion ? 150 : 4100);
       window.setTimeout(() => {
-        introScreen.remove();
-        document.getElementById("sleigh").remove();
+        introScreen.hidden = true;
+        document.getElementById("sleigh").style.display = "none";
         showToast("Merry Christmas, my love ♡");
       }, reduceMotion ? 500 : 5200);
     }
+    // Put the envelope back so the opening can be watched again.
+    document.getElementById("replayIntro").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const sleigh = document.getElementById("sleigh");
+      sleigh.style.display = "";
+      sleigh.style.opacity = 0;
+      introSnowParticles = [];
+      introScreen.classList.remove("opening", "fade-out");
+      introScreen.hidden = false;
+      document.body.classList.remove("intro-complete");
+      document.getElementById("openPrompt").disabled = false;
+      document.getElementById("openLetter").disabled = false;
+      introOpened = false;
+      document.getElementById("openLetter").focus({ preventScroll: true });
+    });
+
     document.getElementById("openLetter").addEventListener("click", openChristmasLetter);
     document.getElementById("openPrompt").addEventListener("click", openChristmasLetter);
 
@@ -1321,7 +1372,7 @@
       if (!document.body.classList.contains("intro-complete") || reduceMotion) return;
       if (event.target.closest("button,a,input,label,select,textarea,summary,.answer-option,.voucher,.egg,.egg-bubble,.photo-image,[role='dialog']")) return;
       const layer = document.getElementById("clickSnowLayer");
-      const glyphs = ["❄","❅","✧","✦"];
+      const glyphs = ["❄\uFE0E","❅\uFE0E","✧","✦"];
       for (let i = 0; i < 10; i++) {
         const flake = document.createElement("span");
         flake.className = "click-snow";
@@ -1357,10 +1408,10 @@
         const buttons = confirmingId === reward.id
           ? '<button class="coupon-btn" type="button" data-cancel="' + reward.id + '">再想想</button><button class="coupon-btn solid" type="button" data-confirm="' + reward.id + '">確定使用</button>'
           : '<button class="coupon-btn" type="button" data-use="' + reward.id + '"' + (left ? "" : " disabled") + '>' + (left ? "使用" : "已用完") + '</button>';
-        const share = used && confirmingId !== reward.id ? '<button class="coupon-btn share" type="button" data-share="' + reward.id + '">傳給 ' + safeText(CONFIG.fromName) + ' 💌</button>' : "";
+        const share = used && confirmingId !== reward.id ? '<button class="coupon-btn share" type="button" data-share="' + reward.id + '">傳給 ' + safeText(CONFIG.fromName) + ' <svg class="ico" aria-hidden="true"><use href="#i-letter"/></svg></button>' : "";
         const stamp = used && confirmingId !== reward.id ? '<div class="coupon-stamp' + (freshId === reward.id ? " fresh" : "") + '">已使用<small>' + safeText(record.last || "") + '</small></div>' : "";
         return '<article class="reward-coupon' + (used ? " used" : "") + '" data-id="' + reward.id + '">' + stamp +
-          '<div class="coupon-icon" aria-hidden="true">' + safeText(reward.icon) + '</div>' +
+          '<div class="coupon-icon" aria-hidden="true"><svg class="ico"><use href="#' + safeText(reward.icon) + '"/></svg></div>' +
           '<div class="coupon-copy"><small>' + safeText(reward.subtitle) + '</small>' +
           '<strong>' + safeText(reward.title) + '</strong><p>' + safeText(reward.detail) + '</p></div>' +
           '<div class="coupon-amount">' + amount + '</div>' +

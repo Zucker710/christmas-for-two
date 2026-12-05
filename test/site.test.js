@@ -151,3 +151,23 @@ test("手機寬度 320px 沒有水平捲軸", async t => {
   // 等畫布依照新尺寸重畫完再量
   await page.waitForFunction(() => document.documentElement.scrollWidth <= 320, null, { timeout: 3000 });
 });
+
+test("「還有一封信給妳」會收起兌換券並帶到情書", async t => {
+  const page = await visit(t);
+  await solve(page);
+  await page.click("#rewardToLetter");
+  await page.waitForSelector("#rewardOverlay.show", { state: "hidden" });
+  await page.waitForFunction(() => Math.abs(document.querySelector(".letter-card").getBoundingClientRect().top) < 120);
+  assert.equal(await page.evaluate(() => document.activeElement.id), "letter");
+  await page.click("#finishToLetter");
+});
+
+test("讀信時飄雪變淡，回到首頁後恢復", async t => {
+  const page = await visit(t);
+  const reading = () => page.evaluate(() => document.body.classList.contains("reading"));
+  await page.evaluate(() => document.querySelector(".letter-card").scrollIntoView({ block: "center", behavior: "instant" }));
+  await page.waitForFunction(() => document.body.classList.contains("reading"));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await page.waitForFunction(() => !document.body.classList.contains("reading"));
+  assert.equal(await reading(), false);
+});

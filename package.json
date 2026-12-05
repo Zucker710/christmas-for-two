@@ -1,0 +1,7 @@
+{
+  "name": "christmas-for-two",
+  "private": true,
+  "description": "Only needed for running tests. The website itself is index.html and needs no build.",
+  "scripts": { "test": "node --test tests/site.test.js" },
+  "devDependencies": { "playwright": "^1.63.0" }
+}

@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
@@ -49,6 +49,7 @@
     }
 
     * { box-sizing: border-box; }
+    .sprite-defs { position:absolute; }
     html { scroll-behavior: smooth; scroll-padding-top: 86px; }
     body {
       margin: 0;
@@ -100,7 +101,7 @@
     .hero:before { width:340px; height:340px; right:-150px; top:-145px; }
     .hero:after { width:240px; height:240px; left:-150px; bottom:-145px; }
     .garland { position:absolute; top:0; left:0; right:0; height:27px; display:flex; justify-content:space-around; padding:0 12px; border-top:2px solid rgba(246,223,138,.45); }
-    .garland i { width:8px; height:12px; margin-top:-2px; border-radius:3px 3px 7px 7px; background:#f6df8a; box-shadow:0 0 13px rgba(246,223,138,.9); animation:twinkle 1.8s ease-in-out infinite alternate; }
+    .garland i { width:8px; height:12px; margin-top:-2px; border-radius:3px 3px 7px 7px; background:var(--gold); box-shadow:0 0 13px rgba(246,223,138,.9); animation:twinkle 1.8s ease-in-out infinite alternate; }
     .garland i:nth-child(3n) { background:#c96b76; box-shadow:0 0 12px rgba(201,107,118,.8); animation-delay:.4s; }
     .garland i:nth-child(2n) { background:#a9c7a9; box-shadow:0 0 12px rgba(169,199,169,.8); animation-delay:.8s; }
     @keyframes twinkle { from { opacity:.48; transform:scale(.85); } to { opacity:1; transform:scale(1.1); } }
@@ -122,7 +123,7 @@
     .egg.hop { animation:eggHop .6s ease; }
     @keyframes eggPulse { from { transform:scale(.65); opacity:.55; } to { transform:scale(1.2); opacity:1; } }
     @keyframes eggHop { 35% { transform:translateY(-8px); } 65% { transform:translateY(1px); } }
-    .egg-bubble { position:absolute; z-index:3; left:20px; right:20px; padding:14px 16px; border:1px solid #f6df8a; border-radius:16px; color:#33473c; background:rgba(255,249,236,.97); box-shadow:0 12px 28px rgba(0,0,0,.3); font-family:"LXGW WenKai TC",serif; font-size:16px; line-height:1.75; text-align:center; opacity:0; visibility:hidden; transform:translateY(8px) scale(.96); transition:opacity .3s, transform .3s, visibility .3s; pointer-events:none; }
+    .egg-bubble { position:absolute; z-index:3; left:20px; right:20px; padding:14px 16px; border:1px solid var(--gold); border-radius:16px; color:#33473c; background:rgba(255,249,236,.97); box-shadow:0 12px 28px rgba(0,0,0,.3); font-family:"LXGW WenKai TC",serif; font-size:16px; line-height:1.75; text-align:center; opacity:0; visibility:hidden; transform:translateY(8px) scale(.96); transition:opacity .3s, transform .3s, visibility .3s; pointer-events:none; }
     .egg-bubble.top { top:24%; } .egg-bubble.bottom { bottom:46px; }
     .egg-bubble.show { opacity:1; visibility:visible; transform:none; }
     .egg-hint { position:absolute; z-index:2; left:50%; bottom:10px; margin:0; padding:4px 12px; border-radius:99px; color:#fbefc2; background:rgba(12,38,32,.82); font-size:11px; letter-spacing:.06em; white-space:nowrap; transform:translateX(-50%); pointer-events:none; }
@@ -156,14 +157,7 @@
     .photo-image { -webkit-user-drag:none; }
     .polaroid { width:min(100%, 420px); padding:13px 13px 12px; position:relative; transform:rotate(-1.2deg); background:#fffdf8; box-shadow:0 15px 38px rgba(0,0,0,.28); transition:transform .35s ease; }
     .polaroid:hover { transform:rotate(0deg) translateY(-3px); }
-    .photo-image, .photo-placeholder { display:block; width:100%; aspect-ratio: 4 / 3; object-fit:cover; background:#e7e4d8; }
-    .photo-placeholder { display:grid; place-items:center; position:relative; overflow:hidden; color:#fff8ec; text-align:center; background:radial-gradient(circle at 30% 22%, rgba(255,255,255,.25), transparent 35%),linear-gradient(145deg,#718d78,#274a3d 60%,#8c3b49); }
-    .photo-placeholder:before,.photo-placeholder:after { content:""; position:absolute; border:1px solid rgba(255,255,255,.22); border-radius:50%; }
-    .photo-placeholder:before { width:230px; height:230px; }
-    .photo-placeholder:after { width:175px; height:175px; }
-    .placeholder-content { position:relative; z-index:1; padding:12px; }
-    .placeholder-content b { display:block; margin:3px 0; font-family:Georgia,serif; font-size:25px; font-weight:500; }
-    .placeholder-content span { font-size:12px; letter-spacing:.12em; }
+    .photo-image { display:block; width:100%; aspect-ratio: 4 / 3; object-fit:cover; background:#e7e4d8; }
     .photo-caption { min-height:80px; display:flex; flex-direction:column; justify-content:center; padding-top:9px; color:#46554a; text-align:center; font-family:"LXGW WenKai TC","Noto Serif TC",serif; font-size:15px; line-height:1.65; text-wrap:balance; }
     .photo-caption small, .lb-figure figcaption small { display:block; margin-top:3px; font-family:Georgia,serif; font-size:10px; letter-spacing:.14em; opacity:.65; }
     .photo-sticker { position:absolute; right:-17px; top:-20px; z-index:2; width:56px; height:56px; display:grid; place-items:center; border-radius:50%; background:var(--berry); color:#fff8ec; font-size:24px; box-shadow:0 5px 14px rgba(0,0,0,.22); transform:rotate(10deg); }
@@ -174,16 +168,16 @@
     .dot { width:7px; height:7px; padding:0; border:0; border-radius:99px; background:rgba(255,255,255,.32); cursor:pointer; transition:.25s; }
     .dot.active { width:22px; background:var(--gold); }
     .secondary-btn { min-height:42px; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 17px; border:1px solid rgba(251,239,194,.34); border-radius:999px; color:#f4e7ca; background:rgba(255,255,255,.045); font-size:12px; letter-spacing:.06em; cursor:pointer; transition:.2s; }
-    .upload-tip { margin:11px 0 0; color:#91a79a; font-size:10px; line-height:1.7; text-align:center; }
+    .quiz-note { margin:12px 0 0; color:#91a79a; font-size:10px; line-height:1.7; text-align:center; }
 
     .light-stage { margin-bottom:12px; padding:10px 12px 12px; border:1px solid rgba(246,223,138,.22); border-radius:var(--radius); background:linear-gradient(180deg,#081c1d,#17393a); text-align:center; }
     .light-stage svg { display:block; width:100%; max-width:290px; height:auto; margin:0 auto; overflow:visible; }
     .stage-note { margin:4px 0 0; color:var(--gold-soft); font-size:11px; letter-spacing:.08em; }
-    .qb .core { fill:#5f7d70; transition:fill .35s var(--d); } .qb .halo { fill:#f6df8a; opacity:0; transition:opacity .45s var(--d); }
-    .tier.lit .core { fill:#f6df8a; } .tier.lit .halo { opacity:.28; }
+    .qb .core { fill:#5f7d70; transition:fill .35s var(--d); } .qb .halo { fill:var(--gold); opacity:0; transition:opacity .45s var(--d); }
+    .tier.lit .core { fill:var(--gold); } .tier.lit .halo { opacity:.28; }
     .tier.lit .qb { animation:treeLight 1.8s ease-in-out 1s infinite alternate; } .tier.lit .qb:nth-of-type(2n) { animation-delay:1.8s; }
     .star-shape { fill:#4d6a5e; stroke:#8fa597; stroke-width:1.2; transition:fill .5s; } .star-halo { opacity:0; transition:opacity .8s; }
-    .light-stage.star-on .star-shape { fill:#f6df8a; stroke:#fff8d8; } .light-stage.star-on .star-halo { opacity:1; transform-box:fill-box; transform-origin:center; animation:starPulse 1.6s ease-in-out infinite alternate; }
+    .light-stage.star-on .star-shape { fill:var(--gold); stroke:#fff8d8; } .light-stage.star-on .star-halo { opacity:1; transform-box:fill-box; transform-origin:center; animation:starPulse 1.6s ease-in-out infinite alternate; }
     @keyframes starPulse { to { transform:scale(1.35); } }
     .stage-gift .lid { transform-box:fill-box; transform-origin:100% 100%; transition:transform .6s cubic-bezier(.3,1.6,.5,1); }
     .light-stage.gift-open .lid { transform:translate(24px,-4px) rotate(42deg); }
@@ -198,7 +192,7 @@
     .quiz-overline { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:22px; color:#8e2839; font-family:Georgia,serif; font-size:11px; letter-spacing:.17em; }
     .quiz-count { color:#8c958d; letter-spacing:.1em; }
     .progress-track { position:relative; z-index:1; height:5px; overflow:hidden; margin-bottom:24px; border-radius:99px; background:#e9dfd0; }
-    .progress-fill { width:100%; height:100%; transform:scaleX(0); transform-origin:0 50%; border-radius:99px; background:linear-gradient(90deg,#8e2839,#f6df8a); transition:transform .35s ease; }
+    .progress-fill { width:100%; height:100%; transform:scaleX(0); transform-origin:0 50%; border-radius:99px; background:linear-gradient(90deg,#8e2839,var(--gold)); transition:transform .35s ease; }
     .question-label { position:relative; z-index:1; color:#9a7350; font-size:11px; letter-spacing:.16em; }
     .question-title { position:relative; z-index:1; margin:10px 0 20px; color:#253c32; font-family:"Noto Serif TC",Georgia,serif; font-size:clamp(20px,4.4vw,27px); font-weight:600; line-height:1.6; }
     .answer-list { position:relative; z-index:1; display:grid; gap:10px; }
@@ -231,13 +225,13 @@
     .letter-sign { margin-top:19px; color:var(--gold); font-family:Georgia,serif; font-size:17px; font-style:italic; }
     footer { padding:36px 8px 0; color:#82978a; text-align:center; font-family:Georgia,serif; font-size:10px; letter-spacing:.19em; }
 
-    .music-btn { position:fixed; right:14px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:140; width:46px; height:46px; display:grid; place-items:center; padding:0; border:1px solid rgba(246,223,138,.6); border-radius:50%; color:#f6df8a; background:rgba(12,38,32,.92); box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; }
+    .music-btn { position:fixed; right:14px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:140; width:46px; height:46px; display:grid; place-items:center; padding:0; border:1px solid rgba(246,223,138,.6); border-radius:50%; color:var(--gold); background:rgba(12,38,32,.92); box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; }
     .music-btn[hidden] { display:none; }
     .music-btn svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
     .music-btn .slash { display:none; } .music-btn.muted { color:#9db0a5; } .music-btn.muted .slash { display:inline; }
 
     .text-btn { min-height:40px; margin-top:10px; padding:8px 14px; border:0; color:#6f7d72; background:transparent; font-size:12px; text-decoration:underline; text-underline-offset:4px; cursor:pointer; }
-    .test-panel { position:fixed; left:12px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:45; max-width:210px; border:1px dashed #f6df8a; border-radius:14px; color:#fbefc2; background:rgba(12,38,32,.95); font-size:12px; }
+    .test-panel { position:fixed; left:12px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:45; max-width:210px; border:1px dashed var(--gold); border-radius:14px; color:#fbefc2; background:rgba(12,38,32,.95); font-size:12px; }
     .test-panel summary { padding:12px 14px; cursor:pointer; }
     .test-panel div { display:grid; gap:7px; padding:0 10px 10px; }
     .test-panel button { min-height:40px; border:1px solid rgba(246,223,138,.5); border-radius:99px; color:#fff8ec; background:transparent; font-size:12px; cursor:pointer; }
@@ -257,10 +251,11 @@
     body.viewing .music-btn, body.viewing .test-panel, body.viewing .mini-toast { visibility:hidden; }
 
     /* Full-screen prize reveal */
-    .reward-overlay { position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; padding:18px; background:rgba(5,18,15,.83); backdrop-filter:blur(8px); }
+    .reward-overlay { position:fixed; inset:0; z-index:50; display:none; align-items:flex-start; justify-content:center; overflow-y:auto; overscroll-behavior:contain; padding:18px 18px 74px; background:rgba(5,18,15,.83); backdrop-filter:blur(8px); }
+    body:has(.reward-overlay.show) { overflow:hidden; }
     .reward-overlay.show { display:flex; animation:fadeIn .35s ease both; }
     @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
-    .voucher { position:relative; width:min(100%,440px); overflow:hidden; padding:34px 25px 28px; border:1px solid #f6df8a; border-radius:22px; color:#263d32; background:#fff9ec; box-shadow:0 25px 90px rgba(0,0,0,.4); text-align:center; }
+    .voucher { position:relative; margin:auto; flex-shrink:0; width:min(100%,440px); overflow:hidden; padding:34px 25px 28px; border:1px solid var(--gold); border-radius:22px; color:#263d32; background:#fff9ec; box-shadow:0 25px 90px rgba(0,0,0,.4); text-align:center; }
     .voucher:before,.voucher:after { content:""; position:absolute; left:-15px; right:-15px; height:1px; border-top:1px dashed #cdb77f; }
     .voucher:before { top:17px; } .voucher:after { bottom:17px; }
     .voucher-top { color:#986d37; font-family:Georgia,serif; font-size:10px; letter-spacing:.25em; }
@@ -271,12 +266,12 @@
     .voucher-main strong { display:block; margin-bottom:8px; color:#304c3d; font-family:"Noto Serif TC",serif; font-size:18px; }
     .voucher-main p { margin:0; color:#6f796f; font-size:12px; line-height:1.8; }
     .voucher-code { margin:17px 0 20px; color:#a28a5f; font-family:Georgia,serif; font-size:10px; letter-spacing:.22em; }
-    .voucher-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; }
+    .voucher-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin-top:13px; }
     .voucher-actions .primary-btn { min-height:43px; font-size:11px; }
     .voucher-actions .secondary-btn { color:#6f705f; border-color:#dcd1bd; }
 
     #effectsCanvas { position:fixed; inset:0; z-index:60; width:100%; height:100%; pointer-events:none; }
-    .mini-toast { position:fixed; left:50%; bottom:24px; z-index:70; max-width:calc(100% - 32px); transform:translate(-50%,20px); padding:10px 16px; border:1px solid rgba(251,239,194,.28); border-radius:99px; color:#fff7e8; background:#244438; box-shadow:0 8px 25px rgba(0,0,0,.25); font-size:12px; opacity:0; pointer-events:none; transition:.25s; text-align:center; }
+    .mini-toast { position:fixed; left:50%; bottom:74px; z-index:70; max-width:calc(100% - 32px); transform:translate(-50%,20px); padding:10px 16px; border:1px solid rgba(251,239,194,.28); border-radius:99px; color:#fff7e8; background:#244438; box-shadow:0 8px 25px rgba(0,0,0,.25); font-size:12px; opacity:0; pointer-events:none; transition:.25s; text-align:center; }
     .mini-toast.show { opacity:1; transform:translate(-50%,0); }
 
     @media (max-width:680px) {
@@ -391,7 +386,7 @@
     .wax-seal {
       position:absolute; z-index:8; left:50%; top:56%; transform:translate(-50%,-50%);
       width:56px; height:56px; display:grid; place-items:center; border:2px solid rgba(255,237,190,.76);
-      border-radius:50%; color:#fff0cc; background:radial-gradient(circle at 32% 25%,#f6df8a,#b08a32);
+      border-radius:50%; color:#fff0cc; background:radial-gradient(circle at 32% 25%,var(--gold),#b08a32);
       box-shadow:0 5px 13px rgba(0,0,0,.28),inset 0 0 0 3px rgba(117,69,31,.22);
       font-size:22px; transition:opacity .3s,transform .55s;
     }
@@ -468,7 +463,6 @@
       .sleigh, .envelope-glow { display:none; }
     }
 
-
     .letter-card p { font-family:"LXGW WenKai TC","Noto Serif TC","PingFang TC",serif; font-size:16px !important; }
     .letter-card .letter-greeting { font-size:19px !important; }
     .reveal { opacity:0; transform:translateY(16px); transition:opacity .9s ease, transform .9s ease; }
@@ -479,10 +473,6 @@
     .letter-card p { max-width:640px; margin:0 auto 12px; text-align:left; line-height:2.05; }
     .letter-card .letter-greeting { color:var(--gold-soft); font-size:16px; }
     .letter-card .letter-closing { margin-top:17px; color:var(--gold); font-family:Georgia,serif; font-style:italic; text-align:center; }
-    .reward-overlay { overflow-y:auto; align-items:flex-start; }
-    .reward-overlay { overscroll-behavior:contain; }
-    .voucher { margin:auto; flex-shrink:0; }
-    body:has(.reward-overlay.show) { overflow:hidden; }
     .reward-coupons { display:grid; gap:12px; margin:17px 0 5px; text-align:left; }
     .reward-coupon {
       position:relative; display:grid; grid-template-columns:66px minmax(0,1fr) auto; align-items:center;
@@ -504,7 +494,6 @@
     .coupon-copy strong { display:block; margin:4px 0 4px; color:#344b3c; font-family:"Noto Serif TC",serif; font-size:14px; }
     .coupon-copy p { margin:0; color:#7c8275; font-size:10px; line-height:1.65; }
     .coupon-amount { color:#8d2c3d; font-family:Georgia,serif; font-size:20px; font-weight:600; white-space:nowrap; }
-    .voucher-actions { margin-top:13px; }
     .coupon-use { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding-top:9px; border-top:1px dashed #d8c79c; }
     .coupon-state { color:#6f6a55; font-size:11px; }
     .coupon-buttons { display:flex; gap:7px; margin-left:auto; }
@@ -517,8 +506,6 @@
     .reward-coupon.used { padding-top:42px; }
     .coupon-stamp.fresh { animation:stampIn .45s cubic-bezier(.3,1.5,.5,1) both; }
     @keyframes stampIn { from { opacity:0; transform:rotate(-30deg) scale(2.4); } }
-    .reward-overlay { padding-bottom:74px; }
-    .mini-toast { bottom:74px; }
     @media (max-width:420px) {
       .reward-coupon { grid-template-columns:48px minmax(0,1fr) auto; gap:9px; padding:12px 10px; }
       .coupon-icon { width:44px; height:44px; font-size:22px; }
@@ -531,7 +518,7 @@
   </style>
 </head>
 <body>
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <svg class="sprite-defs" width="0" height="0" aria-hidden="true">
     <defs>
       <linearGradient id="pineFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5c9a78"/><stop offset=".55" stop-color="#2f6b4f"/><stop offset="1" stop-color="#1b4635"/></linearGradient>
       <linearGradient id="goldFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdf4c8"/><stop offset=".55" stop-color="#f6df8a"/><stop offset="1" stop-color="#dcb955"/></linearGradient>
@@ -672,18 +659,17 @@
         <div class="section-note">我們再一起用照片<br>繼續撰寫我們的故事吧</div>
       </div>
       <div class="gallery-panel">
-        <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter">01 / 03</span></div>
+        <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter"></span></div>
         <div class="photo-stage" id="photoStage" aria-live="polite">
           <div class="polaroid">
             <span class="photo-sticker">♥︎</span>
-            <div class="photo-placeholder"><div class="placeholder-content"><span>OUR MEMORY NO. 01</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>
             <div class="photo-caption">our favourite days ♡</div>
           </div>
         </div>
         <p class="zoom-hint">點一下照片可以放大 ♡</p>
         <div class="gallery-controls">
           <button class="round-btn" id="prevPhoto" type="button" aria-label="上一張照片">‹</button>
-          <div class="dots" id="photoDots" aria-label="選擇照片"></div>
+          <div class="dots" id="photoDots" role="group" aria-label="選擇照片"></div>
           <button class="round-btn" id="nextPhoto" type="button" aria-label="下一張照片">›</button>
         </div>
       </div>
@@ -713,7 +699,7 @@
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
         <div id="questionArea"></div>
       </div>
-      <p class="upload-tip" style="margin-top:12px">五道只有我們知道的小測驗 ♡ 全部答對，就能拆開最後的聖誕驚喜。</p>
+      <p class="quiz-note">五道只有我們知道的小測驗 ♡ 全部答對，就能拆開最後的聖誕驚喜。</p>
     </section>
 
     <section class="section" id="letter">
@@ -762,7 +748,7 @@
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="照片全螢幕檢視" hidden>
     <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="關閉">✕</button>
     <figure class="lb-figure" id="lbFigure">
-      <img id="lbImage" alt="" draggable="false">
+      <img id="lbImage" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" draggable="false">
       <figcaption id="lbCaption"></figcaption>
     </figure>
     <div class="lb-controls">
@@ -777,6 +763,16 @@
   <div class="mini-toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
+    /* 目錄（搜尋「===== 編號」可以跳到該區）
+       1 設定 CONFIG（常改的文字、照片、題目都在這裡）
+       2 共用工具：儲存、文字跳脫、對話視窗、提示訊息
+       3 飄雪與省電              4 相簿與放大檢視
+       5 問答與聖誕樹            6 獎勵視窗與慶祝特效
+       7 開場拆信與點擊雪花      8 兌換券
+       9 測試模式                10 情書、雪夜彩蛋、視差
+       11 音樂盒 */
+
+    /* ===== 1 設定 ===== */
     /* ============================================================
        ✦ CUSTOMIZE HERE ✦
        1) Names and reward text: edit the values below.
@@ -790,9 +786,9 @@
       toName: "my favourite person",
       rewardTitle: "三份只屬於妳的專屬兌換券",
       rewards: [
-        { id: "massage", total: null, icon: "i-lotus", title: "無限次按摩兌換券", amount: "∞", subtitle: "INFINITE MASSAGE PASS", detail: "只要寶貝想放鬆，就可以向我兌換一次按摩。沒有次數上限，也沒有使用期限。" },
-        { id: "patience", total: 10, icon: "i-heart", title: "不生氣兌換券", amount: "× 10", subtitle: "TEN TIMES OF EXTRA PATIENCE", detail: "每張可兌換一次溫柔暫停鍵：先抱抱、好好聽妳說，再一起把事情說開。" },
-        { id: "outing", total: 5, icon: "i-wheel", title: "一起出去玩券", amount: "× 5", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
+        { id: "massage", total: null, icon: "i-lotus", title: "無限次按摩兌換券", subtitle: "INFINITE MASSAGE PASS", detail: "只要寶貝想放鬆，就可以向我兌換一次按摩。沒有次數上限，也沒有使用期限。" },
+        { id: "patience", total: 10, icon: "i-heart", title: "不生氣兌換券", subtitle: "TEN TIMES OF EXTRA PATIENCE", detail: "每張可兌換一次溫柔暫停鍵：先抱抱、好好聽妳說，再一起把事情說開。" },
+        { id: "outing", total: 5, icon: "i-wheel", title: "一起出去玩券", subtitle: "FIVE LITTLE ADVENTURES", detail: "每張兌換一次兩個人的約會／小旅行，由我們一起決定目的地和日期。" }
       ],
       photos: [
         { src: "photos/web/01-2026-06-16.webp", width: 900, height: 1600, caption: "是我們在新崛江時的拍貼，那天的成果真的超級滿意", date: "2026.06.16" },
@@ -849,9 +845,67 @@
     // Test mode: add ?test to the URL. It keeps its own records, so testing never touches the real ones.
     const TEST_MODE = new URLSearchParams(window.location.search).has("test");
     const KEY_PREFIX = "ourLittleChristmas." + (TEST_MODE ? "test." : "");
-    const UNLOCK_KEY = KEY_PREFIX + "unlocked.v1";
     // In test mode, drop the manifest so a home-screen shortcut keeps the ?test address.
     if (TEST_MODE) document.getElementById("appManifest").remove();
+
+    /* ===== 2 共用工具 ===== */
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /** Saved records. Key names must not change, or what is already saved on a phone is lost. */
+    const KEYS = { unlocked: "unlocked.v1", coupons: "coupons.v1", muted: "muted" };
+    /** localStorage that never throws: some private-browsing modes forbid it. */
+    const storage = {
+      get(name) {
+        try { return localStorage.getItem(KEY_PREFIX + name); }
+        catch { return null; }
+      },
+      /** @returns {boolean} false when the browser refused to save */
+      set(name, value) {
+        try { localStorage.setItem(KEY_PREFIX + name, value); return true; }
+        catch { return false; }
+      },
+      remove(name) {
+        try { localStorage.removeItem(KEY_PREFIX + name); }
+        catch { /* nothing was saved, so nothing to remove */ }
+      }
+    };
+
+    function safeText(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+    }
+
+    /**
+     * Shared dialog behaviour: move focus in, keep it in (via `inert`), give it back on close.
+     * @param {HTMLElement} element dialog that is a direct child of <body>
+     * @param {string} firstButtonId focused when the dialog opens
+     * @param {string} [fallbackId] focused on close if the opener is gone
+     */
+    function createDialog(element, firstButtonId, fallbackId) {
+      let opener = null, locked = [];
+      return {
+        open() {
+          opener = document.activeElement;
+          locked = [...document.body.children].filter(node => node !== element && !node.inert && node.id !== "toast" && node.id !== "musicToggle" && node.tagName !== "SCRIPT");
+          locked.forEach(node => { node.inert = true; });
+          document.getElementById(firstButtonId).focus({ preventScroll: true });
+        },
+        close() {
+          locked.forEach(node => { node.inert = false; });
+          locked = [];
+          const back = opener && opener !== document.body && opener.isConnected ? opener : document.getElementById(fallbackId);
+          if (back) back.focus({ preventScroll: true });
+        }
+      };
+    }
+
+    let toastTimer = 0;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
+    }
 
     // Names and reward copy
     document.getElementById("fromNameSign").textContent = CONFIG.fromName;
@@ -859,9 +913,9 @@
     document.querySelector(".voucher-main strong").innerHTML = CONFIG.rewardTitle.replace(/[<>&]/g, "") + ' <svg class="ico" aria-hidden="true"><use href="#art-gift"/></svg>';
     document.title = `Our Little Christmas ♥ | ${CONFIG.fromName}`;
 
+    /* ===== 3 飄雪與省電 ===== */
     // Gentle falling snow: CSS animations keep this lightweight on phones.
     const snowLayer = document.getElementById("snowLayer");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reduceMotion) {
       for (let i = 0; i < 34; i++) {
         const flake = document.createElement("span");
@@ -883,6 +937,7 @@
     });
     ["heroScene", "lightStage"].forEach(id => restWatcher.observe(document.getElementById(id)));
 
+    /* ===== 4 相簿與放大檢視 ===== */
     // Photo carousel.
     const photoStage = document.getElementById("photoStage");
     const photoDots = document.getElementById("photoDots");
@@ -890,15 +945,10 @@
     let activePhoto = 0;
     const photoDeck = CONFIG.photos;
 
-    function safeText(value) {
-      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
-    }
     function renderPhoto(direction = 0) {
       const photo = photoDeck[activePhoto];
       if (!photo) return;
-      const visual = photo.src
-        ? `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button">`
-        : `<div class="photo-placeholder"><div class="placeholder-content"><span>${safeText(photo.placeholder || `OUR MEMORY NO. ${String(activePhoto + 1).padStart(2,"0")}`)}</span><b>放入我們的照片</b><span>THIS SPACE IS FOR YOU TWO</span></div></div>`;
+      const visual = `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button">`;
       const shape = photo.height > photo.width ? " portrait" : "";
       photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥︎</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}<small>${safeText(photo.date || "")}</small></div></div>`;
       galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
@@ -940,7 +990,7 @@
     const lightbox = document.getElementById("lightbox");
     const lbImage = document.getElementById("lbImage");
     let lastSwipe = 0;
-    let lightboxDialog;
+    const lightboxDialog = createDialog(lightbox, "lbClose");
     function renderLightbox(direction = 0) {
       const photo = photoDeck[activePhoto];
       lbImage.src = photo.src;
@@ -951,7 +1001,6 @@
       if (direction) { lbImage.style.setProperty("--from", `${direction * 40}px`); void lbImage.offsetWidth; lbImage.classList.add("enter"); }
     }
     function openLightbox() {
-      lightboxDialog = lightboxDialog || createDialog(lightbox, "lbClose");
       lightbox.hidden = false;
       document.body.classList.add("viewing");
       renderLightbox();
@@ -1013,6 +1062,7 @@
     });
     photoStage.addEventListener("pointercancel", () => { swipeStart = null; });
 
+    /* ===== 5 問答與聖誕樹 ===== */
     // Quiz: the next question appears only after a correct answer.
     let questionIndex = 0;
     let selectedAnswer = null;
@@ -1030,41 +1080,6 @@
       const box = lightStage.getBoundingClientRect();
       if (box.top < 0) lightStage.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
     }
-    // Shared dialog behaviour: move focus in, keep it in, give it back on close.
-    function createDialog(element, firstButtonId, fallbackId) {
-      let opener = null, locked = [];
-      return {
-        open() {
-          opener = document.activeElement;
-          locked = [...document.body.children].filter(node => node !== element && !node.inert && node.id !== "toast" && node.id !== "musicToggle" && node.tagName !== "SCRIPT");
-          locked.forEach(node => { node.inert = true; });
-          document.getElementById(firstButtonId).focus({ preventScroll: true });
-        },
-        close() {
-          locked.forEach(node => { node.inert = false; });
-          locked = [];
-          const back = opener && opener !== document.body && opener.isConnected ? opener : document.getElementById(fallbackId);
-          if (back) back.focus({ preventScroll: true });
-        }
-      };
-    }
-    const rewardDialog = createDialog(document.getElementById("rewardOverlay"), "closeReward", "openVoucher");
-    function closeRewards() {
-      const overlay = document.getElementById("rewardOverlay");
-      if (!overlay.classList.contains("show")) return;
-      overlay.classList.remove("show");
-      rewardDialog.close();
-    }
-    function openRewards() {
-      const overlay = document.getElementById("rewardOverlay");
-      if (overlay.classList.contains("show")) return;
-      closeLightbox();   // the photo viewer sits above the vouchers, so close it first
-      overlay.classList.add("show");
-      overlay.scrollTop = 0;
-      rewardDialog.open();
-      burst(window.innerWidth * .5, window.innerHeight * .45, 190);
-    }
-
     let advanceTimer = 0;
     function renderQuestion() {
       const total = CONFIG.questions.length;
@@ -1136,7 +1151,7 @@
 
     let finishTimers = [];
     function isUnlocked() {
-      try { return localStorage.getItem(UNLOCK_KEY) === "1"; } catch (error) { return false; }
+      return storage.get(KEYS.unlocked) === "1";
     }
     function showFinishPanel() {
       const total = String(CONFIG.questions.length).padStart(2,"0");
@@ -1164,9 +1179,13 @@
       renderQuestion();
     }
 
+    /**
+     * Every answer is correct: remember the unlock, then star -> gift box -> vouchers.
+     * The timers live in finishTimers so that replaying the quiz can cancel them.
+     */
     function finishQuiz() {
       window.clearTimeout(advanceTimer);
-      try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (error) {}
+      storage.set(KEYS.unlocked, "1");
       clearFinishTimers();
       showFinishPanel();
       // Star first, then the gift box opens, then the vouchers appear.
@@ -1184,6 +1203,32 @@
       renderQuestion();
     }
 
+    /* ===== 6 獎勵視窗與慶祝特效 ===== */
+    const rewardDialog = createDialog(document.getElementById("rewardOverlay"), "closeReward", "openVoucher");
+    function closeRewards() {
+      const overlay = document.getElementById("rewardOverlay");
+      if (!overlay.classList.contains("show")) return;
+      overlay.classList.remove("show");
+      rewardDialog.close();
+    }
+    function openRewards() {
+      const overlay = document.getElementById("rewardOverlay");
+      if (overlay.classList.contains("show")) return;
+      closeLightbox();   // the photo viewer sits above the vouchers, so close it first
+      overlay.classList.add("show");
+      overlay.scrollTop = 0;
+      rewardDialog.open();
+      burst(window.innerWidth * .5, window.innerHeight * .45, 190);
+    }
+    document.getElementById("printVoucher").addEventListener("click", () => window.print());
+    document.getElementById("closeReward").addEventListener("click", closeRewards);
+    document.getElementById("rewardOverlay").addEventListener("click", event => {
+      if (event.target.id === "rewardOverlay") closeRewards();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeRewards();
+    });
+
     // Canvas confetti / fireworks. Limited particle count for mobile performance.
     const canvas = document.getElementById("effectsCanvas");
     const ctx = canvas.getContext("2d");
@@ -1199,7 +1244,12 @@
     }
     window.addEventListener("resize", resizeCanvas);
     resizeCanvas();
-    // Elapsed time measured in "60fps frames", so speed is the same on 60Hz and 120Hz screens.
+    /**
+     * Multiplier for particle motion, where one 60fps frame = 1.
+     * Keeps 60Hz and 120Hz screens equally fast; capped at 4 so particles do not teleport after a tab switch.
+     * @param {number} now  requestAnimationFrame timestamp
+     * @param {number} last previous timestamp, 0 on the first frame
+     */
     function frameStep(now, last) { return last ? Math.min((now - last) / (1000 / 60), 4) : 1; }
     let confettiTime = 0;
     function burst(x, y, amount = 90) {
@@ -1225,7 +1275,7 @@
       else { cancelAnimationFrame(animationFrame); animationFrame = null; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
     }
 
-
+    /* ===== 7 開場拆信與點擊雪花 ===== */
     const introCanvas = document.getElementById("introBurstCanvas");
     const introCtx = introCanvas.getContext("2d");
     let introSnowParticles = [];
@@ -1336,7 +1386,13 @@
       else introSnowFrame = null;
     }
 
-    // Sleigh flies along a curve from the envelope to the top-right corner, leaving gold dots.
+    /**
+     * Fly the sleigh along a quadratic curve from the envelope to the top-right corner.
+     * Its gold trail is added to the intro snow particles, so both share one canvas loop.
+     * @param {number} startX viewport x of the envelope
+     * @param {number} startY viewport y of the envelope
+     * @param {number} [duration] milliseconds
+     */
     function flySleigh(startX, startY, duration = 2200) {
       const sleigh = document.getElementById("sleigh");
       const width = sleigh.getBoundingClientRect().width;
@@ -1370,8 +1426,13 @@
       requestAnimationFrame(step);
     }
 
+    /** Opening timeline in milliseconds after the envelope is tapped. Change the rhythm here. */
+    const INTRO_TIMELINE = { sleigh: 1900, snow: 2400, reveal: 4100, done: 5200 };
+    const REDUCED_TIMELINE = { reveal: 150, done: 500 };   // reduced motion: no sleigh, no snow burst
+    let introTimers = [];
     let introOpened = false;
     const introScreen = document.getElementById("christmasIntro");
+    /** Play the opening once. Music starts here because browsers require a tap before any sound. */
     function openChristmasLetter() {
       if (introOpened) return;
       introOpened = true;
@@ -1383,24 +1444,28 @@
       const rect = envelope.getBoundingClientRect();
       const centerX = rect.left + rect.width / 2;
       const centerY = rect.top + rect.height * .4;
+      const time = reduceMotion ? REDUCED_TIMELINE : INTRO_TIMELINE;
+      const at = (delay, run) => introTimers.push(window.setTimeout(run, delay));
       if (!reduceMotion) {
-        window.setTimeout(() => flySleigh(centerX, centerY), 1900);
-        window.setTimeout(() => snowExplosion(centerX, centerY, window.innerWidth < 600 ? 160 : 220), 2400);
+        at(time.sleigh, () => flySleigh(centerX, centerY));
+        at(time.snow, () => snowExplosion(centerX, centerY, window.innerWidth < 600 ? 160 : 220));
       }
-      window.setTimeout(() => {
+      at(time.reveal, () => {
         introScreen.classList.add("fade-out");
         document.body.classList.add("intro-complete");
-      }, reduceMotion ? 150 : 4100);
-      window.setTimeout(() => {
+      });
+      at(time.done, () => {
         introScreen.hidden = true;
         introSnowParticles = [];
         resizeIntroCanvas();   // release the full-screen buffer
         document.getElementById("sleigh").style.display = "none";
         showToast("Merry Christmas, my love ♡");
-      }, reduceMotion ? 500 : 5200);
+      });
     }
     // Put the envelope back so the opening can be watched again.
     document.getElementById("replayIntro").addEventListener("click", () => {
+      introTimers.forEach(window.clearTimeout);
+      introTimers = [];
       window.scrollTo({ top: 0, behavior: "instant" });
       const sleigh = document.getElementById("sleigh");
       sleigh.style.display = "";
@@ -1442,21 +1507,26 @@
       }
     }, {passive:true});
 
+    /* ===== 8 兌換券 ===== */
     // Vouchers: how many times each was used is saved in this browser (localStorage).
-    const STORE_KEY = KEY_PREFIX + "coupons.v1";
     const rewardsElement = document.getElementById("rewardCoupons");
     function loadUsage() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; } catch (error) { return {}; }
+      try { return JSON.parse(storage.get(KEYS.coupons)) || {}; }
+      catch { return {}; }   // a damaged record starts over instead of breaking the page
     }
     function saveUsage() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(usage)); return true; } catch (error) { return false; }
+      return storage.set(KEYS.coupons, JSON.stringify(usage));
     }
     let usage = loadUsage();
     // Another tab changed the vouchers: read them again.
     window.addEventListener("storage", event => {
-      if (event.key === STORE_KEY) { usage = loadUsage(); renderCoupons(); }
+      if (event.key === KEY_PREFIX + KEYS.coupons) { usage = loadUsage(); renderCoupons(); }
     });
     let confirmingId = null;
+    /**
+     * Redraw the three vouchers from CONFIG.rewards and the saved usage.
+     * @param {string} [freshId] voucher that was just used, so its stamp animates
+     */
     function renderCoupons(freshId) {
       rewardsElement.innerHTML = CONFIG.rewards.map(reward => {
         const record = usage[reward.id] || {};
@@ -1520,6 +1590,7 @@
       navigator.share({ text }).catch(error => { if (error.name !== "AbortError") copyText(text); });
     }
 
+    /* ===== 9 測試模式 ?test ===== */
     if (TEST_MODE) {
       const panel = document.getElementById("testPanel");
       panel.hidden = false;
@@ -1530,11 +1601,12 @@
         finishQuiz();
       });
       document.getElementById("testReset").addEventListener("click", () => {
-        try { ["unlocked.v1", "coupons.v1", "muted"].forEach(name => localStorage.removeItem(KEY_PREFIX + name)); } catch (error) {}
+        Object.values(KEYS).forEach(storage.remove);
         window.location.reload();
       });
     }
 
+    /* ===== 10 情書、雪夜彩蛋、視差 ===== */
     // Letter: reveal one paragraph at a time while scrolling.
     if ("IntersectionObserver" in window && !reduceMotion) {
       const lines = [...document.querySelectorAll(".letter-card > *")];
@@ -1591,9 +1663,9 @@
       }, { passive: true });
     }
 
+    /* ===== 11 音樂盒 ===== */
     // Music box "Silent Night" (Gruber, 1818, public domain), synthesised with Web Audio.
     const music = (() => {
-      const MUTE_KEY = KEY_PREFIX + "muted";
       const button = document.getElementById("musicToggle");
       const N = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392, A4:440, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46 };
       const melody = ("G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 " +
@@ -1603,7 +1675,7 @@
       const bass = "C C C C G G C C F F C C F F C C G G C C C G C C".split(" ");
       const BEAT = .56;
       let audio = null, output = null, muted = false, noteIndex = 0, noteTime = 0, barIndex = 0, barTime = 0;
-      try { muted = localStorage.getItem(MUTE_KEY) === "1"; } catch (error) {}
+      muted = storage.get(KEYS.muted) === "1";
 
       function tone(freq, time, volume, length) {
         const gain = audio.createGain();
@@ -1657,7 +1729,7 @@
       }
       button.addEventListener("click", () => {
         muted = !muted;
-        try { localStorage.setItem(MUTE_KEY, muted ? "1" : "0"); } catch (error) {}
+        storage.set(KEYS.muted, muted ? "1" : "0");
         paint(); sync();
       });
       document.addEventListener("visibilitychange", sync);
@@ -1665,22 +1737,6 @@
       return { start };
     })();
 
-    let toastTimer = 0;
-    function showToast(message) {
-      const toast = document.getElementById("toast");
-      toast.textContent = message;
-      toast.classList.add("show");
-      window.clearTimeout(toastTimer);
-      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
-    }
-    document.getElementById("printVoucher").addEventListener("click", () => window.print());
-    document.getElementById("closeReward").addEventListener("click", closeRewards);
-    document.getElementById("rewardOverlay").addEventListener("click", event => {
-      if (event.target.id === "rewardOverlay") closeRewards();
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeRewards();
-    });
   </script>
 </body>
 </html>

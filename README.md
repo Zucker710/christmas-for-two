@@ -65,7 +65,7 @@ npx playwright install chromium
 npm test
 ```
 
-改了題目答案時，記得同步修改 `tests/site.test.js` 的 `ANSWERS`。
+改了題目答案時，記得同步修改 `test/site.test.js` 的 `ANSWERS`。
 
 ## 修改原則
 

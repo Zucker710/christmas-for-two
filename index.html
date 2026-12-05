@@ -25,7 +25,7 @@
   <meta name="apple-mobile-web-app-title" content="聖誕卡片">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC&display=swap" media="print" onload="this.media='all'">
   <style>
     /* ============================================================
        OUR LITTLE CHRISTMAS — single-file, mobile-first love page
@@ -67,6 +67,8 @@
     button:focus-visible, input:focus-visible, a:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
     a { color: inherit; }
 
+    .rest, .rest * { animation-play-state:paused !important; }
+    body:not(.intro-complete) :is(.snow-layer, .page-shell) * { animation-play-state:paused !important; }
     .snow-layer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 20; }
     .snowflake {
       position: absolute; top: -24px; left: var(--left); color: rgba(255,255,255,.78);
@@ -709,13 +711,7 @@
       <div class="quiz-card" id="quizCard">
         <div class="quiz-overline"><span>✦ OUR SECRET QUESTIONS</span><span class="quiz-count" id="quizCount">01 / 05</span></div>
         <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-        <div id="questionArea">
-          <div class="question-label">QUESTION 01</div>
-          <h3 class="question-title">我們第一次約會的地點是？</h3>
-          <div class="answer-list"></div>
-          <p class="quiz-feedback" aria-live="polite"></p>
-          <div class="quiz-actions"><span class="hint">慢慢想，這可是我們的小秘密 ♡</span><button class="primary-btn" type="button" disabled>確認答案 →</button></div>
-        </div>
+        <div id="questionArea"></div>
       </div>
       <p class="upload-tip" style="margin-top:12px">五道只有我們知道的小測驗 ♡ 全部答對，就能拆開最後的聖誕驚喜。</p>
     </section>
@@ -881,6 +877,12 @@
       }
     }
 
+    // Pause decorative animations while their section is off screen.
+    const restWatcher = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.classList.toggle("rest", !entry.isIntersecting));
+    });
+    ["heroScene", "lightStage"].forEach(id => restWatcher.observe(document.getElementById(id)));
+
     // Photo carousel.
     const photoStage = document.getElementById("photoStage");
     const photoDots = document.getElementById("photoDots");
@@ -919,7 +921,12 @@
       preloadNeighbours();
     });
     renderPhoto();
-    preloadNeighbours();
+    // Preload neighbours only when the gallery is about to be seen.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries[0].isIntersecting || !document.body.classList.contains("intro-complete")) return;
+      preloadNeighbours();
+      observer.disconnect();
+    }, { rootMargin: "400px" }).observe(photoStage);
 
     // Load the previous and next photo early so switching feels instant.
     function preloadNeighbours() {
@@ -933,6 +940,7 @@
     const lightbox = document.getElementById("lightbox");
     const lbImage = document.getElementById("lbImage");
     let lastSwipe = 0;
+    let lightboxDialog;
     function renderLightbox(direction = 0) {
       const photo = photoDeck[activePhoto];
       lbImage.src = photo.src;
@@ -943,15 +951,17 @@
       if (direction) { lbImage.style.setProperty("--from", `${direction * 40}px`); void lbImage.offsetWidth; lbImage.classList.add("enter"); }
     }
     function openLightbox() {
+      lightboxDialog = lightboxDialog || createDialog(lightbox, "lbClose");
       lightbox.hidden = false;
       document.body.classList.add("viewing");
       renderLightbox();
-      document.getElementById("lbClose").focus();
+      lightboxDialog.open();
     }
     function closeLightbox() {
       if (lightbox.hidden) return;
       lightbox.hidden = true;
       document.body.classList.remove("viewing");
+      lightboxDialog.close();
       const image = photoStage.querySelector(".photo-image");
       if (image) image.focus({ preventScroll: true });
     }
@@ -1020,14 +1030,42 @@
       const box = lightStage.getBoundingClientRect();
       if (box.top < 0) lightStage.scrollIntoView({ block: "start", behavior: reduceMotion ? "auto" : "smooth" });
     }
+    // Shared dialog behaviour: move focus in, keep it in, give it back on close.
+    function createDialog(element, firstButtonId, fallbackId) {
+      let opener = null, locked = [];
+      return {
+        open() {
+          opener = document.activeElement;
+          locked = [...document.body.children].filter(node => node !== element && !node.inert && node.id !== "toast" && node.id !== "musicToggle" && node.tagName !== "SCRIPT");
+          locked.forEach(node => { node.inert = true; });
+          document.getElementById(firstButtonId).focus({ preventScroll: true });
+        },
+        close() {
+          locked.forEach(node => { node.inert = false; });
+          locked = [];
+          const back = opener && opener !== document.body && opener.isConnected ? opener : document.getElementById(fallbackId);
+          if (back) back.focus({ preventScroll: true });
+        }
+      };
+    }
+    const rewardDialog = createDialog(document.getElementById("rewardOverlay"), "closeReward", "openVoucher");
+    function closeRewards() {
+      const overlay = document.getElementById("rewardOverlay");
+      if (!overlay.classList.contains("show")) return;
+      overlay.classList.remove("show");
+      rewardDialog.close();
+    }
     function openRewards() {
       const overlay = document.getElementById("rewardOverlay");
       if (overlay.classList.contains("show")) return;
+      closeLightbox();   // the photo viewer sits above the vouchers, so close it first
       overlay.classList.add("show");
       overlay.scrollTop = 0;
+      rewardDialog.open();
       burst(window.innerWidth * .5, window.innerHeight * .45, 190);
     }
 
+    let advanceTimer = 0;
     function renderQuestion() {
       const total = CONFIG.questions.length;
       const q = CONFIG.questions[questionIndex];
@@ -1071,10 +1109,11 @@
         checkButton.disabled = true;
         lightTier(questionIndex + 1);
         burst(window.innerWidth * .5, window.innerHeight * .58, 45);
-        window.setTimeout(() => {
+        advanceTimer = window.setTimeout(() => {
           questionIndex++;
-          if (questionIndex >= CONFIG.questions.length) finishQuiz();
-          else renderQuestion();
+          if (questionIndex >= CONFIG.questions.length) { finishQuiz(); return; }
+          renderQuestion();
+          questionArea.querySelector(".answer-option").focus({ preventScroll: true });
         }, 1100);
       } else {
         feedback.textContent = q.wrong || "哎呀，再想一下嘛！這段回憶妳一定記得的 ♡";
@@ -1126,6 +1165,7 @@
     }
 
     function finishQuiz() {
+      window.clearTimeout(advanceTimer);
       try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (error) {}
       clearFinishTimers();
       showFinishPanel();
@@ -1191,6 +1231,7 @@
     let introSnowParticles = [];
     let introSnowFrame = null;
     function resizeIntroCanvas() {
+      if (document.getElementById("christmasIntro").hidden) { introCanvas.width = introCanvas.height = 0; return; }
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       introCanvas.width = Math.floor(window.innerWidth * dpr);
       introCanvas.height = Math.floor(window.innerHeight * dpr);
@@ -1352,6 +1393,8 @@
       }, reduceMotion ? 150 : 4100);
       window.setTimeout(() => {
         introScreen.hidden = true;
+        introSnowParticles = [];
+        resizeIntroCanvas();   // release the full-screen buffer
         document.getElementById("sleigh").style.display = "none";
         showToast("Merry Christmas, my love ♡");
       }, reduceMotion ? 500 : 5200);
@@ -1365,6 +1408,7 @@
       introSnowParticles = [];
       introScreen.classList.remove("opening", "fade-out");
       introScreen.hidden = false;
+      resizeIntroCanvas();
       document.body.classList.remove("intro-complete");
       document.getElementById("openPrompt").disabled = false;
       document.getElementById("openLetter").disabled = false;
@@ -1375,7 +1419,11 @@
     document.getElementById("openLetter").addEventListener("click", openChristmasLetter);
     document.getElementById("openPrompt").addEventListener("click", openChristmasLetter);
 
-    document.addEventListener("pointerdown", event => {
+    let tapStart = null;
+    document.addEventListener("pointerdown", event => { tapStart = { x: event.clientX, y: event.clientY }; }, { passive: true });
+    document.addEventListener("pointercancel", () => { tapStart = null; }, { passive: true });
+    document.addEventListener("pointerup", event => {
+      if (!tapStart || Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) > 10) return;
       if (!document.body.classList.contains("intro-complete") || reduceMotion) return;
       if (event.target.closest("button,a,input,label,select,textarea,summary,.answer-option,.voucher,.egg,.egg-bubble,.photo-image,[role='dialog']")) return;
       const layer = document.getElementById("clickSnowLayer");
@@ -1403,7 +1451,11 @@
     function saveUsage() {
       try { localStorage.setItem(STORE_KEY, JSON.stringify(usage)); return true; } catch (error) { return false; }
     }
-    const usage = loadUsage();
+    let usage = loadUsage();
+    // Another tab changed the vouchers: read them again.
+    window.addEventListener("storage", event => {
+      if (event.key === STORE_KEY) { usage = loadUsage(); renderCoupons(); }
+    });
     let confirmingId = null;
     function renderCoupons(freshId) {
       rewardsElement.innerHTML = CONFIG.rewards.map(reward => {
@@ -1433,8 +1485,9 @@
       const { use, cancel, confirm, share } = button.dataset;
       if (share) { shareCoupon(share); return; }
       if (use) { confirmingId = use; renderCoupons(); rewardsElement.querySelector('[data-cancel="' + use + '"]').focus(); return; }
-      if (cancel) { confirmingId = null; renderCoupons(); return; }
+      if (cancel) { confirmingId = null; renderCoupons(); rewardsElement.querySelector('[data-use="' + cancel + '"]').focus(); return; }
       if (!confirm) return;
+      usage = { ...usage, ...loadUsage() };   // always count from the saved numbers
       const reward = CONFIG.rewards.find(item => item.id === confirm);
       const used = Math.max(0, Math.floor(Number((usage[confirm] || {}).used) || 0));
       confirmingId = null;
@@ -1443,6 +1496,7 @@
       usage[confirm] = { used: used + 1, last: now.getFullYear() + "." + String(now.getMonth() + 1).padStart(2, "0") + "." + String(now.getDate()).padStart(2, "0") };
       const saved = saveUsage();
       renderCoupons(confirm);
+      rewardsElement.querySelector('[data-share="' + confirm + '"]').focus({ preventScroll: true });
       showToast(saved ? "蓋章完成 ♡ 按「傳給 " + CONFIG.fromName + "」告訴他" : "這個瀏覽器無法記住次數，請先截圖保存");
     });
     renderCoupons();
@@ -1611,19 +1665,21 @@
       return { start };
     })();
 
+    let toastTimer = 0;
     function showToast(message) {
       const toast = document.getElementById("toast");
       toast.textContent = message;
       toast.classList.add("show");
-      window.setTimeout(() => toast.classList.remove("show"), 2200);
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2200);
     }
     document.getElementById("printVoucher").addEventListener("click", () => window.print());
-    document.getElementById("closeReward").addEventListener("click", () => document.getElementById("rewardOverlay").classList.remove("show"));
+    document.getElementById("closeReward").addEventListener("click", closeRewards);
     document.getElementById("rewardOverlay").addEventListener("click", event => {
-      if (event.target.id === "rewardOverlay") event.currentTarget.classList.remove("show");
+      if (event.target.id === "rewardOverlay") closeRewards();
     });
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") document.getElementById("rewardOverlay").classList.remove("show");
+      if (event.key === "Escape") closeRewards();
     });
   </script>
 </body>

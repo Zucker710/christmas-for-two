@@ -32,6 +32,8 @@
        No framework. Only external asset: the LXGW WenKai TC web font.
        ============================================================ */
     :root {
+      /* 信紙顆粒：內嵌 SVG，靜態不做動畫 */
+      --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
       --pine: #102b25;
       --pine-2: #183c32;
       --pine-3: #285245;
@@ -219,10 +221,13 @@
     .quiz-finish h3 { margin:12px 0 8px; color:#253c32; font-family:Georgia,serif; font-size:27px; font-weight:500; }
     .quiz-finish p { margin:0 auto 20px; max-width:360px; color:#6f7d72; font-size:13px; line-height:1.8; }
 
-    .letter-card { position:relative; padding:32px clamp(22px,5vw,46px); border:1px solid rgba(251,239,194,.21); border-radius:var(--radius); background:linear-gradient(140deg,rgba(142,40,57,.22),rgba(255,255,255,.035)); text-align:center; }
-    .letter-icon { font-size:32px; }
-    .letter-card p { max-width:570px; margin:15px auto 0; color:#d3dfd5; font-family:"Noto Serif TC",serif; font-size:14px; line-height:2.1; letter-spacing:.035em; }
-    .letter-sign { margin-top:19px; color:var(--gold); font-family:Georgia,serif; font-size:17px; font-style:italic; }
+    .letter-card { position:relative; padding:36px clamp(24px,5vw,46px); border-radius:14px; background:var(--grain), linear-gradient(180deg,#fffaf0,#f4ead8); box-shadow:0 1px 2px rgba(0,0,0,.2), 0 26px 50px -22px rgba(0,0,0,.6); text-align:left; }
+    .letter-card::before { content:""; position:absolute; inset:9px; border:1px solid rgba(160,124,60,.38); border-radius:8px; pointer-events:none; }
+    .letter-icon { width:78px; height:78px; margin:0 auto 14px; display:grid; place-items:center; border-radius:50%; background:#12332a; box-shadow:0 0 0 3px #fffaf0, 0 0 0 4px rgba(160,124,60,.5); }
+    .letter-card .section-kicker { color:#7d5a2c; text-align:center; }
+    .letter-card h2 { margin-bottom:20px; color:#7d2937; text-align:center; }
+    .letter-sign { max-width:640px; margin:0 auto; color:#7d2937; font-family:Georgia,serif; font-size:17px; font-style:italic; line-height:1.8; text-align:right; }
+    .letter-sign > span { display:block; font-size:20px; }
     footer { padding:36px 8px 0; color:#82978a; text-align:center; font-family:Georgia,serif; font-size:10px; letter-spacing:.19em; }
 
     .music-btn { position:fixed; right:14px; bottom:max(14px,env(safe-area-inset-bottom)); z-index:140; width:46px; height:46px; display:grid; place-items:center; padding:0; border:1px solid rgba(246,223,138,.6); border-radius:50%; color:var(--gold); background:rgba(12,38,32,.92); box-shadow:0 6px 18px rgba(0,0,0,.3); cursor:pointer; }
@@ -297,7 +302,7 @@
       .quiz-actions { align-items:end; }
       .hint { max-width:135px; }
       .primary-btn { padding:12px 17px; }
-      .letter-card { padding:27px 19px; }
+      .letter-card { padding:30px 24px; }
       footer { padding-top:28px; }
     }
     @media (max-width:360px) {
@@ -463,16 +468,11 @@
       .sleigh, .envelope-glow { display:none; }
     }
 
-    .letter-card p { font-family:"LXGW WenKai TC","Noto Serif TC","PingFang TC",serif; font-size:16px !important; }
-    .letter-card .letter-greeting { font-size:19px !important; }
+    .letter-card p { max-width:640px; margin:0 auto 12px; color:#3d4a40; font-family:"LXGW WenKai TC","Noto Serif TC","PingFang TC",serif; font-size:16px; line-height:2.05; letter-spacing:.035em; }
     .reveal { opacity:0; transform:translateY(16px); transition:opacity .9s ease, transform .9s ease; }
     .reveal.in { opacity:1; transform:none; }
-    .letter-card { text-align:left; }
-    .letter-card .letter-icon, .letter-card .section-kicker, .letter-card h2 { text-align:center; }
-    .letter-card h2 { margin-bottom:20px; }
-    .letter-card p { max-width:640px; margin:0 auto 12px; text-align:left; line-height:2.05; }
-    .letter-card .letter-greeting { color:var(--gold-soft); font-size:16px; }
-    .letter-card .letter-closing { margin-top:17px; color:var(--gold); font-family:Georgia,serif; font-style:italic; text-align:center; }
+    .letter-card .letter-greeting { color:#7d2937; font-size:19px; }
+    .letter-card .letter-closing { margin:20px auto 2px; color:#7d2937; font-family:Georgia,serif; font-style:italic; text-align:right; }
     .reward-coupons { display:grid; gap:12px; margin:17px 0 5px; text-align:left; }
     .reward-coupon {
       position:relative; display:grid; grid-template-columns:66px minmax(0,1fr) auto; align-items:center;
@@ -712,8 +712,8 @@
         <p>希望妳能在這個美好的節日裡，感受到我滿滿的愛，也感受到聖誕節帶給人們的幸福與溫暖。</p>
         <p>這個網站，就是一張可以永久保存的聖誕卡片。以後只要偶爾想起這個節日、想起我們，就可以隨時打開來看看。</p>
         <p>希望每次妳打開它，都能重新感受到那天的快樂，還有我想給妳的愛。</p>
-        <p class="letter-closing">Merry Christmas, my love. Always yours.</p>
-        <div class="letter-sign">With all my love, <span id="fromNameSign">Zucker</span> ♡</div>
+        <p class="letter-closing">Merry Christmas, my love.</p>
+        <div class="letter-sign">Always yours,<span><span id="fromNameSign">Zucker</span> ♡</span></div>
       </div>
     </section>
 

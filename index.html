@@ -578,10 +578,6 @@
     /* ===== 各區塊的迷你動畫（只在畫面內時播放） ===== */
     .hero-art .meteor { position:absolute; z-index:1; top:8%; left:70%; width:70px; height:2px; border-radius:2px; opacity:0; transform:rotate(-30deg); background:linear-gradient(90deg,rgba(255,244,196,0),#fff6cf); pointer-events:none; animation:meteor 7s ease-in 2s infinite; }
     @keyframes meteor { 0% { opacity:0; transform:translate(0,0) rotate(-30deg); } 3% { opacity:1; } 12% { opacity:0; transform:translate(-190px,110px) rotate(-30deg); } 100% { opacity:0; transform:translate(-190px,110px) rotate(-30deg); } }
-    .ornaments { position:absolute; inset:0 0 auto 0; height:0; pointer-events:none; z-index:3; }
-    .orn { position:absolute; top:-2px; width:20px; height:40px; transform-origin:50% 0; animation:swing 4s ease-in-out infinite; }
-    .orn.o1 { left:41%; } .orn.o2 { left:55%; animation-delay:-1.6s; animation-duration:4.6s; }
-    @keyframes swing { 0%,100% { transform:rotate(7deg); } 50% { transform:rotate(-7deg); } }
     .light-stage { position:relative; overflow:hidden; }
     .light-stage .mini-sleigh { position:absolute; top:10px; left:0; width:48px; max-width:48px; height:auto; margin:0; opacity:0; pointer-events:none; animation:sleighPass 14s linear 3s infinite; }
     @keyframes sleighPass { 0% { opacity:0; transform:translate(-60px,14px); } 4% { opacity:.9; } 30% { opacity:.9; transform:translate(260px,-8px); } 34%,100% { opacity:0; transform:translate(300px,-8px); } }
@@ -591,15 +587,49 @@
     .letter-hearts span:nth-child(2) { animation-delay:1.6s; --x:-26px; } .letter-hearts span:nth-child(3) { animation-delay:3.2s; --x:30px; }
     .letter-hearts span:nth-child(1) { --x:2px; }
     @keyframes heartUp { 0% { opacity:0; transform:translate(var(--x),10px) scale(.6); } 15% { opacity:.85; } 100% { opacity:0; transform:translate(calc(var(--x) * 1.6),-70px) scale(1.1); } }
-    .letter-icon { animation:candleGlow 3.2s ease-in-out infinite alternate; }
-    @keyframes candleGlow { to { box-shadow:0 0 0 3px #fffaf0, 0 0 0 4px rgba(160,124,60,.5), 0 0 22px 4px rgba(246,200,100,.55); } }
     footer .bell { width:34px; height:38px; margin-bottom:6px; overflow:visible; }
     footer .bell .swing { transform-box:fill-box; transform-origin:50% 0; animation:ring 3s ease-in-out infinite; }
     @keyframes ring { 0%,60%,100% { transform:rotate(0); } 66% { transform:rotate(14deg); } 72% { transform:rotate(-12deg); } 78% { transform:rotate(8deg); } 84% { transform:rotate(-5deg); } 90% { transform:rotate(2deg); } }
     .voucher-star { animation:starTwinkle 2.4s ease-in-out infinite alternate; }
     @keyframes starTwinkle { from { opacity:.65; transform:scale(.95); } to { opacity:1; transform:scale(1.06); } }
-    @media (prefers-reduced-motion:reduce) { .meteor, .orn, .mini-sleigh, .letter-hearts span, .letter-icon, footer .bell .swing, .voucher-star { animation:none !important; } .meteor, .mini-sleigh { display:none; } }
-    @media print { .ornaments, .letter-hearts, .bell, .mini-sleigh { display:none !important; } }
+    @media (prefers-reduced-motion:reduce) { .meteor, .mini-sleigh, .letter-hearts span, footer .bell .swing, .voucher-star { animation:none !important; } .meteor, .mini-sleigh { display:none; } }
+    @media print { .letter-hearts, .bell, .mini-sleigh { display:none !important; } }
+
+    /* ===== 動畫加強：流星、揮手聖誕老人、燈串、小精靈、水晶球 ===== */
+    .hero-art .meteor.m2 { top:3%; left:46%; width:56px; animation:meteor 5.2s ease-in 3.4s infinite; }
+    .hero-art .meteor.m3 { top:16%; left:92%; width:80px; animation:meteor 6s ease-in .8s infinite; }
+    .santa-arm { transform-box:view-box; transform-origin:0 0; animation:wave 1.1s ease-in-out infinite alternate; }
+    @keyframes wave { from { transform:rotate(-22deg); } to { transform:rotate(26deg); } }
+    .gal-lights { position:relative; height:62px; margin:-8px -4px 4px; pointer-events:none; }
+    .gal-lights svg { display:block; width:100%; height:100%; overflow:visible; }
+    .gal-lights .bulb { animation:bulbTw 1.8s ease-in-out infinite alternate; }
+    .gal-lights .ice { animation:iceTw 2.6s ease-in-out infinite alternate; }
+    .gal-lights .gm { opacity:0; stroke-linecap:round; animation:galMeteor 4.2s ease-in infinite; }
+    @keyframes bulbTw { from { opacity:.45; } to { opacity:1; } }
+    @keyframes iceTw { from { opacity:.5; } to { opacity:1; } }
+    @keyframes galMeteor { 0% { opacity:0; transform:translate(0,0); } 6% { opacity:1; } 24% { opacity:0; transform:translate(-120px,46px); } 100% { opacity:0; transform:translate(-120px,46px); } }
+    .light-stage .elf { animation:elfBob 1.1s ease-in-out infinite; }
+    .light-stage .elf.e2 { animation-delay:-.4s; } .light-stage .elf.e3 { animation-delay:-.8s; }
+    @keyframes elfBob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-4px); } }
+    .light-stage .pass { animation:passGift 9s ease-in-out infinite; }
+    .light-stage .pass .wrapped { animation:wrapShow 9s step-end infinite; }
+    .light-stage .pass .plain { animation:plainShow 9s step-end infinite; }
+    @keyframes passGift { 0% { transform:translate(70px,266px); opacity:0; } 6% { transform:translate(70px,266px); opacity:1; } 28% { transform:translate(70px,264px); } 40% { transform:translate(150px,258px) rotate(8deg); } 58% { transform:translate(150px,264px); } 70% { transform:translate(230px,258px) rotate(-8deg); } 86% { transform:translate(246px,246px) scale(.9); opacity:1; } 94%,100% { transform:translate(246px,234px) scale(.6); opacity:0; } }
+    @keyframes plainShow { 0% { opacity:1; } 45% { opacity:0; } 100% { opacity:0; } }
+    @keyframes wrapShow { 0% { opacity:0; } 45% { opacity:1; } 100% { opacity:1; } }
+    .letter-card .globe { width:190px; max-width:70%; margin:0 auto 12px; filter:drop-shadow(0 8px 14px rgba(60,20,20,.28)); }
+    .globe svg { display:block; width:100%; height:auto; }
+    .globe .gs { fill:#fff; animation:globeSnow linear infinite; }
+    @keyframes globeSnow { 0% { transform:translate(0,-10px); opacity:0; } 10% { opacity:.95; } 50% { transform:translate(6px,70px); } 100% { transform:translate(-4px,150px); opacity:.9; } }
+    .globe .rock { transform-box:view-box; transform-origin:100px 166px; animation:rockChair 3.2s ease-in-out infinite; }
+    @keyframes rockChair { 0%,100% { transform:rotate(-5deg); } 50% { transform:rotate(5deg); } }
+    .globe .tw { animation:bulbTw 1.4s ease-in-out infinite alternate; }
+    .globe .flame { transform-box:fill-box; transform-origin:50% 100%; animation:flick .7s ease-in-out infinite alternate; }
+    .globe .flame.f2 { animation-duration:.5s; }
+    @keyframes flick { from { transform:scale(1,.9); } to { transform:scale(.92,1.08); } }
+    .globe .fire-glow { animation:bulbTw 1.6s ease-in-out infinite alternate; }
+    @media (prefers-reduced-motion:reduce) { .santa-arm, .gal-lights *, .elf, .pass, .pass *, .globe * { animation:none !important; } .gal-lights .gm, .pass { display:none; } }
+    @media print { .gal-lights { display:none !important; } }
   
   </style>
 </head>
@@ -645,6 +675,15 @@
     <symbol id="i-wheel" viewBox="0 0 48 48"><g fill="none" stroke="url(#goldFill)" stroke-width="2.2" stroke-linecap="round"><circle cx="24" cy="20" r="15"/><path d="M24 5v30M9 20h30M13.4 9.400l21.200 21.200M34.600 9.400L13.400 30.600M24 20L14 44M24 20l10 24M10 44h28"/></g><g fill="#b13d4e" stroke="#fff8ec" stroke-width="1"><circle cx="24" cy="5" r="3.4"/><circle cx="39" cy="20" r="3.4"/><circle cx="24" cy="35" r="3.4"/><circle cx="9" cy="20" r="3.4"/></g><circle cx="24" cy="20" r="3.6" fill="#fff8ec"/></symbol>
     <symbol id="i-candle" viewBox="0 0 48 48"><circle cx="24" cy="12" r="12" fill="url(#moonGlow)"/><path d="M24 3 C30 10 30 18 24 19 C18 18 18 10 24 3 Z" fill="url(#goldFill)"/><path d="M18 22 h12 v20 h-12 z" fill="#fff8ec"/><path d="M18 22 h12 v4 q-3 5 -5 0 q-3 3 -7 0 z" fill="#eadfc4"/><g fill="#3d7d5e"><path d="M22 41 C16 33 8 35 4 38 C10 40 8 44 14 45 C17 45 20 44 22 41 Z M26 41 C32 33 40 35 44 38 C38 40 40 44 34 45 C31 45 28 44 26 41 Z"/></g><g fill="#b13d4e"><circle cx="21" cy="43" r="3"/><circle cx="27" cy="43" r="3"/><circle cx="24" cy="39" r="3"/></g></symbol>
     <symbol id="i-letter" viewBox="0 0 48 48"><rect x="4" y="11" width="40" height="28" rx="4" fill="#fff8ec" stroke="url(#goldFill)" stroke-width="2.4"/><path d="M5 14 L24 28 L43 14" fill="none" stroke="url(#goldFill)" stroke-width="2.4" stroke-linejoin="round"/><path d="M24 34 C18 30 17 27 17 25.500 C17 22 22 21 24 24.500 C26 21 31 22 31 25.500 C31 27 30 30 24 34 Z" fill="#b13d4e"/></symbol>
+    <symbol id="art-elf" viewBox="-12 -40 24 40">
+      <rect x="-6" y="-3" width="5" height="3" rx="1" fill="#24160f"/><rect x="1" y="-3" width="5" height="3" rx="1" fill="#24160f"/>
+      <rect x="-5" y="-10" width="4" height="8" fill="#b13d4e"/><rect x="1" y="-10" width="4" height="8" fill="#f6df8a"/>
+      <path d="M-7 -10 L7 -10 L5 -21 L-5 -21 Z" fill="#3f8a5f"/><rect x="-7" y="-14" width="14" height="2" fill="#b13d4e"/>
+      <path d="M-5 -19 L-9.5 -13.5 M5 -19 L9.5 -13.5" stroke="#3f8a5f" stroke-width="3" stroke-linecap="round"/><circle cx="-9.5" cy="-13.5" r="1.7" fill="#f4d6b8"/><circle cx="9.5" cy="-13.5" r="1.7" fill="#f4d6b8"/>
+      <path d="M-5 -26 L-9.5 -29 L-5 -23.5 Z M5 -26 L9.5 -29 L5 -23.5 Z" fill="#f4d6b8"/>
+      <circle cx="0" cy="-26" r="5.2" fill="#f4d6b8"/><circle cx="-1.9" cy="-26.4" r=".7" fill="#24160f"/><circle cx="1.9" cy="-26.4" r=".7" fill="#24160f"/><path d="M-1.4 -24 Q0 -22.8 1.4 -24" stroke="#b13d4e" stroke-width=".7" fill="none"/>
+      <path d="M-5.6 -29 Q-1 -31.5 0 -39 Q5 -33 5.6 -29 Z" fill="#b13d4e"/><circle cx="0" cy="-39" r="1.9" fill="#fff8ec"/>
+    </symbol>
     <symbol id="art-gift" viewBox="0 0 80 80">
       <path d="M12 32 h56 v42 h-56 z" fill="#8e2839"/><path d="M8 24 h64 v13 h-64 z" fill="#b13d4e"/>
       <path d="M35 24 h10 v50 h-10 z" fill="url(#goldFill)"/>
@@ -705,7 +744,7 @@
         <p class="hero-message">今年的聖誕節，<br>很幸運有了妳可以和我一起度過。<br>所以我想用這封電子卡片，<br>讓妳愛上這個美好的節日。</p>
         <div class="hero-sign">A tiny page, just for us <span>♥︎</span></div>
       </div>
-      <div class="hero-art"><i class="meteor" aria-hidden="true"></i>
+      <div class="hero-art"><i class="meteor" aria-hidden="true"></i><i class="meteor m2" aria-hidden="true"></i><i class="meteor m3" aria-hidden="true"></i>
         <svg class="scene" id="heroScene" viewBox="0 0 400 380" preserveAspectRatio="xMidYMid slice">
           <rect x="-40" y="-40" width="480" height="460" fill="url(#skyFill)"/>
           <g class="px" data-depth="2"><g class="stars" fill="#fdf4c8"><circle cx="173" cy="48" r="1.8"/><circle cx="341" cy="22" r="0.8"/><circle cx="282" cy="34" r="1.3"/><circle cx="306" cy="24" r="1"/><circle cx="27" cy="32" r="1.8"/><circle cx="222" cy="27" r="1"/><circle cx="54" cy="151" r="1.8"/><circle cx="38" cy="154" r="0.8"/><circle cx="122" cy="170" r="0.8"/><circle cx="303" cy="159" r="1.8"/><circle cx="33" cy="66" r="0.8"/><circle cx="293" cy="44" r="1.3"/><circle cx="222" cy="46" r="0.8"/><circle cx="300" cy="88" r="1"/><circle cx="60" cy="158" r="1"/><circle cx="198" cy="34" r="0.8"/><circle cx="296" cy="25" r="1"/><circle cx="262" cy="146" r="1.8"/><circle cx="168" cy="129" r="1.8"/><circle cx="193" cy="86" r="1"/><circle cx="100" cy="72" r="0.8"/><circle cx="302" cy="86" r="1.8"/><circle cx="183" cy="124" r="1.3"/><circle cx="319" cy="28" r="0.8"/><circle cx="270" cy="117" r="1"/><circle cx="183" cy="48" r="1.8"/><circle cx="223" cy="20" r="0.8"/><circle cx="293" cy="156" r="1.3"/><circle cx="182" cy="99" r="1.8"/><circle cx="304" cy="126" r="0.8"/><circle cx="55" cy="79" r="1.8"/><circle cx="364" cy="26" r="0.8"/><circle cx="382" cy="89" r="1.8"/><circle cx="153" cy="108" r="1.3"/></g></g>
@@ -713,13 +752,25 @@
           <g class="px" data-depth="6"><path d="M-40 232 C40 180 100 196 160 222 C230 250 290 170 440 206 V420 H-40 Z" fill="#40695f"/><path transform="translate(18 232) scale(0.55)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(45 226) scale(0.7)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(76 236) scale(0.45)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(150 222) scale(0.4)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(285 224) scale(0.5)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(318 214) scale(0.75)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(352 226) scale(0.55)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(388 218) scale(0.7)" fill="#1d4a41" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/></g>
           <g class="px" data-depth="10">
             <path d="M-40 272 C50 230 120 246 200 270 C280 292 350 244 440 252 V420 H-40 Z" fill="#a9c4bd"/>
-            <g class="egg" data-egg="cabin" role="button" tabindex="0" aria-label="小屋裡的悄悄話"><ellipse cx="86" cy="268" rx="70" ry="20" fill="url(#windowGlow)"/>
+            <g transform="translate(86 272) scale(1.35) translate(-86 -272)"><g class="egg" data-egg="cabin" role="button" tabindex="0" aria-label="小屋裡的悄悄話"><ellipse cx="86" cy="268" rx="70" ry="20" fill="url(#windowGlow)"/>
             <path d="M44 216 h84 v52 h-84 z" fill="#6e3f32"/><path d="M34 220 L86 178 L138 220 Z" fill="#4c2a28"/>
             <path d="M32 221 L86 176 L140 221 L132 222 L86 186 L40 222 Z" fill="#f4faf7"/>
             <path d="M106 182 h12 v22 l-12 -10 z" fill="#4c2a28"/><path d="M104 180 h16 v5 h-16 z" fill="#f4faf7"/>
             <rect x="55" y="229" width="18" height="18" rx="2" fill="#f6df8a"/><path d="M64.0 229v18M55 238.0h18" stroke="#7a4a2c" stroke-width="2"/><rect x="99" y="229" width="18" height="18" rx="2" fill="#f6df8a"/><path d="M108.0 229v18M99 238.0h18" stroke="#7a4a2c" stroke-width="2"/>
             <path d="M78 268 v-26 a8 8 0 0 1 16 0 v26 z" fill="#e8b95c"/>
             <circle cx="86" cy="206" r="6" fill="#f6df8a"/><rect x="30" y="168" width="112" height="104" fill="transparent"/><circle class="egg-ring" cx="86" cy="172" r="7"/></g>
+            <g transform="translate(86 270)" style="pointer-events:none" aria-hidden="true">
+              <rect x="-5" y="-3" width="4" height="3" fill="#24160f"/><rect x="1" y="-3" width="4" height="3" fill="#24160f"/>
+              <rect x="-5" y="-10" width="10" height="7.5" fill="#a8323f"/>
+              <path d="M-7 -9 L-6 -21 Q0 -24 6 -21 L7 -9 Z" fill="#c4404c"/>
+              <rect x="-7" y="-10.5" width="14" height="2" rx="1" fill="#fff8ec"/>
+              <rect x="-7" y="-15" width="14" height="2.4" fill="#24160f"/><rect x="-1.6" y="-15.4" width="3.2" height="3.2" rx=".6" fill="#f6df8a"/>
+              <rect x="-9" y="-20" width="3.4" height="9" rx="1.7" fill="#c4404c"/><circle cx="-7.3" cy="-10.5" r="1.7" fill="#f4d6b8"/>
+              <circle cx="0" cy="-25.5" r="4.6" fill="#f4d6b8"/><circle cx="-1.8" cy="-26" r=".6" fill="#24160f"/><circle cx="1.8" cy="-26" r=".6" fill="#24160f"/>
+              <path d="M-4.6 -25 Q0 -17.5 4.6 -25 Q2 -22.4 0 -23.6 Q-2 -22.4 -4.6 -25 Z" fill="#fff8ec"/>
+              <path d="M-5 -28 Q0 -31 5 -28 L1.5 -37 Q.6 -39.5 -.6 -37 Z" fill="#c4404c"/><rect x="-5.4" y="-29" width="10.8" height="2.2" rx="1.1" fill="#fff8ec"/><circle cx="0" cy="-38.2" r="1.9" fill="#fff8ec"/>
+              <g transform="translate(6.5 -19.5)"><g class="santa-arm"><rect x="-1.7" y="-9" width="3.4" height="10" rx="1.7" fill="#c4404c"/><circle cx="0" cy="-10" r="1.9" fill="#f4d6b8"/></g></g>
+            </g></g>
             <path transform="translate(168 258) scale(0.85)" fill="#24574a" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/><path transform="translate(372 254) scale(1.05)" fill="#24574a" d="M0 -70 L18 -42 L9 -43 L25 -18 L13 -19 L31 8 L4 8 L4 18 L-4 18 L-4 8 L-31 8 L-13 -19 L-25 -18 L-9 -43 L-18 -42 Z"/>
           </g>
           <g class="px" data-depth="15">
@@ -745,10 +796,7 @@
         <div class="section-note">我們再一起用照片<br>繼續撰寫我們的故事吧</div>
       </div>
       <div class="gallery-panel">
-        <div class="ornaments" aria-hidden="true">
-          <svg class="orn o1" viewBox="0 0 40 80"><path d="M20 0 V34" stroke="#d9c58a" stroke-width="1.5"/><circle cx="20" cy="52" r="17" fill="#b13d4e"/><rect x="15" y="31" width="10" height="6" rx="1.5" fill="url(#goldFill)"/><path d="M10 48 Q14 40 22 40" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
-          <svg class="orn o2" viewBox="0 0 40 80"><path d="M20 0 V28" stroke="#d9c58a" stroke-width="1.5"/><path d="M20 28 L36 56 L4 56 Z" fill="#2f6b4f"/><circle cx="20" cy="62" r="11" fill="url(#goldFill)"/></svg>
-        </div>
+        <div class="gal-lights" id="galLights" aria-hidden="true"></div>
         <div class="gallery-topline"><span>♡ THE TWO OF US</span><span class="gallery-counter" id="galleryCounter"></span></div>
         <div class="photo-stage" id="photoStage" aria-live="polite">
           <div class="polaroid">
@@ -771,12 +819,20 @@
         <div class="section-note">全對就可以得到<br>你家小寶的神秘聖誕小禮物</div>
       </div>
       <div class="light-stage" id="lightStage">
-        <svg viewBox="0 0 300 250" role="img" aria-label="點亮聖誕樹">
+        <svg viewBox="0 0 300 284" role="img" aria-label="點亮聖誕樹">
           <ellipse cx="150" cy="232" rx="132" ry="12" fill="#e9f3ef" opacity=".9"/>
           <path d="M139 204 h22 v26 h-22 z" fill="#6e4a32"/>
           <path d="M150 158 C180 180 215 194 250 208 Q200 220 150 212 Q100 220 50 208 C85 194 120 180 150 158 Z" fill="url(#pineFill)"/><path d="M150 126 C175 148 205 158 234 172 Q192 184 150 176 Q108 184 66 172 C95 158 125 148 150 126 Z" fill="url(#pineFill)"/><path d="M150 96 C170 118 194 124 218 138 Q184 150 150 142 Q116 150 82 138 C106 124 130 118 150 96 Z" fill="url(#pineFill)"/><path d="M150 66 C166 88 184 90 202 104 Q176 116 150 108 Q124 116 98 104 C116 90 134 88 150 66 Z" fill="url(#pineFill)"/><path d="M150 36 C160 58 172 56 184 70 Q167 82 150 74 Q133 82 116 70 C128 56 140 58 150 36 Z" fill="url(#pineFill)"/><g class="tier" data-tier="5"><path d="M123 60 Q150 83 177 54" fill="none" stroke="#0c261d" stroke-width="1.2"/><g class="qb" style="--d:0.00s"><circle class="halo" cx="130" cy="65" r="10"/><circle class="core" cx="130" cy="65" r="4"/></g><g class="qb" style="--d:0.07s"><circle class="halo" cx="150" cy="70" r="10"/><circle class="core" cx="150" cy="70" r="4"/></g><g class="qb" style="--d:0.14s"><circle class="halo" cx="170" cy="61" r="10"/><circle class="core" cx="170" cy="61" r="4"/></g></g><g class="tier" data-tier="4"><path d="M109 94 Q150 117 191 88" fill="none" stroke="#0c261d" stroke-width="1.2"/><g class="qb" style="--d:0.00s"><circle class="halo" cx="117" cy="98" r="10"/><circle class="core" cx="117" cy="98" r="4"/></g><g class="qb" style="--d:0.07s"><circle class="halo" cx="139" cy="104" r="10"/><circle class="core" cx="139" cy="104" r="4"/></g><g class="qb" style="--d:0.14s"><circle class="halo" cx="161" cy="102" r="10"/><circle class="core" cx="161" cy="102" r="4"/></g><g class="qb" style="--d:0.21s"><circle class="halo" cx="183" cy="93" r="10"/><circle class="core" cx="183" cy="93" r="4"/></g></g><g class="tier" data-tier="3"><path d="M97 128 Q150 151 203 122" fill="none" stroke="#0c261d" stroke-width="1.2"/><g class="qb" style="--d:0.00s"><circle class="halo" cx="105" cy="131" r="10"/><circle class="core" cx="105" cy="131" r="4"/></g><g class="qb" style="--d:0.07s"><circle class="halo" cx="127" cy="137" r="10"/><circle class="core" cx="127" cy="137" r="4"/></g><g class="qb" style="--d:0.14s"><circle class="halo" cx="150" cy="138" r="10"/><circle class="core" cx="150" cy="138" r="4"/></g><g class="qb" style="--d:0.21s"><circle class="halo" cx="173" cy="134" r="10"/><circle class="core" cx="173" cy="134" r="4"/></g><g class="qb" style="--d:0.28s"><circle class="halo" cx="195" cy="126" r="10"/><circle class="core" cx="195" cy="126" r="4"/></g></g><g class="tier" data-tier="2"><path d="M84 162 Q150 185 216 156" fill="none" stroke="#0c261d" stroke-width="1.2"/><g class="qb" style="--d:0.00s"><circle class="halo" cx="93" cy="165" r="10"/><circle class="core" cx="93" cy="165" r="4"/></g><g class="qb" style="--d:0.07s"><circle class="halo" cx="116" cy="170" r="10"/><circle class="core" cx="116" cy="170" r="4"/></g><g class="qb" style="--d:0.14s"><circle class="halo" cx="139" cy="172" r="10"/><circle class="core" cx="139" cy="172" r="4"/></g><g class="qb" style="--d:0.21s"><circle class="halo" cx="161" cy="171" r="10"/><circle class="core" cx="161" cy="171" r="4"/></g><g class="qb" style="--d:0.28s"><circle class="halo" cx="184" cy="167" r="10"/><circle class="core" cx="184" cy="167" r="4"/></g><g class="qb" style="--d:0.35s"><circle class="halo" cx="207" cy="159" r="10"/><circle class="core" cx="207" cy="159" r="4"/></g></g><g class="tier" data-tier="1"><path d="M72 198 Q150 221 228 192" fill="none" stroke="#0c261d" stroke-width="1.2"/><g class="qb" style="--d:0.00s"><circle class="halo" cx="80" cy="200" r="10"/><circle class="core" cx="80" cy="200" r="4"/></g><g class="qb" style="--d:0.07s"><circle class="halo" cx="103" cy="205" r="10"/><circle class="core" cx="103" cy="205" r="4"/></g><g class="qb" style="--d:0.14s"><circle class="halo" cx="127" cy="208" r="10"/><circle class="core" cx="127" cy="208" r="4"/></g><g class="qb" style="--d:0.21s"><circle class="halo" cx="150" cy="208" r="10"/><circle class="core" cx="150" cy="208" r="4"/></g><g class="qb" style="--d:0.28s"><circle class="halo" cx="173" cy="206" r="10"/><circle class="core" cx="173" cy="206" r="4"/></g><g class="qb" style="--d:0.35s"><circle class="halo" cx="197" cy="202" r="10"/><circle class="core" cx="197" cy="202" r="4"/></g><g class="qb" style="--d:0.42s"><circle class="halo" cx="220" cy="195" r="10"/><circle class="core" cx="220" cy="195" r="4"/></g></g>
           <g class="top-star"><circle class="star-halo" cx="150" cy="30" r="34" fill="url(#moonGlow)"/><path class="star-shape" d="M150 11 L156 24 L170 25 L159 34 L163 48 L150 40 L137 48 L141 34 L130 25 L144 24 Z"/></g>
           
+          <g class="elves" aria-hidden="true">
+            <ellipse cx="150" cy="279" rx="142" ry="6" fill="#e9f3ef" opacity=".85"/>
+            <g class="elf e1"><use href="#art-elf" x="54.8" y="231" width="30" height="50"/></g>
+            <g class="elf e2"><use href="#art-elf" x="134.8" y="231" width="30" height="50"/></g>
+            <g class="elf e3"><use href="#art-elf" x="214.8" y="231" width="30" height="50"/></g>
+            <g class="pass"><g class="plain"><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#efe3c6" stroke="#c9b588" stroke-width=".8"/></g>
+              <g class="wrapped"><rect x="-6" y="-5" width="12" height="10" rx="1" fill="#b13d4e"/><rect x="-1" y="-5" width="2" height="10" fill="url(#goldFill)"/><rect x="-6" y="-1" width="12" height="2" fill="url(#goldFill)"/><path d="M0 -5 C-4 -10 -7 -6 0 -5 C7 -6 4 -10 0 -5" fill="none" stroke="#f6df8a" stroke-width="1.3"/></g></g>
+          </g>
           <g class="stage-gift"><path d="M218 202 h48 v32 h-48 z" fill="#8e2839"/><path d="M238 202 h8 v32 h-8 z" fill="url(#goldFill)"/>
             <g class="lid"><path d="M214 192 h56 v12 h-56 z" fill="#b13d4e"/><path d="M238 192 h8 v12 h-8 z" fill="url(#goldFill)"/><path d="M242 192 C232 176 220 184 228 190 C232 193 238 192 242 192 C252 176 264 184 256 190 C252 193 246 192 242 192" fill="none" stroke="url(#goldFill)" stroke-width="3.5"/></g>
           </g>
@@ -796,8 +852,51 @@
     <section class="section" id="letter" tabindex="-1">
       <div class="letter-card">
         <div class="letter-hearts" aria-hidden="true"><span>♡</span><span>♡</span><span>♡</span></div>
-        <div class="letter-icon"><svg class="ico" aria-hidden="true"><use href="#i-candle"/></svg></div>
-        <span class="section-kicker">A NOTE FOR YOU</span>
+        <div class="globe" id="snowGlobe" role="img" aria-label="聖誕水晶球：聖誕老人坐在搖椅上，球裡下著雪">
+          <svg viewBox="0 0 200 232" aria-hidden="true">
+            <defs>
+              <clipPath id="globeClip"><circle cx="100" cy="92" r="78"/></clipPath>
+              <radialGradient id="globeBg" cx="50%" cy="38%" r="75%"><stop offset="0" stop-color="#6a4a36"/><stop offset="1" stop-color="#2b1b18"/></radialGradient>
+              <radialGradient id="glassShine" cx="32%" cy="24%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#9fd0ff" stop-opacity=".14"/></radialGradient>
+              <radialGradient id="fireGlow"><stop offset="0" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a3d" stop-opacity="0"/></radialGradient>
+              <linearGradient id="baseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2f42"/><stop offset="1" stop-color="#5e1826"/></linearGradient>
+            </defs>
+            <ellipse cx="100" cy="218" rx="70" ry="7" fill="#000" opacity=".28"/>
+            <path d="M44 176 Q100 196 156 176 L166 210 Q100 226 34 210 Z" fill="url(#baseFill)"/>
+            <path d="M44 176 Q100 196 156 176 L158 184 Q100 204 42 184 Z" fill="url(#goldFill)"/>
+            <path d="M38 200 Q100 218 162 200" stroke="#f6df8a" stroke-opacity=".6" fill="none" stroke-width="1.2"/>
+            <g clip-path="url(#globeClip)">
+              <rect x="0" y="0" width="200" height="190" fill="url(#globeBg)"/>
+              <path d="M20 50 H180 M20 66 H180 M20 82 H180 M20 98 H180 M20 114 H180" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+              <rect x="0" y="140" width="200" height="50" fill="#8a5a3a"/><path d="M0 150 H200 M0 160 H200 M0 170 H200" stroke="#000" stroke-opacity=".15"/>
+              <path d="M26 56 Q100 84 174 56" stroke="#7f9488" stroke-width="1" fill="none"/>
+              <circle class="tw" cx="52" cy="66" r="2" fill="#f6df8a"/><circle class="tw" cx="76" cy="74" r="2" fill="#e9707a" style="animation-delay:-.7s"/><circle class="tw" cx="100" cy="77" r="2" fill="#9fe0b4" style="animation-delay:-1.2s"/><circle class="tw" cx="124" cy="74" r="2" fill="#f6df8a" style="animation-delay:-.4s"/><circle class="tw" cx="148" cy="66" r="2" fill="#e9707a" style="animation-delay:-1s"/>
+              <ellipse class="fire-glow" cx="52" cy="128" rx="40" ry="34" fill="url(#fireGlow)"/>
+              <path d="M30 150 V102 Q30 88 52 88 Q74 88 74 102 V150 Z" fill="#5c4a45"/><path d="M38 150 V106 Q38 96 52 96 Q66 96 66 106 V150 Z" fill="#1d1210"/>
+              <path class="flame" d="M52 148 C42 146 44 132 52 124 C53 132 60 134 60 142 C60 146 56 148 52 148 Z" fill="#ffb347"/><path class="flame f2" d="M52 148 C47 147 48 140 52 135 C54 140 57 142 56 146 Z" fill="#fff0a8"/>
+              <rect x="26" y="84" width="52" height="6" rx="2" fill="#7a5a3f"/><path d="M36 90 v10 l5 3 v-13 Z M64 90 v10 l-5 3 v-13 Z" fill="#c4404c"/><path d="M36 90 h5 v3 h-5 Z M59 90 h5 v3 h-5 Z" fill="#fff8ec"/>
+              <path d="M150 96 L170 140 H130 Z" fill="#2f6b4f"/><path d="M150 112 L176 152 H124 Z" fill="#2a6048" opacity=".85"/><path d="M150 96 l2.4 6 6 .5 -4.6 3.8 1.6 6 -5.4 -3.4 -5.4 3.4 1.6 -6 -4.6 -3.8 6 -.5 Z" fill="url(#goldFill)" transform="translate(0 -10) scale(1) "/>
+              <circle class="tw" cx="150" cy="102" r="1.6" fill="#f6df8a" style="animation-delay:-0s"/><circle class="tw" cx="143" cy="114" r="1.6" fill="#e9707a" style="animation-delay:-0.6s"/><circle class="tw" cx="157" cy="116" r="1.6" fill="#9fe0b4" style="animation-delay:-1.1s"/><circle class="tw" cx="139" cy="127" r="1.6" fill="#f6df8a" style="animation-delay:-0.3s"/><circle class="tw" cx="150" cy="128" r="1.6" fill="#e9707a" style="animation-delay:-0.9s"/><circle class="tw" cx="161" cy="129" r="1.6" fill="#f6df8a" style="animation-delay:-1.4s"/><circle class="tw" cx="145" cy="139" r="1.6" fill="#9fe0b4" style="animation-delay:-0.5s"/><circle class="tw" cx="156" cy="140" r="1.6" fill="#f6df8a" style="animation-delay:-1.2s"/>
+              <rect x="146" y="150" width="8" height="8" fill="#6e4a32"/><rect x="132" y="156" width="14" height="12" rx="1" fill="#b13d4e"/><rect x="137" y="156" width="4" height="12" fill="url(#goldFill)"/>
+              <g transform="translate(100 166)"><g class="rock"><g transform="translate(-100 -166)">
+                <path d="M72 168 Q100 180 128 168" stroke="#5a3a28" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+                <path d="M80 166 L84 120 M122 166 L120 138" stroke="#7a5236" stroke-width="3" stroke-linecap="round"/>
+                <path d="M82 138 L86 96" stroke="#7a5236" stroke-width="6" stroke-linecap="round"/><rect x="84" y="136" width="38" height="6" rx="2" fill="#8f6240"/>
+                <rect x="104" y="148" width="9" height="4" fill="#24160f"/><rect x="118" y="146" width="11" height="4.5" rx="2" fill="#24160f"/>
+                <path d="M92 138 L120 138 L128 146 L118 150 L104 144 L92 146 Z" fill="#a8323f"/>
+                <path d="M88 138 Q86 112 98 104 Q112 102 116 116 L118 138 Z" fill="#c4404c"/><rect x="88" y="132" width="30" height="3" fill="#24160f"/><rect x="99" y="131" width="5" height="5" rx="1" fill="#f6df8a"/>
+                <circle cx="104" cy="96" r="8.4" fill="#f4d6b8"/><circle cx="100" cy="95" r="1" fill="#24160f"/><circle cx="108" cy="95" r="1" fill="#24160f"/><circle cx="104" cy="99" r="1.6" fill="#e8929a"/>
+                <path d="M95 99 Q104 116 113 99 Q108 104 104 102 Q100 104 95 99 Z" fill="#fff8ec"/>
+                <path d="M95 92 Q104 86 113 92 L109 72 Q103 70 99 74 Z" fill="#c4404c"/><rect x="94" y="89" width="20" height="4.4" rx="2.2" fill="#fff8ec"/><circle cx="109" cy="71" r="3.2" fill="#fff8ec"/>
+                <path d="M96 118 Q112 124 120 120" stroke="#c4404c" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="121" cy="120" r="2.6" fill="#f4d6b8"/>
+              </g></g></g>
+              <circle class="gs" cx="108" cy="18" r="2" style="animation-duration:5.4s;animation-delay:-0.4s"/><circle class="gs" cx="163" cy="17" r="1.6" style="animation-duration:5.1s;animation-delay:-5.5s"/><circle class="gs" cx="80" cy="15" r="1" style="animation-duration:4.7s;animation-delay:-0.4s"/><circle class="gs" cx="49" cy="31" r="2" style="animation-duration:3.6s;animation-delay:-3.4s"/><circle class="gs" cx="83" cy="34" r="2.4" style="animation-duration:6.2s;animation-delay:-3.5s"/><circle class="gs" cx="127" cy="15" r="1.3" style="animation-duration:3.5s;animation-delay:-5.2s"/><circle class="gs" cx="100" cy="27" r="1.3" style="animation-duration:5.0s;animation-delay:-3.4s"/><circle class="gs" cx="169" cy="40" r="1.3" style="animation-duration:3.7s;animation-delay:-3.4s"/><circle class="gs" cx="74" cy="25" r="1" style="animation-duration:5.0s;animation-delay:-0.4s"/><circle class="gs" cx="41" cy="33" r="1.3" style="animation-duration:4.9s;animation-delay:-3.2s"/><circle class="gs" cx="106" cy="28" r="2.4" style="animation-duration:6.2s;animation-delay:-2.2s"/><circle class="gs" cx="89" cy="39" r="1.3" style="animation-duration:5.5s;animation-delay:-1.5s"/><circle class="gs" cx="173" cy="23" r="2.4" style="animation-duration:4.9s;animation-delay:-2.1s"/><circle class="gs" cx="140" cy="23" r="2.4" style="animation-duration:6.3s;animation-delay:-0.7s"/><circle class="gs" cx="133" cy="19" r="1.6" style="animation-duration:3.9s;animation-delay:-2.9s"/><circle class="gs" cx="36" cy="35" r="1" style="animation-duration:5.7s;animation-delay:-3.4s"/><circle class="gs" cx="106" cy="24" r="1.6" style="animation-duration:5.2s;animation-delay:-3.5s"/><circle class="gs" cx="142" cy="16" r="1" style="animation-duration:6.2s;animation-delay:-2.8s"/><circle class="gs" cx="42" cy="15" r="1.6" style="animation-duration:5.3s;animation-delay:-6.0s"/><circle class="gs" cx="140" cy="23" r="2" style="animation-duration:6.1s;animation-delay:-2.1s"/><circle class="gs" cx="144" cy="25" r="1.3" style="animation-duration:5.2s;animation-delay:-3.0s"/><circle class="gs" cx="81" cy="38" r="1.6" style="animation-duration:3.8s;animation-delay:-1.5s"/><circle class="gs" cx="126" cy="29" r="1" style="animation-duration:3.9s;animation-delay:-2.4s"/><circle class="gs" cx="97" cy="18" r="2" style="animation-duration:6.0s;animation-delay:-1.7s"/><circle class="gs" cx="132" cy="25" r="2" style="animation-duration:6.3s;animation-delay:-0.9s"/><circle class="gs" cx="71" cy="18" r="1.3" style="animation-duration:5.4s;animation-delay:-0.1s"/>
+            </g>
+            <circle cx="100" cy="92" r="78" fill="url(#glassShine)"/><circle cx="100" cy="92" r="78" fill="none" stroke="#cfe6ff" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M44 56 A62 62 0 0 1 80 28" stroke="#fff" stroke-opacity=".75" stroke-width="4" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+                <span class="section-kicker">A NOTE FOR YOU</span>
         <h2>To my favourite person</h2>
         <p class="letter-greeting">哈囉，我的小寶貝：</p>
         <p>這是我們第一次一起過的聖誕節。因為聖誕節是我最喜歡的節日，所以今年，我只想和我最喜歡的妳一起慶祝。</p>
@@ -1025,12 +1124,46 @@
       }
     }
 
+
+    // 相簿頂端的燈串、冰條燈與流星燈（依寬度重畫）
+    const galLights = document.getElementById("galLights");
+    function buildGalLights() {
+      const w = Math.max(240, galLights.clientWidth), h = 62, NS = "http://www.w3.org/2000/svg";
+      const cols = ["#f6df8a", "#e9707a", "#9fe0b4", "#8cc8ff", "#fff3c4"];
+      let out = "";
+      const rows = [{ y0: 4, sag: 16, n: Math.round(w / 26), off: 0 }, { y0: 16, sag: 14, n: Math.round(w / 30), off: 1 }];
+      rows.forEach((r, ri) => {
+        const pts = [];
+        for (let i = 0; i <= r.n; i++) {
+          const t = i / r.n, x = t * w, y = r.y0 + 4 * r.sag * t * (1 - t);
+          pts.push([x, y]);
+        }
+        out += `<path d="M0 ${r.y0} Q${w / 2} ${r.y0 + 2 * r.sag} ${w} ${r.y0}" stroke="#2f6b4f" stroke-width="1.3" fill="none"/>`;
+        pts.forEach(([x, y], i) => {
+          const c = cols[(i + r.off * 2) % cols.length];
+          out += `<circle class="bulb" cx="${x.toFixed(1)}" cy="${(y + 3).toFixed(1)}" r="3" fill="${c}" style="animation-delay:-${((i * 0.37 + ri) % 1.8).toFixed(2)}s;filter:drop-shadow(0 0 3px ${c})"/>`;
+        });
+      });
+      const n = Math.round(w / 15);
+      for (let i = 1; i < n; i++) {
+        const t = i / n, x = t * w, y = 4 + 4 * 16 * t * (1 - t) + 3, len = 8 + ((i * 7) % 5) * 4;
+        out += `<path class="ice" d="M${(x - 2.2).toFixed(1)} ${y.toFixed(1)} L${(x + 2.2).toFixed(1)} ${y.toFixed(1)} L${x.toFixed(1)} ${(y + len).toFixed(1)} Z" fill="#dff1ff" fill-opacity=".85" style="animation-delay:-${((i * 0.53) % 2.6).toFixed(2)}s"/>`;
+      }
+      [[0.82, 2, 0], [0.58, 0, 1.7], [0.95, 8, 3]].forEach(([fx, fy, d]) => {
+        out += `<line class="gm" x1="${(w * fx).toFixed(0)}" y1="${fy}" x2="${(w * fx + 22).toFixed(0)}" y2="${fy - 8}" stroke="#fff6cf" stroke-width="2.4" style="animation-delay:${d}s;filter:drop-shadow(0 0 4px #ffe9a0)"/>`;
+      });
+      galLights.innerHTML = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">${out}</svg>`;
+    }
+    buildGalLights();
+    let galTimer;
+    window.addEventListener("resize", () => { clearTimeout(galTimer); galTimer = setTimeout(buildGalLights, 200); });
+
     // Pause decorative animations while their section is off screen.
     const restWatcher = new IntersectionObserver(entries => {
       entries.forEach(entry => entry.target.classList.toggle("rest", !entry.isIntersecting));
     });
     ["heroScene", "lightStage"].forEach(id => restWatcher.observe(document.getElementById(id)));
-    [".gallery-panel", ".letter-card", "footer"].forEach(sel => restWatcher.observe(document.querySelector(sel)));
+    [".gallery-panel", ".letter-card", "footer", ".globe"].forEach(sel => restWatcher.observe(document.querySelector(sel)));
 
     /* ===== 4 相簿與放大檢視 ===== */
     // Photo carousel.

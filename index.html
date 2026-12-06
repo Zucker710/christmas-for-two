@@ -630,6 +630,55 @@
     .globe .fire-glow { animation:bulbTw 1.6s ease-in-out infinite alternate; }
     @media (prefers-reduced-motion:reduce) { .santa-arm, .gal-lights *, .elf, .pass, .pass *, .globe * { animation:none !important; } .gal-lights .gm, .pass { display:none; } }
     @media print { .gal-lights { display:none !important; } }
+
+    /* ===== 第一批：可布置的聖誕樹與角落小角色 ===== */
+    .buddy-row { display:flex; justify-content:space-between; align-items:flex-end; margin:10px 4px 0; min-height:62px; }
+    .buddy-row.r { justify-content:flex-end; }
+    .buddy { position:relative; flex:0 0 auto; width:54px; height:62px; padding:4px 3px; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .buddy svg { display:block; width:100%; height:100%; overflow:visible; transform-origin:50% 100%; animation:buddyIdle 3.6s ease-in-out infinite; filter:drop-shadow(0 3px 4px rgba(0,0,0,.28)); }
+    .buddy:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:10px; }
+    .buddy.sock svg, .buddy.mistletoe svg { transform-origin:50% 0; }
+    .buddy.snowman { width:70px; height:86px; }
+    @keyframes buddyIdle { 0%,100% { transform:rotate(-2deg); } 50% { transform:rotate(2deg); } }
+    .buddy.hop svg { animation:none; }
+    .buddy.ginger.hop svg { animation:bdJump .7s cubic-bezier(.3,1.4,.5,1); }
+    .buddy.cane.hop svg { animation:bdSpin .8s ease-in-out; }
+    .buddy.sock.hop svg, .buddy.mistletoe.hop svg { animation:bdSwing 1s ease-out; }
+    .buddy.snowman.hop svg { animation:bdSquish .6s ease-out; }
+    @keyframes bdJump { 0% { transform:scale(1.12,.86); } 30% { transform:translateY(-22px) scale(.92,1.1); } 60% { transform:translateY(0) scale(1.1,.88); } 80% { transform:translateY(-6px); } 100% { transform:none; } }
+    @keyframes bdSpin { 0% { transform:rotate(0) scale(1); } 50% { transform:rotate(200deg) scale(1.18); } 100% { transform:rotate(360deg) scale(1); } }
+    @keyframes bdSwing { 0% { transform:rotate(0); } 20% { transform:rotate(22deg); } 45% { transform:rotate(-16deg); } 70% { transform:rotate(9deg); } 100% { transform:rotate(0); } }
+    @keyframes bdSquish { 0% { transform:scale(1); } 25% { transform:scale(1.14,.82); } 55% { transform:scale(.92,1.1) translateY(-8px); } 100% { transform:scale(1); } }
+    .buddy-bubble { position:absolute; bottom:100%; left:0; width:max-content; max-width:min(190px,56vw); padding:7px 11px; border-radius:14px; background:#fff8ec; color:#5b3a2a; font-size:12px; line-height:1.55; text-align:left; box-shadow:0 6px 16px rgba(0,0,0,.28); opacity:0; transform:translateY(6px) scale(.9); transform-origin:20% 100%; transition:opacity .25s, transform .25s; pointer-events:none; z-index:4; }
+    .buddy-row.r .buddy-bubble, .buddy:last-child .buddy-bubble { left:auto; right:0; transform-origin:80% 100%; }
+    .buddy-bubble.show { opacity:1; transform:none; }
+    .snowman .sm-scarf { fill:var(--scarf,#c4404c); } .snowman .sm-top { fill:var(--hat,#8e2839); } .snowman .sm-santa { fill:var(--hat,#c4404c); }
+    .snowman .sm-top, .snowman .sm-santa { display:none; }
+    .snowman[data-fit="0"] .sm-top, .snowman[data-fit="2"] .sm-top, .snowman[data-fit="1"] .sm-santa, .snowman[data-fit="3"] .sm-santa { display:inline; }
+    .snowman[data-fit="0"] { --hat:#8e2839; --scarf:#f0c94f; } .snowman[data-fit="1"] { --hat:#c4404c; --scarf:#3f8a5f; }
+    .snowman[data-fit="2"] { --hat:#3f8a5f; --scarf:#f0c94f; } .snowman[data-fit="3"] { --hat:#4a7fc0; --scarf:#e9707a; }
+    #quiz > .buddy-row { grid-column:1 / -1; }
+    .tree-card { padding:16px 14px 14px; border:1px solid rgba(251,239,194,.2); border-radius:var(--radius); background:linear-gradient(145deg,rgba(255,248,236,.09),rgba(255,255,255,.035)); text-align:center; }
+    .tree-stage { margin:0 auto; max-width:340px; border-radius:16px; overflow:hidden; box-shadow:0 10px 26px rgba(0,0,0,.35); touch-action:manipulation; cursor:copy; }
+    .tree-stage svg { display:block; width:100%; height:auto; }
+    .tree-stage .tw { animation:bulbTw 1.6s ease-in-out infinite alternate; }
+    .tree-stage .oi { cursor:pointer; }
+    .tree-stage .o { transform-box:fill-box; transform-origin:50% 0; animation:treePop .5s cubic-bezier(.3,1.6,.5,1); }
+    .tree-stage .o.bounce { animation:treeBounce .6s ease-out; }
+    @keyframes treePop { 0% { transform:scale(0) rotate(-20deg); } 100% { transform:none; } }
+    @keyframes treeBounce { 0% { transform:rotate(0); } 25% { transform:rotate(18deg) scale(1.15); } 55% { transform:rotate(-12deg); } 100% { transform:rotate(0); } }
+    .tree-tray { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; max-width:340px; margin:14px auto 0; }
+    .tray-btn { min-height:50px; padding:4px; border:1.5px solid rgba(251,239,194,.25); border-radius:14px; background:rgba(255,255,255,.06); cursor:pointer; -webkit-tap-highlight-color:transparent; transition:transform .15s, background .2s, border-color .2s; }
+    .tray-btn svg { display:block; width:100%; height:38px; }
+    .tray-btn[aria-checked="true"] { border-color:var(--gold); background:rgba(246,223,138,.18); transform:translateY(-2px); box-shadow:0 0 14px rgba(246,223,138,.3); }
+    .tray-btn:focus-visible, .tree-btn:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .tree-hint { min-height:20px; margin:12px 0 0; color:var(--gold-soft); font-size:12px; letter-spacing:.06em; }
+    .tree-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:10px; }
+    .tree-btn { min-height:44px; padding:8px 16px; border:1px solid rgba(251,239,194,.35); border-radius:999px; color:var(--gold-soft); background:transparent; font:inherit; font-size:13px; cursor:pointer; }
+    .tree-btn.primary { color:#3a2418; border-color:transparent; background:linear-gradient(135deg,#fbefc2,#f0c94f); }
+    .tree-btn:disabled { opacity:.4; cursor:default; }
+    @media (prefers-reduced-motion:reduce) { .buddy svg, .buddy.hop svg, .tree-stage .o, .tree-stage .tw { animation:none !important; } .buddy-bubble { transition:none; } }
+    @media print { .buddy-row, #decorate { display:none !important; } }
   
   </style>
 </head>
@@ -811,6 +860,7 @@
           <button class="round-btn" id="nextPhoto" type="button" aria-label="下一張照片">›</button>
         </div>
       </div>
+      <div class="buddy-row" aria-label="可以點一點的小角落"><button class="buddy ginger" type="button" data-buddy="ginger" aria-label="薑餅人"><svg viewBox="0 0 48 56" aria-hidden="true"><g stroke="#b8672a" stroke-width="8" stroke-linecap="round"><path d="M11 28 L37 28"/><path d="M18 42 L15 52"/><path d="M30 42 L33 52"/></g><circle cx="24" cy="14" r="10" fill="#c47a3a"/><rect x="16" y="20" width="16" height="22" rx="7" fill="#c47a3a"/><path d="M8.5 28 H12 M36 28 H39.5 M12.6 51.5 l-1.6 .4 M35.4 51.5 l1.6 .4" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.5" cy="13" r="1.3" fill="#3a2418"/><circle cx="27.5" cy="13" r="1.3" fill="#3a2418"/><path d="M20.5 17.5 Q24 20.5 27.5 17.5" stroke="#3a2418" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="18.2" cy="16" r="1.8" fill="#e8929a" opacity=".6"/><circle cx="29.8" cy="16" r="1.8" fill="#e8929a" opacity=".6"/><circle cx="24" cy="27" r="2" fill="#b13d4e"/><circle cx="24" cy="34" r="2" fill="#3f8a5f"/></svg><span class="buddy-bubble" aria-hidden="true"></span></button><button class="buddy cane" type="button" data-buddy="cane" aria-label="拐杖糖"><svg viewBox="0 0 48 56" aria-hidden="true"><path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#fff8ec" stroke-width="9" stroke-linecap="round"/><path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#d0384a" stroke-width="9" stroke-linecap="butt" stroke-dasharray="5 6.4"/><path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" transform="translate(-1.6 0)"/><path d="M26 8 L22 3 M26 8 L31 5" stroke="#3f8a5f" stroke-width="2" stroke-linecap="round"/><path d="M27.5 9.5 q-5 -3 -2 -7 M27.5 9.5 q5 -3 2 -7" fill="#b13d4e" stroke="#b13d4e" stroke-width="2.2" stroke-linejoin="round"/></svg><span class="buddy-bubble" aria-hidden="true"></span></button></div>
     </section>
 
     <section class="section" id="quiz">
@@ -847,6 +897,38 @@
         <div id="questionArea"></div>
       </div>
       <p class="quiz-note">五道只有我們知道的小測驗 ♡ 全部答對，就能拆開最後的聖誕驚喜。</p>
+      <div class="buddy-row r"><button class="buddy sock" type="button" data-buddy="sock" aria-label="聖誕襪"><svg viewBox="0 0 48 56" aria-hidden="true"><g><path d="M15 8 H33 V32 C33 40 42 41 43 47 C44 53 37 55 30 53 C20 51 15 45 15 35 Z" fill="#c4404c"/><path d="M15 36 C15 44 20 50 29 52 L28 46 C22 44 20 40 20 34 Z" fill="#a8323f" opacity=".6"/><rect x="12" y="4" width="24" height="9" rx="4" fill="#fff8ec"/><path d="M33 46 C37 46 41 47 42 50 C42 53 37 54 33 52 Z" fill="#3f8a5f"/><path d="M15 38 C15 41 16 44 18 46 L22 44 C20 42 19 40 19 38 Z" fill="#3f8a5f"/><circle cx="24" cy="23" r="3" fill="#f6df8a"/><path d="M24 20 v6 M21 23 h6" stroke="#fff8ec" stroke-width="1" opacity=".8"/><path d="M33 8 q5 -5 3 -8" fill="none" stroke="#d9c27a" stroke-width="1.4" stroke-linecap="round"/></g></svg><span class="buddy-bubble" aria-hidden="true"></span></button></div>
+    </section>
+
+    <section class="section" id="decorate">
+      <div class="section-heading">
+        <div><span class="section-kicker">DECORATE TOGETHER</span><h2>一起布置聖誕樹</h2></div>
+        <div class="section-note">挑一個裝飾，<br>再點樹上想放的位置</div>
+      </div>
+      <div class="tree-card">
+        <div class="tree-stage" id="treeStage">
+          <svg id="treeSvg" viewBox="0 0 300 340" role="img" aria-label="可以自己布置的聖誕樹，點一下放上裝飾">
+            <defs><linearGradient id="treeSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#081c1d"/><stop offset="1" stop-color="#1d4440"/></linearGradient></defs>
+            <rect width="300" height="340" fill="url(#treeSky)"/>
+            <g fill="#fff8ec"><circle cx="30" cy="30" r="1.2" opacity=".8"/><circle cx="70" cy="64" r=".9" opacity=".6"/><circle cx="244" cy="38" r="1.3" opacity=".8"/><circle cx="270" cy="92" r=".9" opacity=".6"/><circle cx="212" cy="20" r=".8" opacity=".7"/><circle cx="48" cy="120" r=".8" opacity=".5"/><circle cx="262" cy="160" r="1" opacity=".5"/></g>
+            <ellipse cx="150" cy="316" rx="136" ry="14" fill="#e9f3ef"/>
+            <rect x="136" y="274" width="28" height="40" rx="3" fill="#6e4a32"/>
+            <path d="M150 28 L214 104 H86 Z" fill="#2f6b4f"/><path d="M150 70 L232 168 H68 Z" fill="#2a6048"/><path d="M150 118 L250 238 H50 Z" fill="#255640"/><path d="M150 168 L266 296 H34 Z" fill="#1f4a37"/>
+            <path d="M150 28 L214 104 H150 Z M150 70 L232 168 H150 Z M150 118 L250 238 H150 Z M150 168 L266 296 H150 Z" fill="#000" opacity=".1"/>
+            <g class="tree-bulbs" fill="#f6df8a"><circle class="tw" cx="132" cy="80" r="2"/><circle class="tw" cx="168" cy="96" r="2" style="animation-delay:-.6s"/><circle class="tw" cx="112" cy="138" r="2" style="animation-delay:-1s"/><circle class="tw" cx="188" cy="150" r="2" style="animation-delay:-.3s"/><circle class="tw" cx="96" cy="214" r="2" style="animation-delay:-.8s"/><circle class="tw" cx="204" cy="222" r="2" style="animation-delay:-1.2s"/><circle class="tw" cx="70" cy="272" r="2" style="animation-delay:-.5s"/><circle class="tw" cx="230" cy="274" r="2" style="animation-delay:-.9s"/></g>
+            <g id="treeItems"></g>
+            <text x="150" y="334" text-anchor="middle" font-family="Georgia,serif" font-size="9" letter-spacing="3" fill="#7f9488">OUR LITTLE CHRISTMAS</text>
+          </svg>
+        </div>
+        <div class="tree-tray" id="treeTray" role="radiogroup" aria-label="挑一個裝飾"></div>
+        <p class="tree-hint" id="treeHint">點上面的樹，把裝飾掛上去吧 ♡</p>
+        <div class="tree-actions">
+          <button class="tree-btn" id="treeUndo" type="button">↶ 撤銷</button>
+          <button class="tree-btn" id="treeClear" type="button">清空重掛</button>
+          <button class="tree-btn primary" id="treeSave" type="button">存成圖片</button>
+        </div>
+      </div>
+      <div class="buddy-row" aria-label="可以點一點的小角落"><button class="buddy snowman" type="button" data-buddy="snowman" aria-label="雪人，點一下可以換帽子和圍巾"><svg viewBox="0 -9 48 65" aria-hidden="true"><g class="snowman" data-fit="0"><circle cx="24" cy="44" r="11.5" fill="#f4f8fb"/><circle cx="24" cy="27" r="9" fill="#fbfdff"/><circle cx="24" cy="13.5" r="7" fill="#fff"/><path d="M13.6 44 a11.5 11.5 0 0 0 20.8 0" fill="#d9e6ee" opacity=".5"/><circle cx="21.6" cy="12.4" r="1" fill="#24160f"/><circle cx="26.4" cy="12.4" r="1" fill="#24160f"/><path d="M24 14.2 L31 15.8 L24 17 Z" fill="#f08a3c"/><path d="M21 18 Q24 20 27 18" stroke="#24160f" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="19.4" cy="15.6" r="1.4" fill="#f4a3ab" opacity=".7"/><circle cx="28.6" cy="15.6" r="1.4" fill="#f4a3ab" opacity=".7"/><circle cx="24" cy="30" r="1.2" fill="#24160f"/><circle cx="24" cy="37" r="1.2" fill="#24160f"/><circle cx="24" cy="44" r="1.2" fill="#24160f"/><path d="M15.5 26 L8 21 M32.5 26 L40 21 M8 21 l-3 -1 M8 21 l-1 -3.5 M40 21 l3 -1 M40 21 l1 -3.5" stroke="#7a5236" stroke-width="1.6" stroke-linecap="round"/><g class="sm-scarf"><rect x="15" y="19.4" width="18" height="4.4" rx="2.2"/><rect x="28" y="21" width="4.6" height="10" rx="2"/></g><g class="sm-top"><rect x="16" y="6.4" width="16" height="2.6" rx="1.3"/><rect x="19" y="-1" width="10" height="8"/><rect x="19" y="3.6" width="10" height="2" fill="#f6df8a"/></g><g class="sm-santa"><path d="M17 8 Q24 -2 31 8 Z"/><rect x="16" y="6.6" width="16" height="3" rx="1.5" fill="#fff8ec"/><circle cx="31" cy="4.4" r="2.4" fill="#fff8ec"/></g></g></svg><span class="buddy-bubble" aria-hidden="true"></span></button><button class="buddy mistletoe" type="button" data-buddy="mistletoe" aria-label="槲寄生"><svg viewBox="0 0 48 56" aria-hidden="true"><ellipse cx="14" cy="30" rx="11" ry="5.2" fill="#3f8a5f" transform="rotate(-28 14 30)"/><ellipse cx="34" cy="30" rx="11" ry="5.2" fill="#2f7650" transform="rotate(28 34 30)"/><ellipse cx="16" cy="40" rx="10" ry="4.8" fill="#2f7650" transform="rotate(-62 16 40)"/><ellipse cx="32" cy="40" rx="10" ry="4.8" fill="#3f8a5f" transform="rotate(62 32 40)"/><path d="M24 14 V30" stroke="#5a8a5f" stroke-width="2" stroke-linecap="round"/><circle cx="21.5" cy="34" r="3.6" fill="#fffaf0"/><circle cx="27.5" cy="35" r="3.6" fill="#fffaf0"/><circle cx="24.5" cy="40" r="3.6" fill="#fffaf0"/><circle cx="20.5" cy="33" r="1" fill="#fff" opacity=".9"/><path d="M24 14 C16 6 10 12 24 14 C38 12 32 6 24 14Z" fill="#b13d4e"/><path d="M24 14 L18 22 M24 14 L30 22" stroke="#b13d4e" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="14" r="2.2" fill="#8e2839"/></svg><span class="buddy-bubble" aria-hidden="true"></span></button></div>
     </section>
 
     <section class="section" id="letter" tabindex="-1">
@@ -995,6 +1077,8 @@
         moon: "希望有一天可以和我家寶貝一起看看極光呢",
         deer: "也想和寶貝真的去芬蘭看看真的聖誕馴鹿！"
       },
+      // 雪人的短話：想換成別的句子，直接改這裡就可以
+      snowmanLines: ["今天也要暖暖的喔 ♡", "我的鼻子是胡蘿蔔，不能吃喔！", "要不要一起堆個雪人？", "聖誕快樂～", "借妳一條圍巾，不用還。"],
       questions: [
         {
           question: "我們的第一張拍貼是在哪裡拍的呢？",
@@ -1044,7 +1128,7 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /** Saved records. Key names must not change, or what is already saved on a phone is lost. */
-    const KEYS = { unlocked: "unlocked.v1", coupons: "coupons.v1", muted: "muted" };
+    const KEYS = { unlocked: "unlocked.v1", coupons: "coupons.v1", muted: "muted", tree: "tree.v1" };
     /** localStorage that never throws: some private-browsing modes forbid it. */
     const storage = {
       get(name) {
@@ -1163,7 +1247,7 @@
       entries.forEach(entry => entry.target.classList.toggle("rest", !entry.isIntersecting));
     });
     ["heroScene", "lightStage"].forEach(id => restWatcher.observe(document.getElementById(id)));
-    [".gallery-panel", ".letter-card", "footer", ".globe"].forEach(sel => restWatcher.observe(document.querySelector(sel)));
+    [".gallery-panel", ".letter-card", "footer", ".globe", "#treeStage"].forEach(sel => restWatcher.observe(document.querySelector(sel)));
 
     /* ===== 4 相簿與放大檢視 ===== */
     // Photo carousel.
@@ -1744,7 +1828,7 @@
     document.addEventListener("pointerup", event => {
       if (!tapStart || Math.hypot(event.clientX - tapStart.x, event.clientY - tapStart.y) > 10) return;
       if (!document.body.classList.contains("intro-complete") || reduceMotion) return;
-      if (event.target.closest("button,a,input,label,select,textarea,summary,.answer-option,.voucher,.egg,.egg-bubble,.photo-image,[role='dialog']")) return;
+      if (event.target.closest("button,a,input,label,select,textarea,summary,.answer-option,.voucher,.egg,.egg-bubble,.tree-stage,.photo-image,[role='dialog']")) return;
       const layer = document.getElementById("clickSnowLayer");
       const glyphs = ["❄\uFE0E","❅\uFE0E","✧","✦"];
       for (let i = 0; i < 10; i++) {
@@ -1999,6 +2083,162 @@
       document.addEventListener("visibilitychange", sync);
       document.addEventListener("click", event => { if (audio && !muted && audio.state !== "running" && !button.contains(event.target)) sync(); });
       return { start };
+    })();
+
+
+    /* ===== 12 小音效、角落小角色與聖誕樹布置 ===== */
+    // Tiny sound effects (Web Audio). They obey the same mute setting as the music.
+    const sfx = (() => {
+      let ctx = null;
+      function ready() {
+        if (storage.get(KEYS.muted) === "1") return null;
+        const Context = window.AudioContext || window.webkitAudioContext;
+        if (!Context) return null;
+        if (!ctx) ctx = new Context();
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        return ctx;
+      }
+      function note(freq, delay, length, volume, type = "sine", slideTo = 0) {
+        const c = ready(); if (!c) return;
+        const t = c.currentTime + delay, gain = c.createGain(), osc = c.createOscillator();
+        osc.type = type; osc.frequency.setValueAtTime(freq, t);
+        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + length);
+        gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(volume, t + .01); gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+        osc.connect(gain); gain.connect(c.destination); osc.start(t); osc.stop(t + length + .05);
+      }
+      const PENTA = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5];
+      const sounds = {
+        ding(i = 0) { const f = PENTA[i % PENTA.length]; note(f, 0, 1.1, .16); note(f * 2, 0, .6, .05); },
+        giggle() { [660, 790, 990].forEach((f, k) => note(f, k * .09, .12, .12, "triangle")); },
+        boing() { note(220, 0, .35, .16, "sine", 520); },
+        jingle() { [0, 2, 4, 6].forEach((n, k) => note(PENTA[n], k * .07, .5, .09)); },
+        kiss() { note(900, 0, .08, .12, "sine", 1500); note(1200, .12, .1, .1, "sine", 1800); },
+        pop() { note(300, 0, .12, .14, "triangle", 700); }
+      };
+      return { play(name, arg) { try { sounds[name](arg); } catch { /* sound is optional */ } } };
+    })();
+
+    // Little characters in the corners of each section: tap to see them jump.
+    const BUDDY = {
+      ginger: { sound: "giggle", text: ["嘿嘿～被你點到了！", "我是會跑的薑餅人！"], burst: 14 },
+      cane: { sound: "ding", text: ["轉圈圈～", "甜甜的，像妳一樣 ♡"], burst: 14 },
+      sock: { sound: "jingle", text: ["襪子裡好像有小驚喜！", "叮鈴叮鈴～"], burst: 22 },
+      mistletoe: { sound: "kiss", text: ["在槲寄生下，要親一下喔 ♡", "啾～"], burst: 26 }
+    };
+    document.querySelectorAll(".buddy").forEach(button => {
+      const kind = button.dataset.buddy, bubble = button.querySelector(".buddy-bubble");
+      let taps = 0, hideTimer = 0, snowFit = 0;
+      function say(text) {
+        bubble.textContent = text; bubble.classList.add("show");
+        window.clearTimeout(hideTimer); hideTimer = window.setTimeout(() => bubble.classList.remove("show"), 2200);
+      }
+      button.addEventListener("click", () => {
+        const box = button.getBoundingClientRect();
+        button.classList.remove("hop"); void button.offsetWidth; button.classList.add("hop");
+        window.setTimeout(() => button.classList.remove("hop"), 1100);
+        if (kind === "snowman") {
+          // Odd taps change the outfit, even taps make him say something.
+          if (taps % 2 === 0) {
+            snowFit = (snowFit + 1) % 4;
+            button.querySelector(".snowman").dataset.fit = String(snowFit);
+            sfx.play("pop"); burst(box.left + box.width / 2, box.top + box.height * .3, 12);
+          } else {
+            const lines = CONFIG.snowmanLines;
+            say(lines[Math.floor(taps / 2) % lines.length]); sfx.play("giggle");
+          }
+          taps++; return;
+        }
+        const info = BUDDY[kind];
+        say(info.text[taps % info.text.length]); taps++;
+        sfx.play(info.sound); burst(box.left + box.width / 2, box.top + box.height * .4, info.burst);
+      });
+    });
+
+    // Decorate-the-tree toy: pick an ornament, tap the tree to hang it. Saved on this phone.
+    (() => {
+      const svg = document.getElementById("treeSvg"), layer = document.getElementById("treeItems");
+      const tray = document.getElementById("treeTray"), hint = document.getElementById("treeHint");
+      const undo = document.getElementById("treeUndo"), clear = document.getElementById("treeClear"), save = document.getElementById("treeSave");
+      const hook = '<path d="M0 -13 v4" stroke="#d9c27a" stroke-width="1.2" stroke-linecap="round"/>';
+      const ball = color => hook + '<rect x="-3" y="-10" width="6" height="3.4" rx="1" fill="#d9b44a"/><circle r="9" fill="' + color + '"/><ellipse cx="-3" cy="-3.5" rx="2.8" ry="1.6" fill="#fff" opacity=".55" transform="rotate(-30 -3 -3.5)"/>';
+      const star = (() => { const pts = []; for (let k = 0; k < 10; k++) { const r = k % 2 ? 5 : 12, a = -Math.PI / 2 + k * Math.PI / 5; pts.push((Math.cos(a) * r).toFixed(1) + " " + (Math.sin(a) * r).toFixed(1)); } return '<path d="M' + pts.join(" L") + ' Z" fill="#f6df8a" stroke="#c9a23c" stroke-width=".8" stroke-linejoin="round"/>'; })();
+      const flake = '<g stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M0 -10 V10 M-8.7 -5 L8.7 5 M-8.7 5 L8.7 -5"/><path d="M-2.5 -8 L0 -5.5 L2.5 -8 M-2.5 8 L0 5.5 L2.5 8" stroke-width="1.2" fill="none"/></g>';
+      const ORN = {
+        redBall: { label: "紅色球", art: ball("#c4404c") },
+        goldBall: { label: "金色球", art: ball("#e3b94f") },
+        blueBall: { label: "藍色球", art: ball("#5f93d3") },
+        star: { label: "星星", art: star },
+        heart: { label: "愛心", art: hook + '<path d="M0 9 C-15 -2 -8 -13 0 -5 C8 -13 15 -2 0 9 Z" fill="#e9707a"/>' },
+        bell: { label: "鈴鐺", art: hook + '<path d="M0 -10 C-7 -10 -8 -2 -8 3 L-11 8 H11 L8 3 C8 -2 7 -10 0 -10 Z" fill="#f0cf6a" stroke="#b08a32" stroke-width=".9"/><circle cy="10" r="2.4" fill="#b08a32"/>' },
+        cane: { label: "拐杖糖", art: '<g transform="translate(-9 -12) scale(.42)">' + `<path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#fff8ec" stroke-width="9" stroke-linecap="round"/><path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#d0384a" stroke-width="9" stroke-linecap="butt" stroke-dasharray="5 6.4"/><path d="M32 54 V22 a11 11 0 0 0 -22 0" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2" stroke-linecap="round" transform="translate(-1.6 0)"/><path d="M26 8 L22 3 M26 8 L31 5" stroke="#3f8a5f" stroke-width="2" stroke-linecap="round"/><path d="M27.5 9.5 q-5 -3 -2 -7 M27.5 9.5 q5 -3 2 -7" fill="#b13d4e" stroke="#b13d4e" stroke-width="2.2" stroke-linejoin="round"/>` + '</g>' },
+        ginger: { label: "薑餅人", art: '<g transform="translate(-12 -14) scale(.5)">' + `<g stroke="#b8672a" stroke-width="8" stroke-linecap="round"><path d="M11 28 L37 28"/><path d="M18 42 L15 52"/><path d="M30 42 L33 52"/></g><circle cx="24" cy="14" r="10" fill="#c47a3a"/><rect x="16" y="20" width="16" height="22" rx="7" fill="#c47a3a"/><path d="M8.5 28 H12 M36 28 H39.5 M12.6 51.5 l-1.6 .4 M35.4 51.5 l1.6 .4" stroke="#fff8ec" stroke-width="1.8" stroke-linecap="round"/><circle cx="20.5" cy="13" r="1.3" fill="#3a2418"/><circle cx="27.5" cy="13" r="1.3" fill="#3a2418"/><path d="M20.5 17.5 Q24 20.5 27.5 17.5" stroke="#3a2418" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cx="18.2" cy="16" r="1.8" fill="#e8929a" opacity=".6"/><circle cx="29.8" cy="16" r="1.8" fill="#e8929a" opacity=".6"/><circle cx="24" cy="27" r="2" fill="#b13d4e"/><circle cx="24" cy="34" r="2" fill="#3f8a5f"/>` + '</g>' },
+        sock: { label: "聖誕襪", art: '<g transform="translate(-11 -13) scale(.5)">' + `<path d="M15 8 H33 V32 C33 40 42 41 43 47 C44 53 37 55 30 53 C20 51 15 45 15 35 Z" fill="#c4404c"/><path d="M15 36 C15 44 20 50 29 52 L28 46 C22 44 20 40 20 34 Z" fill="#a8323f" opacity=".6"/><rect x="12" y="4" width="24" height="9" rx="4" fill="#fff8ec"/><path d="M33 46 C37 46 41 47 42 50 C42 53 37 54 33 52 Z" fill="#3f8a5f"/><path d="M15 38 C15 41 16 44 18 46 L22 44 C20 42 19 40 19 38 Z" fill="#3f8a5f"/><circle cx="24" cy="23" r="3" fill="#f6df8a"/><path d="M24 20 v6 M21 23 h6" stroke="#fff8ec" stroke-width="1" opacity=".8"/><path d="M33 8 q5 -5 3 -8" fill="none" stroke="#d9c27a" stroke-width="1.4" stroke-linecap="round"/>` + '</g>' },
+        flake: { label: "雪花", art: flake }
+      };
+      let picked = "redBall", items = [], noteIndex = 0, clearArmed = 0;
+      try { const saved = JSON.parse(storage.get(KEYS.tree) || "[]"); if (Array.isArray(saved)) items = saved.filter(it => it && ORN[it.t] && Number.isFinite(it.x) && Number.isFinite(it.y)).slice(0, 60).map(it => ({ t: it.t, x: Math.min(290, Math.max(10, it.x)), y: Math.min(320, Math.max(10, it.y)) })); } catch { items = []; }
+      function trayIcon(key) { return '<svg viewBox="-16 -16 32 32" aria-hidden="true">' + ORN[key].art + "</svg>"; }
+      tray.innerHTML = Object.keys(ORN).map(key => '<button class="tray-btn" type="button" role="radio" data-orn="' + key + '" aria-label="' + ORN[key].label + '" aria-checked="' + (key === picked) + '">' + trayIcon(key) + "</button>").join("");
+      tray.addEventListener("click", event => {
+        const btn = event.target.closest(".tray-btn"); if (!btn) return;
+        picked = btn.dataset.orn;
+        tray.querySelectorAll(".tray-btn").forEach(b => b.setAttribute("aria-checked", String(b === btn)));
+        sfx.play("pop");
+      });
+      function itemMarkup(it, index) { return '<g class="oi" data-i="' + index + '" transform="translate(' + it.x.toFixed(1) + " " + it.y.toFixed(1) + ')"><g class="o">' + ORN[it.t].art + "</g></g>"; }
+      function persist() { storage.set(KEYS.tree, JSON.stringify(items)); }
+      function paint() {
+        layer.innerHTML = items.map(itemMarkup).join("");
+        undo.disabled = clear.disabled = items.length === 0;
+        hint.textContent = items.length ? "已經掛了 " + items.length + " 個裝飾 ♡" : "點上面的樹，把裝飾掛上去吧 ♡";
+      }
+      svg.addEventListener("click", event => {
+        const existing = event.target.closest(".oi");
+        if (existing) {
+          const o = existing.querySelector(".o"); o.classList.remove("bounce"); void o.getBoundingClientRect(); o.classList.add("bounce");
+          sfx.play("ding", Number(existing.dataset.i)); return;
+        }
+        if (items.length >= 60) { hint.textContent = "樹已經掛滿囉，先撤銷或清空一些吧"; return; }
+        const box = svg.getBoundingClientRect();
+        const it = { t: picked, x: (event.clientX - box.left) / box.width * 300, y: (event.clientY - box.top) / box.height * 340 };
+        it.x = Math.min(290, Math.max(10, it.x)); it.y = Math.min(318, Math.max(14, it.y));
+        items.push(it); persist();
+        layer.insertAdjacentHTML("beforeend", itemMarkup(it, items.length - 1));
+        undo.disabled = clear.disabled = false;
+        hint.textContent = "已經掛了 " + items.length + " 個裝飾 ♡";
+        sfx.play("ding", noteIndex++);
+        if (items.length === 10) burst(event.clientX, event.clientY, 40);
+      });
+      undo.addEventListener("click", () => { items.pop(); persist(); paint(); sfx.play("pop"); });
+      clear.addEventListener("click", () => {
+        if (!clearArmed) { clearArmed = window.setTimeout(() => { clearArmed = 0; clear.textContent = "清空重掛"; }, 3000); clear.textContent = "再點一次確認"; return; }
+        window.clearTimeout(clearArmed); clearArmed = 0; clear.textContent = "清空重掛";
+        items = []; persist(); paint();
+      });
+      // Turn the tree into a picture: through the share sheet on phones, otherwise a normal download.
+      save.addEventListener("click", () => {
+        const clone = svg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg"); clone.setAttribute("width", "900"); clone.setAttribute("height", "1020");
+        clone.querySelectorAll(".o, .tw").forEach(node => node.removeAttribute("class"));
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 1020;
+          canvas.getContext("2d").drawImage(img, 0, 0, 900, 1020); URL.revokeObjectURL(url);
+          canvas.toBlob(async blob => {
+            if (!blob) { showToast("存圖片失敗了，可以改用截圖喔"); return; }
+            const file = new File([blob], "our-little-christmas-tree.png", { type: "image/png" });
+            try {
+              if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "我們的聖誕樹" }); return; }
+            } catch (error) { if (error && error.name === "AbortError") return; }
+            const link = document.createElement("a"); link.href = URL.createObjectURL(blob); link.download = file.name;
+            document.body.appendChild(link); link.click(); link.remove(); showToast("聖誕樹已存成圖片 ♡");
+          }, "image/png");
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); showToast("存圖片失敗了，可以改用截圖喔"); };
+        img.src = url;
+      });
+      paint();
     })();
 
   </script>

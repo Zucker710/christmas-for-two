@@ -178,7 +178,7 @@
     .light-stage { margin-bottom:12px; padding:10px 12px 12px; border:1px solid rgba(246,223,138,.22); border-radius:var(--radius); background:linear-gradient(180deg,#081c1d,#17393a); text-align:center; }
     .light-stage svg { display:block; width:100%; max-width:290px; height:auto; margin:0 auto; overflow:visible; }
     .stage-note { margin:4px 0 0; color:var(--gold-soft); font-size:12px; letter-spacing:.08em; }
-    .qb .core { fill:#5f7d70; transition:fill .35s var(--d); } .qb .halo { fill:var(--gold); opacity:0; transition:opacity .45s var(--d); }
+    .qb .core { fill:#5f7d70; transition:fill .35s calc(var(--d) * 2.5); } .qb .halo { fill:var(--gold); opacity:0; transition:opacity .45s calc(var(--d) * 2.5); }
     .tier.lit .core { fill:var(--gold); } .tier.lit .halo { opacity:.28; }
     .tier.lit .qb { animation:treeLight 1.8s ease-in-out 1s infinite alternate; } .tier.lit .qb:nth-of-type(2n) { animation-delay:1.8s; }
     .star-shape { fill:#4d6a5e; stroke:#8fa597; stroke-width:1.2; transition:fill .5s; } .star-halo { opacity:0; transition:opacity .8s; }
@@ -410,9 +410,17 @@
     }
     /* Opening timeline: seal 0s, flap .25s, letter .95s, light 1.35s, sleigh 1.9s, snow 2.4s, page 4.1s */
     .intro-screen.opening .envelope-button { animation-play-state:paused; }
-    .intro-screen.opening .wax-seal { opacity:0; transform:translate(-50%,-50%) scale(1.45) rotate(24deg); }
-    .intro-screen.opening .envelope-flap { animation:flapOut .35s cubic-bezier(.45,0,1,1) .25s forwards; }
-    .intro-screen.opening .envelope-flap-inside { animation:flapBack .45s cubic-bezier(0,0,.3,1) .6s forwards; }
+    /* 火漆印：先裂成兩半，再讓信封蓋掀開 */
+    .wax-seal { background:none; border:0; box-shadow:none; }
+    .seal-half { position:absolute; inset:0; display:grid; place-items:center; font-style:normal; border:2px solid rgba(255,237,190,.76); border-radius:50%; background:radial-gradient(circle at 32% 25%,var(--gold),#b08a32); box-shadow:0 5px 13px rgba(0,0,0,.28),inset 0 0 0 3px rgba(117,69,31,.22); transform-origin:50% 100%; }
+    .seal-half.l { clip-path:polygon(0 0,52% 0,46% 35%,54% 65%,48% 100%,0 100%); }
+    .seal-half.r { clip-path:polygon(52% 0,100% 0,100% 100%,48% 100%,54% 65%,46% 35%); }
+    .intro-screen.opening .seal-half.l { animation:sealL .5s cubic-bezier(.4,0,.8,.6) forwards; }
+    .intro-screen.opening .seal-half.r { animation:sealR .5s cubic-bezier(.4,0,.8,.6) forwards; }
+    @keyframes sealL { 30% { transform:translateX(-3px) rotate(-5deg); opacity:1; } 100% { transform:translate(-16px,14px) rotate(-22deg); opacity:0; } }
+    @keyframes sealR { 30% { transform:translateX(3px) rotate(5deg); opacity:1; } 100% { transform:translate(16px,14px) rotate(22deg); opacity:0; } }
+    .intro-screen.opening .envelope-flap { animation:flapOut .35s cubic-bezier(.45,0,1,1) .4s forwards; }
+    .intro-screen.opening .envelope-flap-inside { animation:flapBack .45s cubic-bezier(0,0,.3,1) .75s forwards; }
     @keyframes flapOut { 99% { opacity:1; } 100% { transform:rotateX(90deg); opacity:0; } }
     @keyframes flapBack { 0% { opacity:1; transform:rotateX(90deg); } 100% { opacity:1; transform:rotateX(180deg); } }
     .intro-screen.opening .envelope-letter { animation:letterRise 1s cubic-bezier(.22,.8,.25,1) .95s forwards; }
@@ -560,6 +568,17 @@
     }
     #letter { scroll-margin-top:-70px; outline:none; }   /* 抵銷全站的 86px，讓信紙靠近畫面上方 */
     @media print { .letter-btn { display:none !important; } }
+
+    /* ===== 微動畫 ===== */
+    .hero h1 span { background:linear-gradient(105deg,#fbefc2 42%,#fff 50%,#fbefc2 58%) 100% 0/250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent; }
+    body.intro-complete .hero h1 span { animation:foil 1.6s .5s ease-out both; }
+    @keyframes foil { from { background-position:100% 0; } to { background-position:0 0; } }
+    .primary-btn:active:not(:disabled), .secondary-btn:active, .answer-option:active:not(:disabled), .coupon-btn:active:not(:disabled), .round-btn:active { transform:scale(.97); transition-duration:.08s; }
+    /* 每張照片第一次出現時像拍立得顯影 */
+    .photo-image.develop { animation:develop 1.4s ease-out both; }
+    @keyframes develop { from { filter:brightness(1.6) saturate(.2) sepia(.6) blur(3px); opacity:.55; } to { filter:none; opacity:1; } }
+    ::view-transition-group(photo) { animation-duration:.4s; }
+    @media (prefers-reduced-motion:reduce) { .photo-image.develop, body.intro-complete .hero h1 span { animation:none; } }
   
   </style>
 </head>
@@ -619,7 +638,7 @@
       <span class="envelope-letter"><small>TO MY FAVOURITE PERSON</small><strong>For you, with love</strong><span>有一份小小的聖誕驚喜想送給妳 ♡</span></span>
       <span class="envelope-glow"></span>
       <span class="envelope-front"></span><span class="envelope-fold"></span>
-      <span class="envelope-flap"></span><span class="wax-seal">♥︎</span>
+      <span class="envelope-flap"></span><span class="wax-seal"><i class="seal-half l">♥︎</i><i class="seal-half r">♥︎</i></span>
     </button>
     <button class="intro-prompt" id="openPrompt" type="button">✧ 點擊此處拆信 ✧ <span>↓</span></button>
     <p class="intro-caption">A LITTLE SURPRISE FROM ZUCKER</p>
@@ -992,12 +1011,14 @@
     let activePhoto = 0;
     const photoDeck = CONFIG.photos;
 
+    const developed = new Set();
     function renderPhoto(direction = 0) {
       const photo = photoDeck[activePhoto];
       if (!photo) return;
-      const visual = `<img class="photo-image" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button"${photo.focus ? ` style="object-position:${safeText(photo.focus)}"` : ""}>`;
+      const visual = `<img class="photo-image${developed.has(activePhoto) ? "" : " develop"}" src="${safeText(photo.src)}" alt="我們的合照 ${activePhoto + 1}（點一下放大）" draggable="false" decoding="async" tabindex="0" role="button"${photo.focus ? ` style="object-position:${safeText(photo.focus)}"` : ""}>`;
       const shape = photo.height > photo.width ? " portrait" : "";
       photoStage.innerHTML = `<div class="polaroid${shape}${direction ? " enter" : ""}" style="--from:${direction * 28}px"><span class="photo-sticker">♥︎</span>${visual}<div class="photo-caption">${safeText(photo.caption || "our favourite days ♡")}<small>${safeText(photo.date || "")}</small></div></div>`;
+      developed.add(activePhoto);
       galleryCounter.textContent = `${String(activePhoto + 1).padStart(2,"0")} / ${String(photoDeck.length).padStart(2,"0")}`;
       photoDots.innerHTML = photoDeck.map((_, index) => `<button class="dot ${index === activePhoto ? "active" : ""}" type="button" aria-label="第 ${index + 1} 張照片" aria-pressed="${index === activePhoto}" data-index="${index}"></button>`).join("");
     }
@@ -1047,19 +1068,32 @@
       lbImage.classList.remove("enter");
       if (direction) { lbImage.style.setProperty("--from", `${direction * 40}px`); void lbImage.offsetWidth; lbImage.classList.add("enter"); }
     }
+    /** 瀏覽器支援時，照片從原位置長到全螢幕；不支援就直接切換 */
+    function withPhotoTransition(from, to, update) {
+      if (!document.startViewTransition || reduceMotion || !from || !to) { update(); return; }
+      from.style.viewTransitionName = "photo";
+      const run = document.startViewTransition(() => { from.style.viewTransitionName = ""; to.style.viewTransitionName = "photo"; update(); });
+      run.finished.finally(() => { to.style.viewTransitionName = ""; from.style.viewTransitionName = ""; });
+    }
     function openLightbox() {
-      lightbox.hidden = false;
-      document.body.classList.add("viewing");
-      renderLightbox();
-      lightboxDialog.open();
+      const open = () => {
+        lightbox.hidden = false;
+        document.body.classList.add("viewing");
+        renderLightbox();
+        lightboxDialog.open();
+      };
+      withPhotoTransition(photoStage.querySelector(".photo-image"), lbImage, open);
     }
     function closeLightbox() {
       if (lightbox.hidden) return;
-      lightbox.hidden = true;
-      document.body.classList.remove("viewing");
-      lightboxDialog.close();
       const image = photoStage.querySelector(".photo-image");
-      if (image) image.focus({ preventScroll: true });
+      const close = () => {
+        lightbox.hidden = true;
+        document.body.classList.remove("viewing");
+        lightboxDialog.close();
+        if (image) image.focus({ preventScroll: true });
+      };
+      withPhotoTransition(lbImage, image, close);
     }
     function moveLightbox(step) { movePhoto(step); renderLightbox(Math.sign(step)); }
     photoStage.addEventListener("click", event => {

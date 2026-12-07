@@ -702,6 +702,39 @@
     @keyframes sweepFlyBack { 0% { opacity:0; transform:translate(8vw,0) rotate(0) scale(.5); } 15% { opacity:1; } 100% { opacity:0; transform:translate(-108vw,var(--dy)) rotate(var(--r)) scale(1); } }
     @media (prefers-reduced-motion:reduce) { .aurora { animation:none; opacity:.5; } .au, .sweep, .sweep * { animation:none !important; } .sweep { display:none; } }
     @media print { .sweep { display:none !important; } }
+
+    /* ===== 第三批：聖誕鈴噹與心願卡 ===== */
+    .bell-box { margin:22px auto 0; text-align:center; }
+    .voice-bell { position:relative; width:92px; height:92px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+    .voice-bell svg { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 4px 6px rgba(120,80,20,.3)); }
+    .voice-bell:focus-visible { outline:2px solid #b08a32; outline-offset:4px; border-radius:50%; }
+    .voice-bell .bell-swing { transform-box:view-box; transform-origin:48px 12px; animation:bellIdle 4s ease-in-out infinite; }
+    .voice-bell .waves { opacity:0; }
+    .voice-bell.ringing .bell-swing { animation:bellRing .9s ease-in-out infinite; }
+    .voice-bell.ringing .waves { animation:wavePulse 1.1s ease-out infinite; }
+    @keyframes bellIdle { 0%,70%,100% { transform:rotate(0); } 76% { transform:rotate(9deg); } 84% { transform:rotate(-7deg); } 92% { transform:rotate(3deg); } }
+    @keyframes bellRing { 0%,100% { transform:rotate(-16deg); } 50% { transform:rotate(16deg); } }
+    @keyframes wavePulse { 0% { opacity:0; } 30% { opacity:1; } 100% { opacity:0; } }
+    .bell-note { margin:8px 0 0; color:#8b6a38; font-size:13px; line-height:1.7; }
+    .wish-card { position:relative; max-width:520px; margin:0 auto; padding:26px 22px 22px; border:2px dashed #c9b27a; border-radius:18px; color:#4a3524; background:#fff8ec var(--grain); box-shadow:0 14px 34px rgba(0,0,0,.35), inset 0 0 0 5px #fff8ec, inset 0 0 0 6px rgba(160,124,60,.35); text-align:center; }
+    .wish-stamp { position:absolute; top:-16px; left:50%; width:32px; height:32px; margin-left:-16px; display:grid; place-items:center; border-radius:50%; color:#8e2839; background:#f6df8a; font-size:16px; box-shadow:0 3px 8px rgba(0,0,0,.3); }
+    .wish-label { display:block; margin-bottom:10px; color:#7d2937; font-size:15px; letter-spacing:.1em; }
+    #wishText { display:block; width:100%; min-height:112px; padding:12px 14px; border:1px solid #d9c9a4; border-radius:12px; color:#3a2a1c; background:repeating-linear-gradient(transparent 0 27px,rgba(160,124,60,.18) 27px 28px),#fffdf6; font:inherit; font-size:16px; line-height:28px; resize:none; }
+    #wishText:focus { outline:2px solid #c9a23c; outline-offset:1px; }
+    .wish-meta { margin:6px 2px 0; color:#a08a60; font-size:12px; text-align:right; }
+    .wish-save { min-height:48px; margin-top:8px; padding:10px 26px; border:0; border-radius:999px; color:#3a2418; background:linear-gradient(135deg,#fbefc2,#f0c94f); box-shadow:0 6px 14px rgba(150,110,30,.3); font:inherit; font-size:15px; cursor:pointer; }
+    .wish-save:disabled { opacity:.5; cursor:default; }
+    .wish-saved[hidden] { display:none; }
+    .wish-saved { animation:wishIn .7s ease-out; }
+    @keyframes wishIn { from { opacity:0; transform:translateY(14px) scale(.96); } to { opacity:1; transform:none; } }
+    .wish-text { margin:4px 0 12px; font-size:19px; line-height:1.9; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .wish-date { margin:0; color:#8b6a38; font-family:Georgia,serif; font-size:12px; letter-spacing:.14em; }
+    .wish-year { min-height:20px; margin:8px 0 0; color:#7d2937; font-size:13px; line-height:1.7; }
+    .wish-card.done .wish-text::after { content:"  ✓ 成真了"; color:#3f8a5f; font-size:14px; }
+    .wish-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:14px; }
+    .tree-btn.dark { color:#6b4a2a; border-color:rgba(160,124,60,.6); }
+    @media (prefers-reduced-motion:reduce) { .voice-bell .bell-swing, .voice-bell.ringing .waves, .wish-saved { animation:none !important; } }
+    @media print { .bell-box, #wish { display:none !important; } }
   
   </style>
 </head>
@@ -1021,6 +1054,50 @@
         <p>希望每次妳打開它，都能重新感受到那天的快樂，還有我想給妳的愛。</p>
         <p class="letter-closing">Merry Christmas, my love.</p>
         <div class="letter-sign">Always yours,<span><span id="fromNameSign">Zucker</span> ♡</span></div>
+        <div class="bell-box">
+          <button class="voice-bell" id="voiceBell" type="button" aria-label="點一下聖誕鈴噹，聽 Zucker 想對妳說的話">
+            <svg viewBox="0 0 96 96" aria-hidden="true">
+              <g class="waves" fill="none" stroke="#c9a23c" stroke-width="2.4" stroke-linecap="round"><path d="M10 40 q-5 10 0 20"/><path d="M3 34 q-9 16 0 32"/><path d="M86 40 q5 10 0 20"/><path d="M93 34 q9 16 0 32"/></g>
+              <g class="bell-swing">
+                <path d="M48 16 C32 16 28 36 28 50 L19 68 H77 L68 50 C68 36 64 16 48 16 Z" fill="url(#goldFill)" stroke="#b08a32" stroke-width="1.6"/>
+                <path d="M38 24 C33 32 33 44 33 54" stroke="#fff8d8" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <rect x="17" y="66" width="62" height="7" rx="3.5" fill="#e3b94f" stroke="#b08a32" stroke-width="1.2"/>
+                <circle cx="48" cy="79" r="6.5" fill="#b08a32"/>
+                <ellipse cx="36" cy="19" rx="9" ry="4" fill="#3f8a5f" transform="rotate(-24 36 19)"/><ellipse cx="60" cy="19" rx="9" ry="4" fill="#2f7650" transform="rotate(24 60 19)"/>
+                <circle cx="46" cy="21" r="2.8" fill="#b13d4e"/><circle cx="51" cy="22" r="2.8" fill="#b13d4e"/><circle cx="48.5" cy="18" r="2.8" fill="#c4404c"/>
+                <path d="M48 12 C38 2 28 10 42 14 L48 14 L54 14 C68 10 58 2 48 12 Z" fill="#b13d4e"/><circle cx="48" cy="13" r="3" fill="#8e2839"/>
+              </g>
+            </svg>
+          </button>
+          <p class="bell-note" id="bellNote">點一下鈴噹，聽我想對妳說的話 ♡</p>
+          <audio id="voiceAudio" preload="none"><source src="voice/message.mp3" type="audio/mpeg"><source src="voice/message.m4a" type="audio/mp4"></audio>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="wish">
+      <div class="section-heading">
+        <div><span class="section-kicker">A NEW YEAR WISH</span><h2>新年心願卡</h2></div>
+        <div class="section-note">寫下一個新年願望，<br>它會留在這支手機裡，<br>明年打開還在</div>
+      </div>
+      <div class="wish-card">
+        <div class="wish-stamp" aria-hidden="true">✦</div>
+        <form class="wish-form" id="wishForm">
+          <label class="wish-label" for="wishText">我的新年願望</label>
+          <textarea id="wishText" maxlength="120" rows="4" placeholder="想到什麼就寫下來吧，寫什麼都可以"></textarea>
+          <div class="wish-meta"><span id="wishCount">0 / 120</span></div>
+          <button class="wish-save" id="wishSave" type="submit">封存這個心願 ✦</button>
+        </form>
+        <div class="wish-saved" id="wishSaved" hidden>
+          <p class="wish-text" id="wishShown"></p>
+          <p class="wish-date" id="wishDate"></p>
+          <p class="wish-year" id="wishYear"></p>
+          <div class="wish-actions">
+            <button class="tree-btn dark" id="wishDone" type="button">☆ 心願成真了</button>
+            <button class="tree-btn dark" id="wishShare" type="button">傳給 Zucker 看</button>
+            <button class="tree-btn dark" id="wishEdit" type="button">修改心願</button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1163,7 +1240,7 @@
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     /** Saved records. Key names must not change, or what is already saved on a phone is lost. */
-    const KEYS = { unlocked: "unlocked.v1", coupons: "coupons.v1", muted: "muted", tree: "tree.v1" };
+    const KEYS = { unlocked: "unlocked.v1", coupons: "coupons.v1", muted: "muted", tree: "tree.v1", wish: "wish.v1" };
     /** localStorage that never throws: some private-browsing modes forbid it. */
     const storage = {
       get(name) {
@@ -2047,9 +2124,9 @@
     }
 
     /* ===== 11 爵士音樂 ===== */
-    // Christmas jazz, synthesised live with Web Audio (no audio files): a swinging rhythm section
+    // Christmas jazz, synthesised live with Web Audio (no audio files): a jazz-waltz rhythm section
     // (brush drums, walking bass, piano chords) plus a vibraphone-like melody.
-    // The songs are public-domain carols: Jingle Bells (1857), Silent Night (1818), We Wish You a Merry Christmas (traditional).
+    // The song is a public-domain carol: We Wish You a Merry Christmas (traditional).
     const music = (() => {
       const button = document.getElementById("musicToggle");
       const PC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
@@ -2066,13 +2143,6 @@
       const bars = text => text.split("|").map(bar => bar.trim().split(",").map(part => { const [sym, len] = part.trim().split(" "); return [sym, Number(len)]; }));
 
       const TRACKS = [
-        { name: "Jingle Bells · Jazz", bpm: 138, beats: 4, swing: true, comp: "charleston", drums: "swing", pickup: 0, repeat: 2, tail: 4,
-          mel: mel("E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 " +
-            "E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:.5 E5:4 F5:1 F5:1 F5:1.5 F5:.5 F5:1 E5:1 E5:1 E5:.5 E5:.5 G5:1 G5:1 F5:1 D5:1 C5:4"),
-          bars: bars("C6 4|C6 4|C6 2, Dm7 2|G7 2, C6 2|F6 4|Fmaj7 2, Em7 2|Dm7 2, G7 2|G7 4|C6 4|C6 4|C6 2, Dm7 2|G7 2, C6 2|F6 4|Fmaj7 2, Em7 2|Dm7 2, G7 2|C6 2, A7 2") },
-        { name: "Silent Night · Jazz Ballad", bpm: 78, beats: 3, swing: false, comp: "roll", drums: "brush", pickup: 0, repeat: 1, tail: 3,
-          mel: mel("G4:1.5 A4:.5 G4:1 E4:3 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 B4:3 C5:2 C5:1 G4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 A4:2 A4:1 C5:1.5 B4:.5 A4:1 G4:1.5 A4:.5 G4:1 E4:3 D5:2 D5:1 F5:1.5 D5:.5 B4:1 C5:3 E5:3 C5:1.5 G4:.5 E4:1 G4:1.5 F4:.5 D4:1 C5:6"),
-          bars: bars("C6 3|C6 3|C6 3|C6 1.5, A7 1.5|G7 3|G7 3|C6 3|Am7 3|F6 3|Fmaj7 3|C6 3|Am7 3|F6 3|Fmaj7 3|C6 3|Em7 1.5, A7 1.5|G7 3|G7 3|C6 3|Cmaj7 3|Am7 3|Dm7 1.5, G7 1.5|C6 3|C6 3") },
         { name: "We Wish You a Merry Christmas · Jazz Waltz", bpm: 132, beats: 3, swing: false, comp: "waltz", drums: "waltz", pickup: 1, repeat: 3, tail: 3,
           mel: mel("G4:1 C5:1 C5:.5 D5:.5 C5:.5 B4:.5 A4:1 A4:1 A4:1 D5:1 D5:.5 E5:.5 D5:.5 C5:.5 B4:1 G4:1 G4:1 E5:1 E5:.5 F5:.5 E5:.5 D5:.5 C5:1 A4:1 G4:.5 G4:.5 A4:1 D5:1 B4:1 C5:3"),
           bars: bars("C6 3|F6 3|Dm7 3|G7 3|C6 3|F6 3|G7 3|C6 3") }
@@ -2151,7 +2221,7 @@
       function makeBus(c) {
         const input = c.createGain();
         const comp = c.createDynamicsCompressor(); comp.threshold.value = -16; comp.ratio.value = 3; comp.attack.value = .01; comp.release.value = .25;
-        const master = c.createGain(); master.gain.value = .85;
+        const master = c.createGain(); master.gain.value = VOLUME;
         const delay = c.createDelay(1); delay.delayTime.value = .27;
         const feedback = c.createGain(); feedback.gain.value = .24;
         const damp = c.createBiquadFilter(); damp.type = "lowpass"; damp.frequency.value = 2400;
@@ -2160,7 +2230,7 @@
         comp.connect(master); master.connect(c.destination);
         const noise = c.createBuffer(1, c.sampleRate, c.sampleRate), data = noise.getChannelData(0);
         for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
-        return { c, input, noise };
+        return { c, input, noise, master };
       }
       function env(c, node, t, peak, attack, hold, tail) {
         node.gain.setValueAtTime(.0001, t);
@@ -2181,6 +2251,7 @@
         src.start(t, Math.random() * .5, attack + tail + .05);
       }
       // Mix balance: chords and drums are written quietly, so lift them against the melody.
+      const VOLUME = .51;   // 整體音量（原本 .85 的 60%）
       const GAIN = { mel: 1, comp: 2.4, bass: .75, ride: 2, hat: 2, brush: 2, kick: 1.3 };
       function play(bus, ev, t, spb) {
         const c = bus.c, jitter = .92 + Math.random() * .16, v = (ev.v || .05) * GAIN[ev.k] * jitter, len = Math.max(.12, (ev.d || 1) * spb);
@@ -2224,7 +2295,7 @@
           if (eventIndex >= events.length) {
             const end = trackStart + totalBeats(TRACKS[trackIndex]) * spb;
             if (end > horizon) return;
-            loadTrack(trackIndex + 1, end, true); continue;
+            loadTrack(trackIndex + 1, end, TRACKS.length > 1); continue;
           }
           const ev = events[eventIndex], t = trackStart + ev.b * spb;
           if (t > horizon) return;
@@ -2260,7 +2331,9 @@
       });
       document.addEventListener("visibilitychange", sync);
       document.addEventListener("click", event => { if (audio && !muted && audio.state !== "running" && !button.contains(event.target)) sync(); });
-      return { start };
+      // Lower the music while the voice message plays.
+      function duck(on) { if (bus && audio) bus.master.gain.setTargetAtTime(on ? VOLUME * .2 : VOLUME, audio.currentTime, .15); }
+      return { start, duck };
     })();
 
     /* ===== 12 小音效、角落小角色與聖誕樹布置 ===== */
@@ -2446,7 +2519,77 @@
           last = now; play();
         });
       }, { threshold: 1, rootMargin: "0px 0px -25% 0px" });
-      ["#memories h2", "#quiz h2", "#decorate h2", "#letter h2"].forEach(sel => { const node = document.querySelector(sel); if (node) watcher.observe(node); });
+      ["#memories h2", "#quiz h2", "#decorate h2", "#letter h2", "#wish h2"].forEach(sel => { const node = document.querySelector(sel); if (node) watcher.observe(node); });
+    })();
+
+
+    /* ===== 13 聖誕鈴噹（語音）與新年心願卡 ===== */
+    // Voice bell: put the recording at voice/message.mp3 (or .m4a) in the repository.
+    (() => {
+      const bell = document.getElementById("voiceBell"), note = document.getElementById("bellNote"), audio = document.getElementById("voiceAudio");
+      const idleText = note.textContent;
+      function stop(text) { bell.classList.remove("ringing"); music.duck(false); note.textContent = text || idleText; }
+      bell.addEventListener("click", () => {
+        if (bell.classList.contains("ringing")) { audio.pause(); stop(); return; }
+        sfx.play("jingle");
+        audio.currentTime = 0;
+        const attempt = audio.play();
+        bell.classList.add("ringing"); music.duck(true); note.textContent = "播放中…再點一次可以暫停 ♡";
+        if (attempt && attempt.catch) attempt.catch(() => stop("這顆鈴噹還在等 Zucker 放進聲音 ♡"));
+      });
+      audio.addEventListener("ended", () => stop("再聽一次也可以喔 ♡"));
+      audio.addEventListener("error", () => { if (bell.classList.contains("ringing")) stop("這顆鈴噹還在等 Zucker 放進聲音 ♡"); }, true);
+    })();
+
+    // New-year wish card: one wish, saved on this phone only.
+    (() => {
+      const form = document.getElementById("wishForm"), text = document.getElementById("wishText"), count = document.getElementById("wishCount");
+      const saved = document.getElementById("wishSaved"), shown = document.getElementById("wishShown"), dateLine = document.getElementById("wishDate"), yearLine = document.getElementById("wishYear");
+      const done = document.getElementById("wishDone"), share = document.getElementById("wishShare"), edit = document.getElementById("wishEdit");
+      const card = form.closest(".wish-card"), saveButton = document.getElementById("wishSave");
+      const pad = n => String(n).padStart(2, "0");
+      const today = () => { const d = new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
+      const dots = iso => iso.replace(/-/g, ".");
+      let wish = null;
+      try {
+        const raw = JSON.parse(storage.get(KEYS.wish) || "null");
+        if (raw && typeof raw.text === "string" && /^\d{4}-\d{2}-\d{2}$/.test(raw.date)) wish = { text: raw.text.slice(0, 120), date: raw.date, done: raw.done === true };
+      } catch { wish = null; }
+      function paint() {
+        const has = Boolean(wish && wish.text.trim());
+        form.hidden = has; saved.hidden = !has;
+        card.classList.toggle("done", has && wish.done);
+        if (!has) { count.textContent = text.value.length + " / 120"; saveButton.disabled = !text.value.trim(); return; }
+        shown.textContent = wish.text;
+        dateLine.textContent = dots(wish.date) + " 寫下";
+        const years = new Date().getFullYear() - Number(wish.date.slice(0, 4));
+        yearLine.textContent = wish.done ? "太好了，這個心願成真了 ♡"
+          : years >= 1 ? "這是 " + wish.date.slice(0, 4) + " 年寫下的心願，一年過去了，有悄悄實現嗎？"
+          : "心願已經收進這支手機，之後每次打開都會在這裡 ♡";
+        done.textContent = wish.done ? "再次許願" : "☆ 心願成真了";
+      }
+      text.addEventListener("input", () => { count.textContent = text.value.length + " / 120"; saveButton.disabled = !text.value.trim(); });
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        const value = text.value.trim(); if (!value) return;
+        wish = { text: value, date: wish && !wish.done && wish.date ? wish.date : today(), done: false };
+        storage.set(KEYS.wish, JSON.stringify(wish));
+        paint(); sfx.play("jingle");
+        const box = saved.getBoundingClientRect(); burst(box.left + box.width / 2, box.top + 30, 60);
+        showToast("心願已經收好了 ✦");
+      });
+      done.addEventListener("click", () => {
+        if (wish.done) { wish = null; storage.remove(KEYS.wish); text.value = ""; paint(); text.focus({ preventScroll: true }); return; }
+        wish.done = true; storage.set(KEYS.wish, JSON.stringify(wish)); paint();
+        const box = card.getBoundingClientRect(); burst(box.left + box.width / 2, box.top + box.height / 2, 90); sfx.play("jingle");
+      });
+      edit.addEventListener("click", () => { text.value = wish.text; wish.text = ""; paint(); text.focus({ preventScroll: true }); });
+      share.addEventListener("click", () => {
+        const message = "我的新年心願：「" + wish.text + "」（" + dots(wish.date) + " 寫下）";
+        if (!navigator.share) { copyText(message); return; }
+        navigator.share({ text: message }).catch(error => { if (error.name !== "AbortError") copyText(message); });
+      });
+      paint();
     })();
 
   </script>

@@ -758,6 +758,50 @@
     }
     @media (prefers-reduced-motion:reduce) { .swipe-hint { animation:none; } }
     @media print { .book-nav { display:none !important; } }
+
+    /* ---- batch 5: every page fits the screen (no up/down scrolling) ---- */
+    .leaf-scroll { container-type:size; overflow-y:hidden; padding:max(12px,env(safe-area-inset-top)) 16px calc(64px + env(safe-area-inset-bottom)); }
+    .leaf .section-heading { margin-bottom:10px; }
+    .leaf .section-heading .section-note { display:none; }
+    .leaf .section-heading.section-heading { gap:2px; }
+    /* photos: stage height follows the page height */
+    .leaf .photo-stage { --stage:clamp(210px, calc(100cqh - 292px), 560px); min-height:0; height:var(--stage); }
+    .leaf .photo-image { max-height:calc(var(--stage) - 100px); }
+    .leaf .photo-caption { min-height:0; }
+    .leaf .gallery-panel { padding:14px 12px 14px; }
+    .leaf .gallery-controls { margin-top:12px; }
+    .leaf .buddy-row { margin-top:4px; }
+    /* tree */
+    .leaf .tree-card { padding:12px 12px 12px; }
+    .leaf .tree-stage { width:min(100%, 340px, calc((100cqh - 300px) * .88)); }
+    .leaf .tree-tray { margin-top:10px; }
+    /* quiz */
+    .leaf .light-stage svg { max-width:clamp(84px, calc((100cqh - 430px) * 1.05), 160px); }
+    .leaf .light-stage { padding-top:4px; padding-bottom:6px; margin-bottom:8px; }
+    .leaf .quiz-card { padding:16px 15px; }
+    .leaf .progress-track { margin-bottom:12px; }
+    .leaf .question-title { margin:6px 0 10px; font-size:clamp(18px,4.6vw,23px); }
+    .leaf .answer-option { min-height:44px; padding:9px 14px; }
+    .leaf .quiz-note { margin-top:6px; }
+    /* hero */
+    .leaf .hero-art { height:clamp(200px, calc(100cqh - 330px), 370px); margin-top:12px; }
+    .leaf .hero-message { margin-top:14px; line-height:1.85; }
+    .leaf .swipe-hint { margin-top:8px; }
+    /* letter, split over two pages */
+    .leaf .letter-card { padding:26px clamp(20px,5vw,40px); }
+    .leaf .letter-card .globe { width:clamp(110px, calc((100cqh - 380px) * 1.0), 190px); }
+    .leaf .letter-card p { margin-bottom:9px; line-height:1.95; }
+    .leaf .bell-box { margin-top:14px; }
+    .letter-orn { margin:0 0 12px; color:#b08a32; font-size:15px; letter-spacing:.5em; text-align:center; }
+    /* wish */
+    .leaf .wish-card { padding:20px 18px 18px; }
+    .leaf footer { padding-top:12px; padding-bottom:6px; }
+    @container (max-height:600px) {
+      .leaf .gal-lights { display:none; }
+      .leaf .quiz-note { display:none; }
+      .leaf .hero-message { font-size:13px; }
+    }
+    .leaf-curl { position:absolute; inset:0; z-index:22; pointer-events:none; opacity:0; background:linear-gradient(90deg,rgba(255,244,214,0) 0,rgba(255,244,214,.18) 55%,rgba(255,250,232,.78) 100%); }
   </style>
 </head>
 <body>
@@ -1090,6 +1134,16 @@
         <h2>To my favourite person</h2>
         <p class="letter-greeting">哈囉，我的小寶貝：</p>
         <p>這是我們第一次一起過的聖誕節。因為聖誕節是我最喜歡的節日，所以今年，我只想和我最喜歡的妳一起慶祝。</p>
+      </div>
+    </section>
+      </div>
+      <i class="leaf-cast" aria-hidden="true"></i><i class="leaf-shade" aria-hidden="true"></i>
+    </article>
+    <article class="leaf" data-page="letter2" aria-label="給妳的信（下）">
+      <div class="leaf-scroll" tabindex="-1">
+    <section class="section" id="letter2">
+      <div class="letter-card">
+        <div class="letter-orn" aria-hidden="true">❄ ♡ ❄</div>
         <p>希望妳能在這個美好的節日裡，感受到我滿滿的愛，也感受到聖誕節帶給人們的幸福與溫暖。</p>
         <p>這個網站，就是一張可以永久保存的聖誕卡片。以後只要偶爾想起這個節日、想起我們，就可以隨時打開來看看。</p>
         <p>希望每次妳打開它，都能重新感受到那天的快樂，還有我想給妳的愛。</p>
@@ -2096,13 +2150,14 @@
 
     /* ===== 10 情書、雪夜彩蛋、視差 ===== */
     // Letter: the paragraphs fade in one by one when its page is turned to.
-    const letterLines = [...document.querySelectorAll(".letter-card > *")];
-    if (!reduceMotion) letterLines.forEach(line => line.classList.add("reveal"));
-    let letterShown = false;
-    function revealLetter() {
-      if (letterShown) return;
-      letterShown = true;
-      letterLines.forEach((line, index) => window.setTimeout(() => line.classList.add("in"), 350 + index * 260));
+    const letterGroups = { letter: [...document.querySelectorAll("#letter .letter-card > *")], letter2: [...document.querySelectorAll("#letter2 .letter-card > *")] };
+    if (!reduceMotion) Object.values(letterGroups).forEach(list => list.forEach(line => line.classList.add("reveal")));
+    const letterShown = {};
+    function revealLetter(id) {
+      id = id || "letter";
+      if (letterShown[id]) return;
+      letterShown[id] = true;
+      letterGroups[id].forEach((line, index) => window.setTimeout(() => line.classList.add("in"), 350 + index * 260));
     }
 
     // Easter eggs hidden in the snowy scene.
@@ -2601,6 +2656,7 @@
       const ANGLE = 100;                       // a leaf is "turned" at 100° (it is edge-on and unseen well before that)
       const progress = leaves.map(() => 0);    // 0 = lying flat, 1 = turned over
       const shown = leaves.map(() => ({}));
+      leaves.forEach(leaf => leaf.insertAdjacentHTML("beforeend", '<i class="leaf-curl" aria-hidden="true"></i>'));
       let current = 0, busy = false, drag = null, suppressClick = false, everTurned = false, idleSince = performance.now();
 
       dotsBox.innerHTML = ids.map((id, i) => '<button class="book-dot" type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + " 頁：" + titles[i] + '"></button>').join("");
@@ -2625,21 +2681,53 @@
           setStyle(i, "tf", p > 0 ? "rotateY(" + (-p * ANGLE).toFixed(2) + "deg)" : "none", (el, v) => { el.style.transform = v; });
           const own = i === t ? p * .6 : (t >= 0 && i === t + 1 ? (1 - p) * .4 : 0);
           setStyle(i, "shade", own.toFixed(3), (el, v) => { el.querySelector(".leaf-shade").style.opacity = v; });
+          // Paper curl: the free edge bows in, most at the bottom corner (where a finger would lift it), with a bright paper lip.
+          setStyle(i, "curl", (i === t ? Math.sin(Math.PI * p) : 0).toFixed(3), (el, v) => {
+            const lip = el.querySelector(".leaf-curl"), c = +v;
+            if (!c) { el.style.clipPath = ""; el.style.webkitClipPath = ""; lip.style.opacity = 0; lip.style.clipPath = ""; lip.style.webkitClipPath = ""; return; }
+            const out = [], inn = [];
+            for (let k = 0; k <= 12; k++) {
+              const y = k / 12 * 100, d = Math.abs(k / 6 - 1), w = (k < 6 ? .55 : 1.0) * Math.pow(d, 1.7);
+              const x = 100 - c * 17 * w;
+              out.push(x.toFixed(2) + "% " + y.toFixed(2) + "%");
+              inn.push(Math.max(0, x - 3 - 5 * c * w).toFixed(2) + "% " + y.toFixed(2) + "%");
+            }
+            const clip = "polygon(0% 0%," + out.join(",") + ",0% 100%)";
+            const band = "polygon(" + out.join(",") + "," + inn.reverse().join(",") + ")";
+            el.style.clipPath = clip; el.style.webkitClipPath = clip;
+            lip.style.clipPath = band; lip.style.webkitClipPath = band; lip.style.opacity = Math.min(1, c * 1.6).toFixed(2);
+          });
           const cast = t >= 0 && i === t + 1 ? 1 - p : 0;
           setStyle(i, "cast", cast.toFixed(3), (el, v) => { const node = el.querySelector(".leaf-cast"); node.style.opacity = v > 0 ? 1 : 0; node.style.transform = "scaleX(" + v + ")"; });
         });
       }
+      // Fit: if a page is still taller than the screen after the layout rules, shrink it a little instead of scrolling.
+      function fitLeaf(leaf) {
+        const sc = leaf.querySelector(".leaf-scroll"), kids = [...sc.children].filter(k => !k.classList.contains("leaf-curl"));
+        kids.forEach(k => { k.style.zoom = ""; });
+        const cs = getComputedStyle(sc), room = sc.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+        const first = kids[0], last = kids[kids.length - 1];
+        const used = last.offsetTop + last.offsetHeight - first.offsetTop;   // layout size, not affected by the page-turn rotation
+        if (used > room + 1) { const z = Math.max(.6, room / used - .005); kids.forEach(k => { k.style.zoom = z.toFixed(3); }); }
+      }
+      let fitQueued = false;
+      function fitAll() { if (fitQueued) return; fitQueued = true; requestAnimationFrame(() => { fitQueued = false; leaves.forEach(fitLeaf); }); }
+      window.addEventListener("resize", fitAll); window.addEventListener("orientationchange", fitAll);
+      window.addEventListener("load", fitAll); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitAll);
+      const quizLeaf = leaves[ids.indexOf("quiz")]; if (quizLeaf) new MutationObserver(fitAll).observe(quizLeaf, { childList: true, subtree: true, characterData: true });
+      fitAll(); [400, 1500, 3500].forEach(ms => window.setTimeout(fitAll, ms));
       // Everything that should only happen once a page has come to rest.
       function settle(userMoved) {
         const top = progress.findIndex(p => p < 1);
         current = top < 0 ? N - 1 : top;
+        fitLeaf(leaves[current]);
         leaves.forEach((leaf, i) => { leaf.inert = i !== current; leaf.classList.toggle("rest", i !== current); });
         dots.forEach((dot, i) => { if (i === current) dot.setAttribute("aria-current", "page"); else dot.removeAttribute("aria-current"); });
         prevButton.disabled = current === 0; nextButton.disabled = current === N - 1;
-        document.body.classList.toggle("reading", ids[current] === "memories" || ids[current] === "letter");
+        document.body.classList.toggle("reading", ids[current] === "memories" || ids[current] === "letter" || ids[current] === "letter2");
         if (userMoved) { everTurned = true; document.body.classList.add("turned"); leaves[current].querySelector(".leaf-scroll").focus({ preventScroll: true }); }
         if (ids[current] === "memories") preloadNeighbours();
-        if (ids[current] === "letter") revealLetter();
+        if (ids[current] === "letter" || ids[current] === "letter2") revealLetter(ids[current]);
         idleSince = performance.now();
       }
       function animate(i, to, ms, easing, done) {

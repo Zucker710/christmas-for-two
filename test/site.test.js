@@ -33,7 +33,10 @@ async function openLetter(page) {
   await page.click("#openPrompt", { force: true });
   await page.waitForSelector("#christmasIntro", { state: "hidden" });
 }
+// 翻到指定的頁（立刻翻過去，不播動畫）
+const turn = (page, id) => page.evaluate(name => window.__book.go(name, { instant: true }), id);
 async function answerAll(page) {
+  await turn(page, "quiz");
   for (const answer of ANSWERS) {
     await page.click(`[data-answer="${answer}"]`);
     await page.click("#checkAnswer");
@@ -51,6 +54,7 @@ const focusInside = (page, id) => page.evaluate(name => document.getElementById(
 
 test("答錯不前進，五題全對才解鎖三張兌換券", async t => {
   const page = await visit(t);
+  await turn(page, "quiz");
   await page.click('[data-answer="0"]'); await page.click("#checkAnswer");
   assert.match(await page.textContent("#quizCount"), /^01/);
   await solve(page);
@@ -78,6 +82,7 @@ test("兩個分頁各用一次，應該記成兩次", async t => {
   const second = await first.context().newPage();
   await second.goto("https://site.test/");
   await openLetter(second);
+  await turn(second, "quiz");
   await second.click("#openVoucher");
   await useCoupon(first, "outing");
   await useCoupon(second, "outing");
@@ -117,6 +122,7 @@ test("兌換券視窗開啟時，鍵盤焦點留在視窗內", async t => {
 
 test("每張照片都能載入，放大檢視可開可關", async t => {
   const page = await visit(t);
+  await turn(page, "memories");
   const total = await page.locator("#photoDots button").count();
   assert.ok(total > 0);
   for (let i = 0; i < total; i++) {
@@ -140,6 +146,7 @@ test("兌換券自動出現時，先收起放大中的照片", async t => {
 
 test("重看拆信可以再開一次", async t => {
   const page = await visit(t);
+  await turn(page, "wish");
   await page.click("#replayIntro");
   await page.waitForSelector("#christmasIntro", { state: "visible" });
   await openLetter(page);
@@ -157,18 +164,16 @@ test("「還有一封信給妳」會收起兌換券並帶到情書", async t => 
   await solve(page);
   await page.click("#rewardToLetter");
   await page.waitForSelector("#rewardOverlay.show", { state: "hidden" });
-  await page.waitForFunction(() => Math.abs(document.querySelector(".letter-card").getBoundingClientRect().top) < 120);
-  assert.equal(await page.evaluate(() => document.activeElement.id), "letter");
-  await page.click("#finishToLetter");
+  await page.waitForFunction(() => window.__book.current === window.__book.ids.indexOf("letter"));
+  await page.waitForFunction(() => { const leaf = document.activeElement.closest(".leaf"); return leaf && leaf.dataset.page === "letter"; });
 });
 
 test("讀信時飄雪變淡，回到首頁後恢復", async t => {
   const page = await visit(t);
   const reading = () => page.evaluate(() => document.body.classList.contains("reading"));
-  await page.evaluate(() => document.querySelector(".letter-card").scrollIntoView({ block: "center", behavior: "instant" }));
-  await page.waitForFunction(() => document.body.classList.contains("reading"));
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-  await page.waitForFunction(() => !document.body.classList.contains("reading"));
+  await turn(page, "letter");
+  assert.equal(await reading(), true);
+  await turn(page, "hero");
   assert.equal(await reading(), false);
 });
 
@@ -197,11 +202,13 @@ test("爵士音樂：爵士華爾茲能產生音符並離線渲染，不靜音�
 
 test("心願卡：寫下、重新整理後還在、可標記成真與修改", async t => {
   const page = await visit(t, "?test");
+  await turn(page, "wish");
   await page.fill("#wishText", "希望明年也一起看雪");
   await page.click("#wishSave");
   assert.equal(await page.textContent("#wishShown"), "希望明年也一起看雪");
   await page.reload();
   await openLetter(page);
+  await turn(page, "wish");
   assert.equal(await page.textContent("#wishShown"), "希望明年也一起看雪");
   assert.ok(await page.isHidden("#wishForm"));
   await page.click("#wishDone");
@@ -216,12 +223,81 @@ test("心願卡：去年寫的心願會顯示一年過去的提示", async t => 
   await page.evaluate(() => localStorage.setItem("ourLittleChristmas.test.wish.v1", JSON.stringify({ text: "舊願望", date: "2020-12-25", done: false })));
   await page.reload();
   await openLetter(page);
+  await turn(page, "wish");
   assert.match(await page.textContent("#wishYear"), /2020 年寫下的心願/);
 });
 
 test("聖誕鈴噹：還沒放語音檔時給友善提示，不報錯", async t => {
   const page = await visit(t, "?test");
-  await page.click("#voiceBell", { force: true });
+  await turn(page, "letter");
+  await page.locator("#voiceBell").scrollIntoViewIfNeeded();
+  await page.click("#voiceBell");
   await page.waitForFunction(() => document.getElementById("bellNote").textContent.includes("還在等"));
   assert.equal(await page.evaluate(() => document.getElementById("voiceBell").classList.contains("ringing")), false);
+});
+
+// ---------- 翻頁書 ----------
+const current = page => page.evaluate(() => window.__book.current);
+async function drag(page, fromX, toX, y = 400, steps = 8) {
+  await page.mouse.move(fromX, y); await page.mouse.down();
+  await page.mouse.move(toX, y, { steps }); await page.mouse.up();
+}
+
+test("翻頁書：箭頭、圓點、鍵盤都能翻頁，頭尾不會翻過頭", async t => {
+  const page = await visit(t);
+  assert.equal(await current(page), 0);
+  assert.ok(await page.isDisabled("#bookPrev"));
+  await page.click("#bookNext");
+  await page.waitForFunction(() => window.__book.current === 1);
+  await page.keyboard.press("ArrowRight");
+  await page.waitForFunction(() => window.__book.current === 2);
+  await page.keyboard.press("ArrowLeft");
+  await page.waitForFunction(() => window.__book.current === 1);
+  await page.click('.book-dot[data-i="5"]');
+  await page.waitForFunction(() => window.__book.current === 5);
+  assert.ok(await page.isDisabled("#bookNext"));
+  await page.click('.book-dot[data-i="0"]');
+  await page.waitForFunction(() => window.__book.current === 0);
+});
+
+test("翻頁書：往左拖翻到下一頁，往右拖翻回來；拖得太短會彈回原頁", async t => {
+  const page = await visit(t);
+  await drag(page, 340, 60);
+  await page.waitForFunction(() => window.__book.current === 1);
+  await drag(page, 40, 330, 70);   // 照片區左右滑是換照片，所以從標題區拖
+  await page.waitForFunction(() => window.__book.current === 0);
+  await drag(page, 300, 270);
+  await page.waitForTimeout(300);
+  assert.equal(await current(page), 0);
+});
+
+test("翻頁書：拖曳途中葉面會立體轉動，下一頁在底下露出來", async t => {
+  const page = await visit(t);
+  await page.mouse.move(340, 400); await page.mouse.down();
+  await page.mouse.move(200, 400, { steps: 6 });
+  const state = await page.evaluate(() => {
+    const leaves = [...document.querySelectorAll(".leaf")];
+    return { transform: leaves[0].style.transform, nextHidden: leaves[1].classList.contains("off") };
+  });
+  assert.match(state.transform, /rotateY\(-/);
+  assert.equal(state.nextHidden, false);
+  await page.mouse.up();
+});
+
+test("翻頁書：在照片上左右滑是換照片，不會翻頁", async t => {
+  const page = await visit(t);
+  await turn(page, "memories");
+  const box = await page.locator("#photoStage").boundingBox();
+  await drag(page, box.x + box.width - 30, box.x + 30, box.y + box.height / 2);
+  await page.waitForTimeout(300);
+  assert.equal(await current(page), 1);
+});
+
+test("翻頁書：每一頁都沒有水平捲軸，非目前的頁面不會被點到", async t => {
+  const page = await visit(t);
+  for (const id of ["hero", "memories", "quiz", "decorate", "letter", "wish"]) {
+    await turn(page, id);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), id + " 出現水平捲軸");
+    assert.equal(await page.evaluate(() => document.querySelectorAll(".leaf:not([inert])").length), 1);
+  }
 });

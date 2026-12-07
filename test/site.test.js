@@ -172,7 +172,7 @@ test("讀信時飄雪變淡，回到首頁後恢復", async t => {
   assert.equal(await reading(), false);
 });
 
-test("爵士音樂：三首歌都能產生音符並離線渲染，不靜音也不破音", async t => {
+test("爵士音樂：爵士華爾茲能產生音符並離線渲染，不靜音也不破音", async t => {
   const page = await visit(t, "?test");
   const result = await page.evaluate(async () => {
     const J = window.__jazz, out = [];
@@ -187,10 +187,41 @@ test("爵士音樂：三首歌都能產生音符並離線渲染，不靜音也�
     }
     return out;
   });
-  assert.equal(result.length, 3);
+  assert.equal(result.length, 1);
   for (const song of result) {
     assert.ok(song.count > 100, song.name + " 音符太少");
     assert.equal(song.bad, 0, song.name + " 出現無效數值");
     assert.ok(song.peak > .1 && song.peak < .95, song.name + " 音量不在合理範圍：" + song.peak);
   }
+});
+
+test("心願卡：寫下、重新整理後還在、可標記成真與修改", async t => {
+  const page = await visit(t, "?test");
+  await page.fill("#wishText", "希望明年也一起看雪");
+  await page.click("#wishSave");
+  assert.equal(await page.textContent("#wishShown"), "希望明年也一起看雪");
+  await page.reload();
+  await openLetter(page);
+  assert.equal(await page.textContent("#wishShown"), "希望明年也一起看雪");
+  assert.ok(await page.isHidden("#wishForm"));
+  await page.click("#wishDone");
+  assert.match(await page.textContent("#wishYear"), /成真/);
+  await page.click("#wishDone");
+  assert.ok(await page.isVisible("#wishForm"));
+  assert.equal(await page.inputValue("#wishText"), "");
+});
+
+test("心願卡：去年寫的心願會顯示一年過去的提示", async t => {
+  const page = await visit(t, "?test");
+  await page.evaluate(() => localStorage.setItem("ourLittleChristmas.test.wish.v1", JSON.stringify({ text: "舊願望", date: "2020-12-25", done: false })));
+  await page.reload();
+  await openLetter(page);
+  assert.match(await page.textContent("#wishYear"), /2020 年寫下的心願/);
+});
+
+test("聖誕鈴噹：還沒放語音檔時給友善提示，不報錯", async t => {
+  const page = await visit(t, "?test");
+  await page.click("#voiceBell", { force: true });
+  await page.waitForFunction(() => document.getElementById("bellNote").textContent.includes("還在等"));
+  assert.equal(await page.evaluate(() => document.getElementById("voiceBell").classList.contains("ringing")), false);
 });

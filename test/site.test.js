@@ -229,7 +229,7 @@ test("心願卡：去年寫的心願會顯示一年過去的提示", async t => 
 
 test("聖誕鈴噹：還沒放語音檔時給友善提示，不報錯", async t => {
   const page = await visit(t, "?test");
-  await turn(page, "letter");
+  await turn(page, "letter2");
   await page.locator("#voiceBell").scrollIntoViewIfNeeded();
   await page.click("#voiceBell");
   await page.waitForFunction(() => document.getElementById("bellNote").textContent.includes("還在等"));
@@ -253,8 +253,8 @@ test("翻頁書：箭頭、圓點、鍵盤都能翻頁，頭尾不會翻過頭",
   await page.waitForFunction(() => window.__book.current === 2);
   await page.keyboard.press("ArrowLeft");
   await page.waitForFunction(() => window.__book.current === 1);
-  await page.click('.book-dot[data-i="5"]');
-  await page.waitForFunction(() => window.__book.current === 5);
+  await page.click('.book-dot[data-i="6"]');
+  await page.waitForFunction(() => window.__book.current === 6);
   assert.ok(await page.isDisabled("#bookNext"));
   await page.click('.book-dot[data-i="0"]');
   await page.waitForFunction(() => window.__book.current === 0);
@@ -295,9 +295,36 @@ test("翻頁書：在照片上左右滑是換照片，不會翻頁", async t => 
 
 test("翻頁書：每一頁都沒有水平捲軸，非目前的頁面不會被點到", async t => {
   const page = await visit(t);
-  for (const id of ["hero", "memories", "quiz", "decorate", "letter", "wish"]) {
+  for (const id of ["hero", "memories", "quiz", "decorate", "letter", "letter2", "wish"]) {
     await turn(page, id);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), id + " 出現水平捲軸");
     assert.equal(await page.evaluate(() => document.querySelectorAll(".leaf:not([inert])").length), 1);
   }
+});
+
+test("每一頁都符合手機螢幕，不需要上下滑動", async t => {
+  for (const [w, h] of [[390, 844], [375, 667]]) {
+    const page = await visit(t);
+    await page.setViewportSize({ width: w, height: h });
+    await page.waitForTimeout(400);
+    for (const id of ["hero", "memories", "quiz", "decorate", "letter", "letter2", "wish"]) {
+      await turn(page, id);
+      await page.waitForTimeout(200);
+      const r = await page.evaluate(() => { const sc = document.querySelector(".leaf:not([inert]) .leaf-scroll"); const kids = [...sc.children].filter(k => !k.classList.contains("leaf-curl")); const last = kids[kids.length - 1]; const nav = document.getElementById("bookNav").getBoundingClientRect(); return { over: sc.scrollHeight - sc.clientHeight, bottom: last.getBoundingClientRect().bottom, navTop: nav.top }; });
+      assert.ok(r.over <= 1, w + "x" + h + " " + id + " 還需要往下滑 (" + r.over + "px)");
+    }
+  }
+});
+
+test("翻頁時頁角會彎曲（clip-path），停下後恢復平整", async t => {
+  const page = await visit(t);
+  await page.mouse.move(340, 60); await page.mouse.down();
+  await page.mouse.move(200, 60, { steps: 6 });
+  await page.waitForTimeout(100);
+  const mid = await page.evaluate(() => getComputedStyle(document.querySelector('.leaf[data-page="hero"]')).clipPath);
+  assert.ok(/polygon/.test(mid), "拖到一半時應該有彎角形狀：" + mid);
+  await page.mouse.up();
+  await page.waitForFunction(() => window.__book.current === 1);
+  const end = await page.evaluate(() => getComputedStyle(document.querySelector('.leaf[data-page="memories"]')).clipPath);
+  assert.equal(end, "none");
 });

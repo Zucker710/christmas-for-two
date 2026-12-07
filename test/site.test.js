@@ -171,3 +171,26 @@ test("讀信時飄雪變淡，回到首頁後恢復", async t => {
   await page.waitForFunction(() => !document.body.classList.contains("reading"));
   assert.equal(await reading(), false);
 });
+
+test("爵士音樂：三首歌都能產生音符並離線渲染，不靜音也不破音", async t => {
+  const page = await visit(t, "?test");
+  const result = await page.evaluate(async () => {
+    const J = window.__jazz, out = [];
+    for (const track of J.TRACKS) {
+      const events = J.buildEvents(track), spb = 60 / track.bpm, secs = 8;
+      const context = new OfflineAudioContext(1, 22050 * secs, 22050), bus = J.makeBus(context);
+      events.forEach(e => { if (e.b * spb < secs - .3) J.play(bus, e, e.b * spb, spb); });
+      const data = (await context.startRendering()).getChannelData(0);
+      let peak = 0, bad = 0;
+      for (const v of data) { if (!Number.isFinite(v)) bad++; peak = Math.max(peak, Math.abs(v)); }
+      out.push({ name: track.name, count: events.length, peak, bad });
+    }
+    return out;
+  });
+  assert.equal(result.length, 3);
+  for (const song of result) {
+    assert.ok(song.count > 100, song.name + " 音符太少");
+    assert.equal(song.bad, 0, song.name + " 出現無效數值");
+    assert.ok(song.peak > .1 && song.peak < .95, song.name + " 音量不在合理範圍：" + song.peak);
+  }
+});

@@ -766,7 +766,9 @@
     .leaf .section-heading.section-heading { gap:2px; }
     /* photos: stage height follows the page height */
     .leaf .photo-stage { --stage:clamp(210px, calc(100cqh - 292px), 560px); min-height:0; height:var(--stage); }
-    .leaf .photo-image { max-height:calc(var(--stage) - 100px); }
+    .leaf .photo-image { object-position:50% 30%; }
+    .leaf .polaroid { width:min(88%,360px,calc((var(--stage) - 100px) * 1.333 + 24px)); }
+    .leaf .polaroid.portrait { width:min(84%,300px,calc((var(--stage) - 124px) * .667 + 24px)); }
     .leaf .photo-caption { min-height:0; }
     .leaf .gallery-panel { padding:14px 12px 14px; }
     .leaf .gallery-controls { margin-top:12px; }

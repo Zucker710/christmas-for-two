@@ -287,6 +287,7 @@ test("翻頁書：拖曳途中葉面會立體轉動，下一頁在底下露出�
 test("翻頁書：在照片上左右滑是換照片，不會翻頁", async t => {
   const page = await visit(t);
   await turn(page, "memories");
+  await page.waitForTimeout(500);
   const box = await page.locator("#photoStage").boundingBox();
   await drag(page, box.x + box.width - 30, box.x + 30, box.y + box.height / 2);
   await page.waitForTimeout(300);

@@ -804,6 +804,8 @@
       .leaf .hero-message { font-size:13px; }
     }
     .leaf-curl { position:absolute; inset:0; z-index:22; pointer-events:none; opacity:0; background:linear-gradient(90deg,rgba(255,244,214,0) 0,rgba(255,244,214,.18) 55%,rgba(255,250,232,.78) 100%); }
+    /* 聖誕鈴噹先收起來（功能都還在）。錄好語音檔後，把下面這一行刪掉，鈴噹就會回來。 */
+    .bell-box { display:none; }
   </style>
 </head>
 <body>
@@ -2445,7 +2447,18 @@
         boing() { note(220, 0, .35, .16, "sine", 520); },
         jingle() { [0, 2, 4, 6].forEach((n, k) => note(PENTA[n], k * .07, .5, .09)); },
         kiss() { note(900, 0, .08, .12, "sine", 1500); note(1200, .12, .1, .1, "sine", 1800); },
-        pop() { note(300, 0, .12, .14, "triangle", 700); }
+        pop() { note(300, 0, .12, .14, "triangle", 700); },
+        // The soft rustle of a paper page turning: a short burst of filtered noise that sweeps upward.
+        page() {
+          const c = ready(); if (!c) return;
+          const length = .32, frames = Math.floor(c.sampleRate * length), buffer = c.createBuffer(1, frames, c.sampleRate), data = buffer.getChannelData(0);
+          for (let i = 0; i < frames; i++) data[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / frames);
+          const src = c.createBufferSource(), filter = c.createBiquadFilter(), gain = c.createGain(), t = c.currentTime;
+          src.buffer = buffer; filter.type = "bandpass"; filter.Q.value = .9;
+          filter.frequency.setValueAtTime(900, t); filter.frequency.exponentialRampToValueAtTime(3200, t + length);
+          gain.gain.setValueAtTime(.0001, t); gain.gain.exponentialRampToValueAtTime(.16, t + .08); gain.gain.exponentialRampToValueAtTime(.0001, t + length);
+          src.connect(filter); filter.connect(gain); gain.connect(c.destination); src.start(t);
+        }
       };
       return { play(name, arg) { try { sounds[name](arg); } catch { /* sound is optional */ } } };
     })();
@@ -2659,7 +2672,7 @@
       const progress = leaves.map(() => 0);    // 0 = lying flat, 1 = turned over
       const shown = leaves.map(() => ({}));
       leaves.forEach(leaf => leaf.insertAdjacentHTML("beforeend", '<i class="leaf-curl" aria-hidden="true"></i>'));
-      let current = 0, busy = false, drag = null, suppressClick = false, everTurned = false, idleSince = performance.now();
+      let finaleDone = false, current = 0, busy = false, drag = null, suppressClick = false, everTurned = false, idleSince = performance.now();
 
       dotsBox.innerHTML = ids.map((id, i) => '<button class="book-dot" type="button" data-i="' + i + '" aria-label="第 ' + (i + 1) + " 頁：" + titles[i] + '"></button>').join("");
       const dots = [...dotsBox.children];
@@ -2727,6 +2740,12 @@
         dots.forEach((dot, i) => { if (i === current) dot.setAttribute("aria-current", "page"); else dot.removeAttribute("aria-current"); });
         prevButton.disabled = current === 0; nextButton.disabled = current === N - 1;
         document.body.classList.toggle("reading", ids[current] === "memories" || ids[current] === "letter" || ids[current] === "letter2");
+        if (userMoved && current === N - 1 && !finaleDone && !reduceMotion) {
+          finaleDone = true;
+          window.setTimeout(() => { burst(window.innerWidth / 2, window.innerHeight * .32, 46); sfx.play("jingle"); }, 380);
+          window.setTimeout(() => burst(window.innerWidth * .28, window.innerHeight * .4, 26), 780);
+          window.setTimeout(() => burst(window.innerWidth * .72, window.innerHeight * .4, 26), 1000);
+        }
         if (userMoved) { everTurned = true; document.body.classList.add("turned"); leaves[current].querySelector(".leaf-scroll").focus({ preventScroll: true }); }
         if (ids[current] === "memories") preloadNeighbours();
         if (ids[current] === "letter" || ids[current] === "letter2") revealLetter(ids[current]);
@@ -2754,6 +2773,7 @@
           if (current === index) { settle(!options.instant); return; }
           const leafIndex = forward ? current : current - 1;
           if (!forward) progress[leafIndex] = 1;
+          if (!options.instant && !reduceMotion) sfx.play("page");
           animate(leafIndex, forward ? 1 : 0, per, steps > 1 ? ease.inOut : ease.inOut, () => { current = forward ? current + 1 : current - 1; busy = false; next(); });
         };
         busy = false; next();
@@ -2776,10 +2796,14 @@
           if (drag.leaf >= 0 && !drag.forward) progress[drag.leaf] = 1;
           try { frame.setPointerCapture(event.pointerId); } catch { /* not supported: dragging still works inside the frame */ }
           document.body.classList.add("dragging-page");
+          if (drag.leaf >= 0 && !reduceMotion) sfx.play("page");
         }
         const width = frame.clientWidth, travel = Math.max(1, width * .85);
         drag.samples.push({ x: event.clientX, t: event.timeStamp }); if (drag.samples.length > 6) drag.samples.shift();
-        if (drag.leaf < 0) return;
+        if (drag.leaf < 0) {   // first / last page: the page only stretches a little and springs back
+          if (!reduceMotion) { leaves[current].style.transition = "none"; leaves[current].style.transform = "translateX(" + (Math.sign(dx) * Math.min(42, Math.abs(dx) * .28)).toFixed(1) + "px)"; }
+          return;
+        }
         const amount = Math.min(1, Math.max(0, (drag.forward ? -dx : dx) / travel));
         progress[drag.leaf] = drag.forward ? amount : 1 - amount;
         render();
@@ -2790,7 +2814,12 @@
         document.body.classList.remove("dragging-page");
         if (d.lock !== "x") return;
         suppressClick = true; window.setTimeout(() => { suppressClick = false; }, 60);
-        if (d.leaf < 0) return;
+        if (d.leaf < 0) {
+          const el = leaves[current];
+          el.style.transition = "transform .55s cubic-bezier(.3,1.7,.5,1)"; el.style.transform = "none";
+          window.setTimeout(() => { el.style.transition = ""; }, 600);
+          return;
+        }
         const first = d.samples[0], last = d.samples[d.samples.length - 1];
         const velocity = last.t > first.t ? (last.x - first.x) / (last.t - first.t) : 0;   // px per ms, negative = leftward
         const p = progress[d.leaf], amount = d.forward ? p : 1 - p;

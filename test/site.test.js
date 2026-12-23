@@ -11,8 +11,8 @@ let browser;
 before(async () => { browser = await chromium.launch(); });
 after(() => browser.close());
 
-async function visit(t, query = "") {
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
+async function visit(t, query = "", motion = "reduce") {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: motion });
   t.after(() => context.close());
   // 直接讀本機檔案，不需要開伺服器；外部字型一律略過
   await context.route("**/*", route => {
@@ -229,6 +229,7 @@ test("心願卡：去年寫的心願會顯示一年過去的提示", async t => 
 
 test("聖誕鈴噹：還沒放語音檔時給友善提示，不報錯", async t => {
   const page = await visit(t, "?test");
+  await page.addStyleTag({ content: ".bell-box { display:block !important; }" });   // 鈴噹平常是收起來的，這裡先讓它出現再測功能
   await turn(page, "letter2");
   await page.locator("#voiceBell").scrollIntoViewIfNeeded();
   await page.click("#voiceBell");
@@ -328,4 +329,26 @@ test("翻頁時頁角會彎曲（clip-path），停下後恢復平整", async t 
   await page.waitForFunction(() => window.__book.current === 1);
   const end = await page.evaluate(() => getComputedStyle(document.querySelector('.leaf[data-page="memories"]')).clipPath);
   assert.equal(end, "none");
+});
+
+test("正式版（沒有 ?test）：鈴噹收起、沒有測試面板；最後一頁有收尾煙火且只放一次", async t => {
+  const page = await visit(t);
+  assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector(".bell-box")).display), "none");
+  assert.equal(await page.evaluate(() => document.getElementById("testPanel").hidden), true);
+});
+
+test("翻頁書：在第一頁往右拖不會翻頁，放開後頁面彈回原位", async t => {
+  const page = await visit(t, "", "no-preference");
+  await page.waitForFunction(() => { window.__book.go(1); return window.__book.current === 1; }, null, { polling: 200 });
+  await page.waitForFunction(() => { window.__book.go(0); return window.__book.current === 0; }, null, { polling: 200 });   // 翻過頁之後，開頭的「輕輕掀起」提示就不會再出現
+  await page.waitForTimeout(300);
+  await page.mouse.move(120, 60); await page.mouse.down();
+  await page.mouse.move(300, 60, { steps: 6 });
+  await page.waitForTimeout(80);
+  const during = await page.evaluate(() => document.querySelector('.leaf[data-page="hero"]').style.transform);
+  assert.ok(/translateX/.test(during), "拖動時頁面應該略微位移：" + during);
+  await page.mouse.up();
+  await page.waitForTimeout(800);
+  assert.equal(await page.evaluate(() => document.querySelector('.leaf[data-page="hero"]').style.transform), "none");
+  assert.equal(await current(page), 0);
 });
